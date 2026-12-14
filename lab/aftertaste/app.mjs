@@ -2,6 +2,7 @@ import {movies} from './catalog.mjs';
 import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score} from './engine.mjs';
 import {facts} from './neighbors.mjs';
 import {research} from './study.mjs';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={
@@ -52,16 +53,6 @@ try{
 }catch{}
 const langParam=new URL(location.href).searchParams.get('lang');
 if(['pt','en'].includes(langParam))en=langParam==='en';
-const examples=[
- ['Adoro In the Mood for Love, mas hoje quero um romance leve e sem final triste.','I love In the Mood for Love, but tonight I want a light romance. No sad endings.'],
- ['Um suspense que me prenda, sem terror e com até 2 horas.','A gripping thriller up to two hours, no horror.'],
- ['Quero rir com uma comédia dos anos 90.','I want a funny comedy from the 90s.'],
- ['Uma ficção científica com fotografia marcante. De preferência algo como A Chegada.','Sci-fi with striking cinematography. I liked Arrival.'],
- ['Um clássico com bons diálogos e menos de 2 horas.','A classic with great dialogue under two hours.'],
- ['Um filme brasileiro para pensar na família.','A Brazilian film about family.'],
- ['Algo contemplativo, como Paris, Texas. Surpreenda-me.','Something quiet like Paris, Texas. Surprise me.'],
- ['Uma animação aconchegante para assistir em família.','A cozy animated film for the family.']
-];
 let sample=0,text=examples[0][+en],q=parse(text),list=[],offset=0,draft,where='discover',current=0,notice;
 const size=()=>matchMedia('(max-width:620px)').matches?4:matchMedia('(max-width:940px)').matches?6:5;
 function msg(t){
@@ -219,27 +210,53 @@ function profileGrid(){
 function library(){
  $('sub').innerHTML='<div class="eyebrow">Aftertaste</div><h1>'+ui('Minha lista','Watchlist')+'</h1><p class="summary">'+ui('Salvos neste navegador. Use o marcador para adicionar ou remover filmes.','Saved in this browser. Use the bookmark to add or remove films.')+'</p>'+(pref.saved.length?'<div class="films">'+cards([...pref.saved].reverse().map(id=>({m:index.get(id)})),'saved')+'</div>':'<a href="#discover" class="gold">'+ui('Escolher um filme','Find a film')+'</a>');
 }
-let reference=45,sessionChoice=0;
+// Share the comparison using only preset IDs. Free text and saved films stay local.
+const optionFromURL=(key,choices)=>{
+ const value=Number(new URL(location.href).searchParams.get(key));
+ return choices.includes(value)?value:choices[0];
+};
+let reference=optionFromURL('film',references),sessionChoice=optionFromURL('intent',sessions.map((_,i)=>i)),minutes=optionFromURL('minutes',limits);
+function syncComparison(){
+ const url=new URL(location.href);
+ for(const [key,value,initial] of [['film',reference,references[0]],['intent',sessionChoice,0],['minutes',minutes,0]]){
+  if(value===initial)url.searchParams.delete(key);else url.searchParams.set(key,value);
+ }
+ history.replaceState(history.state,'',url);
+}
 function comparison(){
- const pool=[45,1,30,37,20,130,131,2,81,107,113];
- const sessions=[
-  ['Romance leve sem final triste','Light romance, no sad endings'],
-  ['Suspense de até 2h sem terror','Thriller up to 2h, no horror'],
-  ['Clássico com bons diálogos','Classic with great dialogue'],
-  ['Comédia dos anos 90','Comedy from the 90s'],
-  ['Ficção científica com ritmo rápido','Fast-paced sci-fi']
- ];
- $('compare').innerHTML='<div class="tunegrid"><label>'+ui('Filme de referência','Reference film')+'<select id="reference">'+pool.map(id=>'<option value="'+id+'" '+(reference===id?'selected':'')+'>'+title(index.get(id))+'</option>').join('')+'</select></label><label>'+ui('Hoje eu quero','Tonight I want')+'<select id="intent">'+sessions.map((s,i)=>'<option value="'+i+'" '+(i===sessionChoice?'selected':'')+'>'+s[+en]+'</option>').join('')+'</select></label></div><div id="compareLists" aria-live="polite"></div>';
+ const selector=(id,caption,choices,current)=>'<label>'+caption+'<select id="'+id+'">'+
+  choices.map(([value,name])=>'<option value="'+value+'" '+(value===current?'selected':'')+'>'+name+'</option>').join('')+'</select></label>';
+ const runtime=[ui('Sem limite extra','No extra limit'),ui('Até 1h45','Up to 1h 45m'),ui('Até 1h30','Up to 1h 30m')];
+ $('compare').innerHTML='<div class="tunegrid">'+
+  selector('reference',ui('Filme de referência','Reference film'),references.map(id=>[id,title(index.get(id))]),reference)+
+  selector('intent',ui('Hoje eu quero','Tonight I want'),sessions.map((s,i)=>[i,s[+en]]),sessionChoice)+'</div>'+
+  '<div id="timeCaps" class="minirow" role="group" aria-label="'+ui('Duração máxima','Runtime limit')+'">'+
+  limits.map((limit,i)=>'<button class="option" data-minutes="'+limit+'">'+runtime[i]+'</button>').join('')+'</div>'+
+  '<div aria-live="polite" aria-atomic="true"><div id="compareLists"></div><p id="changeNote"></p></div>';
  function refresh(){
   reference=+$('reference').value;sessionChoice=+$('intent').value;
-  const column=(name,query)=>{
-   query.refs=[reference];
-   const matches=rank(query);
-   return '<div><h3>'+name+'</h3><small>'+matches.length+ui(' candidatos',' candidates')+'</small><ol>'+matches.slice(0,3).map(({m})=>'<li><img loading="lazy" alt="" src="'+poster(m)+'"><span>'+title(m)+'<small>'+m.year+' · '+m.min+' min</small></span></li>').join('')+'</ol></div>';
+  for(const button of $('timeCaps').children)button.setAttribute('aria-pressed',+button.dataset.minutes===minutes);
+  const {before,requested,after}=compare(reference,sessionChoice,minutes,en?'en':'pt');
+  const column=(name,matches)=>{
+   const rows=matches.slice(0,3).map(({m})=>'<li><img loading="lazy" alt="" src="'+poster(m)+'"><span>'+title(m)+'<small>'+m.year+' · '+m.min+' min</small></span></li>').join('');
+   return '<div><h3>'+name+'</h3><small>'+matches.length+(matches.length===1?ui(' candidato',' candidate'):ui(' candidatos',' candidates'))+'</small><ol>'+rows+'</ol></div>';
   };
-  $('compareLists').innerHTML=column(ui('Só a referência','Reference only'),blank())+column(ui('Com o pedido de hoje','With tonight’s request'),parse(sessions[sessionChoice][+en]));
+  $('compareLists').innerHTML=column(ui('Só a referência','Reference only'),before)+column(ui('Com o pedido de hoje','With tonight’s request'),after);
+  const first=requested[0]?.m;
+  let note='';
+  if(!after.length)note=ui('Nenhum filme atende a todos os filtros. Tente um limite maior ou outro pedido.','No film fits every filter. Try a longer runtime or a different request.');
+  else if(minutes&&first.min>minutes)note=ui(first.pt+' liderava a lista, mas dura '+first.min+' min. Com o limite de '+minutes+' min, '+after[0].m.pt+' passa para o primeiro lugar.',first.en+' was first, but runs for '+first.min+' min. With a '+minutes+'-minute limit, '+after[0].m.en+' moves into first place.');
+  else if(minutes)note=ui(first.pt+' continua em primeiro porque cabe no limite de '+minutes+' min.',first.en+' still ranks first because it fits the '+minutes+'-minute limit.');
+  $('changeNote').textContent=note;$('changeNote').hidden=!note;
  }
- $('reference').onchange=refresh;$('intent').onchange=refresh;refresh();
+ $('timeCaps').onclick=event=>{
+  const button=event.target.closest('button[data-minutes]');
+  if(!button)return;
+  minutes=+button.dataset.minutes;
+  refresh();syncComparison();
+ };
+ $('reference').onchange=$('intent').onchange=()=>{refresh();syncComparison()};
+ refresh();
 }
 function page(top=true){
  if($('popup').open)$('popup').close();
