@@ -11,7 +11,6 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18
 const options=(a,sel)=>a.map((x,i)=>'<option value="'+i+'" '+(sel===i?'selected':'')+'>'+x+'</option>').join('');
 function header(tabs,current){
  document.documentElement.lang=en?'en':'pt-BR';
- $('home').href=t('../../#lab','../../en.html#lab');$('home').setAttribute('aria-label',t('Voltar ao portfólio','Back to portfolio'));
  const appName=location.pathname.split('/').filter(Boolean).at(-2);
  $('pt').setAttribute('aria-pressed',!en);$('en').setAttribute('aria-pressed',en);
  $('source').innerHTML=icon('code')+t('Código, dados e testes','Code, data and tests');

@@ -144,3 +144,8 @@ html:has(.study[open]){overflow:hidden}
 .feature:hover{border-color:#709791}
 .feature:hover .launch{color:white}
 @media(max-width:670px){.feature{display:flex;flex-direction:column-reverse;gap:15px;padding:15px 21px 17px;margin-top:28px}.trail{max-height:130px}.feature .topic{font-size:.76rem}.feature p{font-size:1rem}}
+
+/* The project picker replaces the subtitle where space is limited. */
+@media(max-width:620px){.lab-heading>span{display:none}}
+@media(max-width:360px){.lab-heading{gap:8px}.lab-heading h2{font-size:1.75rem}}
+:root:has(.project:target,.feature:target,#research-demo:target){scroll-behavior:auto}

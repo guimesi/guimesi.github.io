@@ -7,6 +7,37 @@
  if((pref==='en'&&!en)||(pref==='pt'&&en)){
   location.replace((en?'./':'en.html')+location.hash);return;
  }
+ // Restore the launch point only when returning to the same card and layout.
+ const originKey='lab:origin';
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href]');
+  if(!a || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || a.target==='_blank')return;
+  const match=a.pathname.match(/\/lab\/([a-z-]+)\/index\.html$/);
+  if(a.origin!==location.origin || !match)return;
+  const card=a.id==='research-demo'?a:$('demo-'+match[1]);
+  if(!card)return;
+  const top=Math.round(card.getBoundingClientRect().top);
+  try {
+   sessionStorage.setItem(originKey,JSON.stringify({id:card.id,top,width:innerWidth,en}));
+  } catch {}
+ });
+ window.addEventListener('pageshow',event=>{
+  let origin;
+  try {
+   origin=JSON.parse(sessionStorage.getItem(originKey));
+   sessionStorage.removeItem(originKey);
+  } catch { return }
+  if(event.persisted || !origin || location.hash!=='#'+origin.id || origin.en!==en ||
+     innerWidth!==origin.width ||
+     performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+  const card=$(origin.id);
+  if(!card || !Number.isFinite(origin.top) || origin.top>=innerHeight || origin.top+card.offsetHeight<=0)return;
+  const y=scrollY;
+  document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+   if(location.hash==='#'+origin.id && scrollY===y)
+    scrollBy({top:card.getBoundingClientRect().top-origin.top,behavior:'instant'});
+  }));
+ });
  const menu=$('menu'),nav=$('main-nav');
  function toggle(open){
   menu.setAttribute('aria-expanded',open);

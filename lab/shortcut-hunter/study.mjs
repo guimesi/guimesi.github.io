@@ -13,8 +13,6 @@ function initial(key,defaultValue,max){
 }
 model=initial('model',2,2);scope=initial('scope',0,1);pair=initial('pair',0,2);feature=initial('feature',1,2);
 document.documentElement.lang=en?'en':'pt-BR';
-$('back').href=(en?'../../en.html':'../../')+'#research';
-$('back').querySelector('span').textContent=t('Voltar ao portfólio','Back to portfolio');
 $('intro').innerHTML='<div class="eyebrow">'+t('Pesquisa de mestrado · NLP','Master’s research · NLP')+'</div><h1>Shortcut Hunter<span>.</span></h1><p>'+t('O que um modelo aprende ao detectar notícias falsas? Explore cinco experimentos com notícias em português brasileiro.','What does a model learn when it detects fake news? Explore five experiments on Brazilian Portuguese news.')+'</p>';
 const nav=document.querySelector('nav');
 nav.setAttribute('aria-label',t('Experimentos','Experiments'));

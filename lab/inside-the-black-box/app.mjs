@@ -68,9 +68,7 @@ function changeLanguage(to){
 }
 function localize(){
  document.documentElement.lang=t('pt-BR','en');
- $('back').href=$('home').href=t('../../#lab','../../en.html#lab');
- $('back').querySelector('span').textContent=t('Portfólio','Portfolio');
- $('back').setAttribute('aria-label',t('Voltar ao portfólio','Back to portfolio'));
+ $('home').href=t('../../#demo-inside-the-black-box','../../en.html#demo-inside-the-black-box');
  $('goExplore').textContent=t('Explorar','Explore');$('goModel').textContent=t('O modelo','The model');
  $('code').innerHTML=icon('code')+t('Código','Code');$('code').setAttribute('aria-label',t('Baixar código, pesos e testes','Download code, weights and tests'));
  pressed($('pt'),!en);pressed($('en'),en);
