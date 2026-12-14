@@ -149,3 +149,11 @@ html:has(.study[open]){overflow:hidden}
 @media(max-width:620px){.lab-heading>span{display:none}}
 @media(max-width:360px){.lab-heading{gap:8px}.lab-heading h2{font-size:1.75rem}}
 :root:has(.project:target,.feature:target,#research-demo:target){scroll-behavior:auto}
+
+.lab-heading{margin-bottom:12px}
+.lab-heading h2{line-height:1.12;font-size:clamp(1.85rem,3.25vw,3rem)}
+.lab-intro{font-size:1.08rem;max-width:80ch;line-height:1.55;color:var(--soft);margin:0 0 32px}
+.cards{row-gap:42px}
+.demo .topic .number{font:400 .77rem Mono,monospace;margin-right:11px;border-right:1px solid #ffffff30;padding-right:11px;color:#c6b4ff}
+.aftertaste .number{color:#fac887}
+@media(max-width:620px){.lab-heading{flex-wrap:wrap;gap:12px}.lab-heading h2{font-size:2rem;max-width:13em}.lab-intro{margin-bottom:24px;font-size:1rem}.cards{row-gap:32px}}

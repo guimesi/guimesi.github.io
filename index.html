@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0e">
 <title>Guilherme Oliveira · Data Scientist &amp; ML Engineer</title><meta name="description" content="Desenvolvo ferramentas de estimativa de custos para a ExxonMobil pela BairesDev. No Itaú, criei um assistente com agentes de IA.">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-8bit.png"><link rel="preload" href="assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=lab-nav-1"><script src="assets/shape.js" defer></script><script src="portfolio.js?v=lab-nav-1" defer></script>
+<link rel="stylesheet" href="portfolio.css?v=anatomy1"><script src="assets/shape.js" defer></script><script src="portfolio.js?v=lab-nav-1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">Pular para o conteúdo</a>
@@ -36,77 +36,100 @@
   </div>
  </section>
  <section class="lab wrap" id="lab">
-  <div class="lab-heading"><h2>AI Lab</h2><span>Projetos interativos</span><portfolio-bar><script src="assets/return.js?v=lab-nav-1"></script></portfolio-bar></div>
+  <div class="lab-heading"><h2>Anatomy of an AI Assistant</h2><portfolio-bar><script src="assets/return.js?v=anatomy1"></script></portfolio-bar></div>
+  <p class="lab-intro">Do primeiro token à resposta, explore oito experimentos sobre modelos de linguagem, busca, agentes e avaliação. No fim, uma indicação de cinema.</p>
   <div class="cards">
- <article class="project agent-autopsy" id="demo-agent-autopsy">
-  <a class="demo" href="lab/agent-autopsy/index.html?lang=pt" aria-label="Abrir demo · Agent Autopsy">
-   <div class="art"><img alt="" src="assets/trace.svg" width="640" height="344"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
-   <div class="topic">Sistemas multiagentes</div><h3>Agent Autopsy</h3>
+ <article class="project token-lab" id="demo-token-lab">
+  <a class="demo" href="lab/token-lab/index.html?lang=pt" aria-label="Abrir demo · Token Lab">
+   <div class="art"><img alt="" src="lab/token-lab/cover.svg" width="800" height="410"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
+   <div class="topic"><span class="number">01</span>Tokenização e vetores</div><h3>Token Lab</h3>
   </a>
-  <p>A receita cresceu 32% ou 8%? Investigue o SQL e descubra onde intervir em um fluxo de cinco agentes.</p>
-  <div class="project-actions"><a class="launch" href="lab/agent-autopsy/index.html?lang=pt" aria-label="Explorar Agent Autopsy">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-   <button type="button" data-study="agent-autopsy" aria-haspopup="dialog" aria-controls="study-agent-autopsy" aria-label="Ficha técnica · Agent Autopsy"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
+  <p>Quantos tokens há na sua frase? Junte pares de caracteres e compare os contextos em que aparecem.</p>
+  <div class="project-actions"><a class="launch" href="lab/token-lab/index.html?lang=pt" aria-label="Explorar Token Lab">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button type="button" data-study="token-lab" aria-haspopup="dialog" aria-controls="study-token-lab" aria-label="Ficha técnica · Token Lab"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
   </div>
  </article>
  <article class="project attention-lab" id="demo-attention-lab">
   <a class="demo" href="lab/attention-lab/index.html?lang=pt" aria-label="Abrir demo · Attention Lab">
    <div class="art"><img alt="" src="lab/attention-lab/cover.svg" width="800" height="410"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
-   <div class="topic">Transformers e atenção</div><h3>Attention Lab</h3>
+   <div class="topic"><span class="number">02</span>Transformers e atenção</div><h3>Attention Lab</h3>
   </a>
   <p>Como um Transformer liga uma pessoa à cor da camiseta? Altere a atenção e tente fazê-lo errar.</p>
   <div class="project-actions"><a class="launch" href="lab/attention-lab/index.html?lang=pt" aria-label="Explorar Attention Lab">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
    <button type="button" data-study="attention-lab" aria-haspopup="dialog" aria-controls="study-attention-lab" aria-label="Ficha técnica · Attention Lab"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
   </div>
  </article>
- <article class="project orbit" id="demo-orbit">
-  <a class="demo" href="lab/orbit/index.html?lang=pt" aria-label="Abrir demo · Orbit">
-   <div class="art"><img alt="" src="lab/orbit/luna.png" width="2200" height="840"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
-   <div class="topic">RAG e busca híbrida</div><h3>Orbit</h3>
+ <article class="project mini-gpt" id="demo-mini-gpt">
+  <a class="demo" href="lab/mini-gpt/index.html?lang=pt" aria-label="Abrir demo · MiniGPT">
+   <div class="art"><img alt="" src="lab/mini-gpt/cover.svg" width="800" height="410"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
+   <div class="topic"><span class="number">03</span>Treino e geração</div><h3>MiniGPT</h3>
   </a>
-  <p>Qual boletim da missão lunar responde à pergunta? Compare a busca por palavras com a busca por significado.</p>
-  <div class="project-actions"><a class="launch" href="lab/orbit/index.html?lang=pt" aria-label="Explorar Orbit">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-   <button type="button" data-study="orbit" aria-haspopup="dialog" aria-controls="study-orbit" aria-label="Ficha técnica · Orbit"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
-  </div>
- </article>
- <article class="project babel" id="demo-babel">
-  <a class="demo" href="lab/babel/index.html?lang=pt" aria-label="Abrir demo · Babel">
-   <div class="art"><canvas id="babel-art" width="480" height="246" aria-hidden="true"></canvas><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
-   <div class="topic">Aprendizado por reforço</div><h3>Babel</h3>
-  </a>
-  <p>Dois agentes conseguem criar um código comum? Troque o ouvinte e observe o que acontece com o código que eles aprenderam.</p>
-  <div class="project-actions"><a class="launch" href="lab/babel/index.html?lang=pt" aria-label="Explorar Babel">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-   <button type="button" data-study="babel" aria-haspopup="dialog" aria-controls="study-babel" aria-label="Ficha técnica · Babel"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
+  <p>Treine um pequeno Transformer no navegador. Troque o sujeito da frase e veja qual cidade ele prevê.</p>
+  <div class="project-actions"><a class="launch" href="lab/mini-gpt/index.html?lang=pt" aria-label="Explorar MiniGPT">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button type="button" data-study="mini-gpt" aria-haspopup="dialog" aria-controls="study-mini-gpt" aria-label="Ficha técnica · MiniGPT"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
   </div>
  </article>
  <article class="project inside-the-black-box" id="demo-inside-the-black-box">
   <a class="demo" href="lab/inside-the-black-box/index.html?lang=pt" aria-label="Abrir demo · Inside the Black Box">
    <div class="art"><img alt="" src="lab/inside-the-black-box/cube.svg" width="800" height="410"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
-   <div class="topic">Interpretabilidade</div><h3>Inside the Black Box</h3>
+   <div class="topic"><span class="number">04</span>Interpretabilidade</div><h3>Inside the Black Box</h3>
   </a>
   <p>“O filme não é ruim.” Retire o “não” e compare o efeito na previsão com o que os métodos de explicabilidade indicam.</p>
   <div class="project-actions"><a class="launch" href="lab/inside-the-black-box/index.html?lang=pt" aria-label="Explorar Inside the Black Box">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
    <button type="button" data-study="inside-the-black-box" aria-haspopup="dialog" aria-controls="study-inside-the-black-box" aria-label="Ficha técnica · Inside the Black Box"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
   </div>
  </article>
+ <article class="project orbit" id="demo-orbit">
+  <a class="demo" href="lab/orbit/index.html?lang=pt" aria-label="Abrir demo · Orbit">
+   <div class="art"><img alt="" src="lab/orbit/luna.png" width="2200" height="840"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
+   <div class="topic"><span class="number">05</span>RAG e busca híbrida</div><h3>Orbit</h3>
+  </a>
+  <p>Qual boletim da missão lunar responde à pergunta? Compare a busca por palavras com a busca por significado.</p>
+  <div class="project-actions"><a class="launch" href="lab/orbit/index.html?lang=pt" aria-label="Explorar Orbit">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button type="button" data-study="orbit" aria-haspopup="dialog" aria-controls="study-orbit" aria-label="Ficha técnica · Orbit"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
+  </div>
+ </article>
+ <article class="project agent-autopsy" id="demo-agent-autopsy">
+  <a class="demo" href="lab/agent-autopsy/index.html?lang=pt" aria-label="Abrir demo · Agent Autopsy">
+   <div class="art"><img alt="" src="assets/trace.svg" width="640" height="344"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
+   <div class="topic"><span class="number">06</span>Sistemas multiagentes</div><h3>Agent Autopsy</h3>
+  </a>
+  <p>A receita cresceu 32% ou 8%? Investigue o SQL e descubra onde intervir em um fluxo de cinco agentes.</p>
+  <div class="project-actions"><a class="launch" href="lab/agent-autopsy/index.html?lang=pt" aria-label="Explorar Agent Autopsy">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button type="button" data-study="agent-autopsy" aria-haspopup="dialog" aria-controls="study-agent-autopsy" aria-label="Ficha técnica · Agent Autopsy"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
+  </div>
+ </article>
+ <article class="project babel" id="demo-babel">
+  <a class="demo" href="lab/babel/index.html?lang=pt" aria-label="Abrir demo · Babel">
+   <div class="art"><canvas id="babel-art" width="480" height="246" aria-hidden="true"></canvas><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
+   <div class="topic"><span class="number">07</span>Aprendizado por reforço</div><h3>Babel</h3>
+  </a>
+  <p>Dois agentes conseguem criar um código comum? Troque o ouvinte e observe o que acontece com o código que eles aprenderam.</p>
+  <div class="project-actions"><a class="launch" href="lab/babel/index.html?lang=pt" aria-label="Explorar Babel">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button type="button" data-study="babel" aria-haspopup="dialog" aria-controls="study-babel" aria-label="Ficha técnica · Babel"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
+  </div>
+ </article>
+ <article class="project shortcut-hunter" id="demo-shortcut-hunter">
+  <a class="demo" href="lab/shortcut-hunter/index.html?lang=pt" aria-label="Abrir demo · Shortcut Hunter">
+   <div class="art"><img alt="" src="lab/shortcut-hunter/cover.svg" width="800" height="410"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
+   <div class="topic"><span class="number">08</span>Generalização e atalhos</div><h3>Shortcut Hunter</h3>
+  </a>
+  <p>Qual modelo detecta melhor uma notícia falsa? Troque a base de teste e veja o ranking mudar.</p>
+  <div class="project-actions"><a class="launch" href="lab/shortcut-hunter/index.html?lang=pt" aria-label="Explorar Shortcut Hunter">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button type="button" data-study="shortcut-hunter" aria-haspopup="dialog" aria-controls="study-shortcut-hunter" aria-label="Ficha técnica · Shortcut Hunter"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
+  </div>
+ </article>
  <article class="project aftertaste" id="demo-aftertaste">
   <a class="demo" href="lab/aftertaste/index.html?lang=pt" aria-label="Abrir demo · Aftertaste">
    <div class="art"><img alt="" src="lab/aftertaste/cinema.png" width="2172" height="724" decoding="async"><span class="watch"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg></span></div>
-   <div class="topic">Sistemas de recomendação</div><h3>Aftertaste</h3>
+   <div class="topic"><span class="number">Extra</span>Sistemas de recomendação</div><h3>Aftertaste</h3>
   </a>
   <p>Escolha um filme que você adora e diga o que quer sentir hoje. Veja como isso muda as recomendações.</p>
   <div class="project-actions"><a class="launch" href="lab/aftertaste/index.html?lang=pt" aria-label="Explorar Aftertaste">Abrir demo<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
    <button type="button" data-study="aftertaste" aria-haspopup="dialog" aria-controls="study-aftertaste" aria-label="Ficha técnica · Aftertaste"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Ficha técnica</button>
   </div>
- </article></div>
-  <a id="demo-shortcut-hunter" class="feature" href="lab/shortcut-hunter/index.html?lang=pt">
-  <div><span class="topic">Pesquisa interativa · FEI</span><h3>Shortcut Hunter</h3>
-   <p>Qual modelo detecta melhor uma notícia falsa? Troque a base de teste e veja o ranking mudar.</p>
-   <span class="launch">Explorar os cinco experimentos<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
-   <svg class="trail" viewBox="0 0 420 190" aria-hidden="true"><defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#afd9d5" opacity=".2"/></pattern><linearGradient id="fade"><stop stop-color="#aae7d7"/><stop offset="1" stop-color="#ffac76"/></linearGradient></defs>
-   <path fill="url(#dots)" d="M0 0h420v190H0z"/>
-   <path d="M20 29C200 30 212 181 402 177" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 35C200 37 212 173 402 169" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 41C200 44 212 165 402 161" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 47C200 51 212 157 402 153" stroke="url(#fade)" fill="none" opacity="1" stroke-width="2"/><path d="M20 53C200 58 212 149 402 145" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 59C200 65 212 141 402 137" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 65C200 72 212 133 402 129" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 71C200 79 212 125 402 121" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 77C200 86 212 117 402 113" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 83C200 93 212 109 402 105" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 89C200 100 212 101 402 97" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 95C200 107 212 93 402 89" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 101C200 114 212 85 402 81" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 107C200 121 212 77 402 73" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 113C200 128 212 69 402 65" stroke="url(#fade)" fill="none" opacity="1" stroke-width="2"/><path d="M20 119C200 135 212 61 402 57" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 125C200 142 212 53 402 49" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/><path d="M20 131C200 149 212 45 402 41" stroke="url(#fade)" fill="none" opacity="0.36" stroke-width="1"/>
-   <g fill="#111e21" stroke-width="3"><circle cx="20" cy="47" r="7" stroke="#aae7d7"/><circle cx="20" cy="113" r="7" stroke="#aae7d7"/><circle cx="402" cy="153" r="7" stroke="#ffac76"/><circle cx="402" cy="65" r="7" stroke="#ffac76"/></g></svg>
-  </a>
+ </article>
+ </div>
  </section>
  <section class="wrap split" id="about">
   <div class="label">
@@ -173,6 +196,30 @@
  </section>
 </main>
 <footer class="wrap"><a href="#top" aria-label="Ir ao início"><img class="monogram" src="assets/go.svg" width="61" height="29" alt="Guilherme Oliveira"></a><span>© 2026 Guilherme Oliveira</span></footer>
+<dialog id="study-token-lab" class="study" aria-labelledby="name-token-lab">
+ <div class="sheet">
+ <div class="bar"><span class="topic">Tokenização e vetores</span><button type="button" class="dismiss" autofocus aria-label="Fechar"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <h2 id="name-token-lab">Token Lab</h2>
+ <div class="finding"><strong>BPE</strong><span>Fusões aprendidas no texto que você digitar</span></div>
+ <section><h3>Arquitetura</h3><p>O algoritmo começa com um símbolo por caractere. Em cada passo, junta o par adjacente mais frequente dentro das palavras. Os espaços permanecem no texto.</p></section><section><h3>Experimento</h3><p>Mude a frase, avance uma fusão por vez e clique em um token para comparar os vizinhos em uma janela de duas posições de cada lado.</p></section><section><h3>Limitações</h3><p>O vocabulário depende da amostra. Os vetores representam contagens locais e permitem comparar contextos por similaridade de cosseno.</p></section>
+ <div class="links"><a class="btn primary" href="lab/token-lab/index.html?lang=pt"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Abrir demo</a><a class="btn" href="https://github.com/guimesi/guimesi.github.io/tree/main/lab/token-lab"  target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Código no GitHub</a></div>
+ </div></dialog>
+<dialog id="study-mini-gpt" class="study" aria-labelledby="name-mini-gpt">
+ <div class="sheet">
+ <div class="bar"><span class="topic">Treino e geração</span><button type="button" class="dismiss" autofocus aria-label="Fechar"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <h2 id="name-mini-gpt">MiniGPT</h2>
+ <div class="finding"><strong>14</strong><span>Tokens no vocabulário do modelo</span></div>
+ <section><h3>Arquitetura</h3><p>O modelo usa embeddings de token e posição, uma cabeça de atenção causal, conexões residuais e uma rede com ativação tanh. Os pesos são treinados no navegador.</p></section><section><h3>Experimento</h3><p>Treine por 40 épocas, observe a perda e compare as previsões para filme, trem e show. Ajuste a temperatura antes de gerar cada token.</p></section><section><h3>Limitações</h3><p>São 18 frases sintéticas com repetições. A perda mede o ajuste a essas frases e o vocabulário é fechado.</p></section>
+ <div class="links"><a class="btn primary" href="lab/mini-gpt/index.html?lang=pt"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Abrir demo</a><a class="btn" href="https://github.com/guimesi/guimesi.github.io/tree/main/lab/mini-gpt"  target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Código no GitHub</a></div>
+ </div></dialog>
+<dialog id="study-shortcut-hunter" class="study" aria-labelledby="name-shortcut-hunter">
+ <div class="sheet">
+ <div class="bar"><span class="topic">Generalização e atalhos</span><button type="button" class="dismiss" autofocus aria-label="Fechar"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <h2 id="name-shortcut-hunter">Shortcut Hunter</h2>
+ <div class="finding"><strong>5</strong><span>Experimentos sobre detecção de notícias falsas</span></div>
+ <section><h3>Arquitetura</h3><p>A demo apresenta resultados da pesquisa de mestrado sobre detecção de notícias falsas em português brasileiro.</p></section><section><h3>Experimento</h3><p>Compare classificadores dentro de uma base e na transferência para outra. Observe como metadados podem se tornar atalhos.</p></section><section><h3>Limitações</h3><p>As métricas vêm dos experimentos publicados na demo. A interface permite explorar resultados já calculados.</p></section>
+ <div class="links"><a class="btn primary" href="lab/shortcut-hunter/index.html?lang=pt"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Abrir demo</a><a class="btn" href="https://github.com/guimesi/guimesi.github.io/tree/main/lab/shortcut-hunter"  target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Código no GitHub</a></div>
+ </div></dialog>
 <dialog id="study-agent-autopsy" class="study" aria-labelledby="name-agent-autopsy">
  <div class="sheet">
  <div class="bar"><span class="topic">Sistemas multiagentes</span><button type="button" class="dismiss" autofocus aria-label="Fechar"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
@@ -213,7 +260,7 @@
  <div class="bar"><span class="topic">Sistemas de recomendação</span><button type="button" class="dismiss" autofocus aria-label="Fechar"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <h2 id="name-aftertaste">Aftertaste</h2>
  <div class="finding"><strong>21 / 76</strong><span>Filmes recuperados entre as cinco sugestões</span></div>
- <section><h3>Arquitetura</h3><p>Um catálogo de 95 filmes combina descrições editoriais com afinidades calculadas a partir de avaliações do MovieLens. Regras interpretam preferências de gênero, duração e clima em português ou inglês.</p></section><section><h3>Experimento</h3><p>Separei usuários antes de calcular as afinidades. Para cada um dos 76 perfis elegíveis, escondi a última avaliação positiva e verifiquei se o filme aparecia entre as cinco primeiras sugestões.</p></section><section><h3>Resultados</h3><p>A filtragem colaborativa recuperou o filme em 21 casos, contra 14 ao ordenar por popularidade. Cada perfil tinha, em média, 73,3 títulos candidatos.</p></section><section><h3>Limitações</h3><p>A comparação avalia o sinal das avaliações. Ela não mede a interpretação de humor nem a satisfação do usuário. O pacote inclui o motor de recomendação e os testes, sem os cartazes.</p></section>
+ <section><h3>Arquitetura</h3><p>A demo oferece 606 títulos, incluindo 158 em Guilherme’s Taste. O experimento original usa 95 filmes com anotações editoriais e afinidades do MovieLens. Regras interpretam preferências de gênero, duração e clima em português ou inglês.</p></section><section><h3>Experimento</h3><p>Separei usuários antes de calcular as afinidades. Para cada um dos 76 perfis elegíveis, escondi a última avaliação positiva e verifiquei se o filme aparecia entre as cinco primeiras sugestões.</p></section><section><h3>Resultados</h3><p>A filtragem colaborativa recuperou o filme em 21 casos, contra 14 ao ordenar por popularidade. Cada perfil tinha, em média, 73,3 títulos candidatos.</p></section><section><h3>Limitações</h3><p>A comparação avalia o sinal das avaliações. Ela não mede a interpretação de humor nem a satisfação do usuário. O pacote inclui o motor de recomendação e os testes, sem os cartazes.</p></section>
  <div class="links"><a class="btn primary" href="lab/aftertaste/index.html?lang=pt"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Abrir demo</a><a class="btn" href="https://github.com/guimesi/aftertaste"  target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Código no GitHub</a></div>
  </div></dialog>
 <div role="status" id="toast"></div>

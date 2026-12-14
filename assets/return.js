@@ -3,13 +3,15 @@
   const host = document.currentScript.parentElement;
   const root = host.attachShadow({mode:'open'});
   const projects = [
-    ['agent-autopsy', 'Agent Autopsy', 'Sistemas multiagentes', 'Multi-agent systems'],
+    ['token-lab', 'Token Lab', 'Tokenização e vetores', 'Tokenization and vectors'],
     ['attention-lab', 'Attention Lab', 'Transformers e atenção', 'Transformers and attention'],
-    ['orbit', 'Orbit', 'RAG e busca híbrida', 'RAG and hybrid retrieval'],
-    ['babel', 'Babel', 'Aprendizado por reforço', 'Reinforcement learning'],
+    ['mini-gpt', 'MiniGPT', 'Treino e geração', 'Training and generation'],
     ['inside-the-black-box', 'Inside the Black Box', 'Interpretabilidade', 'Interpretability'],
-    ['aftertaste', 'Aftertaste', 'Sistemas de recomendação', 'Recommender systems'],
-    ['shortcut-hunter', 'Shortcut Hunter', 'Pesquisa de mestrado · FEI', 'Master’s research · FEI']
+    ['orbit', 'Orbit', 'RAG e busca híbrida', 'RAG and hybrid retrieval'],
+    ['agent-autopsy', 'Agent Autopsy', 'Sistemas multiagentes', 'Multi-agent systems'],
+    ['babel', 'Babel', 'Aprendizado por reforço', 'Reinforcement learning'],
+    ['shortcut-hunter', 'Shortcut Hunter', 'Pesquisa de mestrado · FEI', 'Master’s research · FEI'],
+    ['aftertaste', 'Aftertaste', 'Sistemas de recomendação', 'Recommender systems']
   ];
   const current = projects.findIndex(p => p[0] === host.dataset.demo);
   const onSite = current === -1;
