@@ -22,8 +22,18 @@ const svg={
 const ic=(s,active=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(active?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(s==='dice'?2:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+svg[s]+'"/></svg>';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const title=m=>esc(en?m.en:m.pt);
-// A locally rendered typographic cover for each film. No third-party poster files.
+// Every view uses the same local poster. Fall back only for missing or broken artwork.
+const filmsByPoster=new Map(movies.filter(m=>m.img).map(m=>[m.img,m]));
 function poster(m){
+ return m.img||fallbackPoster(m);
+}
+document.addEventListener('error',({target})=>{
+ if(!(target instanceof HTMLImageElement))return;
+ const film=filmsByPoster.get(target.getAttribute('src'));
+ if(film)target.src=fallbackPoster(film);
+},true);
+
+function fallbackPoster(m){
  const palettes=[['#ebc496','#c03f29','#2a2437'],['#201938','#ec7254','#f6d599'],['#8cb2ad','#184452','#f4dec4'],['#25191d','#b9283b','#eeb38d'],['#ebdbbf','#336577','#b43936'],['#151f30','#5964ac','#ffe3a3'],['#23362d','#f5ab74','#e6e2bf']];
  const [paper,ink,other]=palettes[(m.id*11+m.year)%palettes.length];
  const title=en?m.en:m.pt,lines=[''];

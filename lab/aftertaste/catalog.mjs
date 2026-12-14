@@ -19,7 +19,8 @@ export const movies = [
   ],
   "year": 1995,
   "min": 101,
-  "dir": "Richard Linklater"
+  "dir": "Richard Linklater",
+  "img": "posters/tt0112471.jpeg"
  },
  {
   "id": 2,
@@ -44,7 +45,8 @@ export const movies = [
   ],
   "year": 1989,
   "min": 96,
-  "dir": "Rob Reiner"
+  "dir": "Rob Reiner",
+  "img": "posters/tt0098635.webp"
  },
  {
   "id": 3,
@@ -64,7 +66,8 @@ export const movies = [
   ],
   "year": 1997,
   "min": 105,
-  "dir": "P.J. Hogan"
+  "dir": "P.J. Hogan",
+  "img": "posters/tt0119738.jpeg"
  },
  {
   "id": 4,
@@ -89,7 +92,8 @@ export const movies = [
   ],
   "year": 2001,
   "min": 122,
-  "dir": "Jean-Pierre Jeunet"
+  "dir": "Jean-Pierre Jeunet",
+  "img": "posters/tt0211915.webp"
  },
  {
   "id": 5,
@@ -109,7 +113,8 @@ export const movies = [
   ],
   "year": 2003,
   "min": 135,
-  "dir": "Richard Curtis"
+  "dir": "Richard Curtis",
+  "img": "posters/tt0314331.webp"
  },
  {
   "id": 6,
@@ -132,7 +137,8 @@ export const movies = [
   ],
   "year": 1995,
   "min": 103,
-  "dir": "Jon Turteltaub"
+  "dir": "Jon Turteltaub",
+  "img": "posters/tt0114924.jpeg"
  },
  {
   "id": 7,
@@ -154,7 +160,8 @@ export const movies = [
   ],
   "year": 1993,
   "min": 105,
-  "dir": "Nora Ephron"
+  "dir": "Nora Ephron",
+  "img": "posters/tt0108160.webp"
  },
  {
   "id": 8,
@@ -178,7 +185,8 @@ export const movies = [
   ],
   "year": 1998,
   "min": 119,
-  "dir": "Nora Ephron"
+  "dir": "Nora Ephron",
+  "img": "posters/tt0128853.jpeg"
  },
  {
   "id": 10,
@@ -201,7 +209,8 @@ export const movies = [
   ],
   "year": 1999,
   "min": 124,
-  "dir": "Roger Michell"
+  "dir": "Roger Michell",
+  "img": "posters/tt0125439.jpeg"
  },
  {
   "id": 11,
@@ -223,7 +232,8 @@ export const movies = [
   ],
   "year": 1999,
   "min": 97,
-  "dir": "Gil Junger"
+  "dir": "Gil Junger",
+  "img": "posters/tt0147800.webp"
  },
  {
   "id": 12,
@@ -244,7 +254,8 @@ export const movies = [
   ],
   "year": 2011,
   "min": 118,
-  "dir": "Glenn Ficarra, John Requa"
+  "dir": "Glenn Ficarra, John Requa",
+  "img": "posters/tt1570728.webp"
  },
  {
   "id": 13,
@@ -266,7 +277,8 @@ export const movies = [
   ],
   "year": 2013,
   "min": 123,
-  "dir": "Richard Curtis"
+  "dir": "Richard Curtis",
+  "img": "posters/tt2194499.jpeg"
  },
  {
   "id": 14,
@@ -289,7 +301,8 @@ export const movies = [
   ],
   "year": 2005,
   "min": 128,
-  "dir": "Joe Wright"
+  "dir": "Joe Wright",
+  "img": "posters/tt0414387.jpeg"
  },
  {
   "id": 16,
@@ -313,7 +326,8 @@ export const movies = [
   ],
   "year": 2008,
   "min": 90,
-  "dir": "Mark Osborne, John Stevenson"
+  "dir": "Mark Osborne, John Stevenson",
+  "img": "posters/tt0441773.webp"
  },
  {
   "id": 20,
@@ -334,7 +348,8 @@ export const movies = [
   ],
   "year": 1960,
   "min": 126,
-  "dir": "Billy Wilder"
+  "dir": "Billy Wilder",
+  "img": "posters/tt0053604.webp"
  },
  {
   "id": 21,
@@ -355,7 +370,8 @@ export const movies = [
   ],
   "year": 1931,
   "min": 87,
-  "dir": "Charles Chaplin"
+  "dir": "Charles Chaplin",
+  "img": "posters/tt0021749.jpeg"
  },
  {
   "id": 22,
@@ -376,7 +392,8 @@ export const movies = [
   ],
   "year": 1934,
   "min": 105,
-  "dir": "Frank Capra"
+  "dir": "Frank Capra",
+  "img": "posters/tt0025316.webp"
  },
  {
   "id": 24,
@@ -397,7 +414,8 @@ export const movies = [
   ],
   "year": 1953,
   "min": 119,
-  "dir": "William Wyler"
+  "dir": "William Wyler",
+  "img": "posters/tt0046250.jpeg"
  },
  {
   "id": 26,
@@ -420,7 +438,8 @@ export const movies = [
   ],
   "year": 1952,
   "min": 103,
-  "dir": "Stanley Donen, Gene Kelly"
+  "dir": "Stanley Donen, Gene Kelly",
+  "img": "posters/tt0045152.jpeg"
  },
  {
   "id": 27,
@@ -441,7 +460,8 @@ export const movies = [
   ],
   "year": 1959,
   "min": 123,
-  "dir": "Billy Wilder"
+  "dir": "Billy Wilder",
+  "img": "posters/tt0053291.jpeg"
  },
  {
   "id": 28,
@@ -461,7 +481,8 @@ export const movies = [
   ],
   "year": 1942,
   "min": 102,
-  "dir": "Michael Curtiz"
+  "dir": "Michael Curtiz",
+  "img": "posters/tt0034583.jpeg"
  },
  {
   "id": 29,
@@ -482,7 +503,8 @@ export const movies = [
   ],
   "year": 1945,
   "min": 86,
-  "dir": "David Lean"
+  "dir": "David Lean",
+  "img": "posters/tt0037558.webp"
  },
  {
   "id": 30,
@@ -503,7 +525,8 @@ export const movies = [
   ],
   "year": 1958,
   "min": 128,
-  "dir": "Alfred Hitchcock"
+  "dir": "Alfred Hitchcock",
+  "img": "posters/tt0052357.jpeg"
  },
  {
   "id": 31,
@@ -522,7 +545,8 @@ export const movies = [
   ],
   "year": 1954,
   "min": 113,
-  "dir": "Alfred Hitchcock"
+  "dir": "Alfred Hitchcock",
+  "img": "posters/tt0047396.webp"
  },
  {
   "id": 32,
@@ -541,7 +565,8 @@ export const movies = [
   ],
   "year": 1957,
   "min": 97,
-  "dir": "Sidney Lumet"
+  "dir": "Sidney Lumet",
+  "img": "posters/tt0050083.jpeg"
  },
  {
   "id": 33,
@@ -563,7 +588,8 @@ export const movies = [
   ],
   "year": 1946,
   "min": 131,
-  "dir": "Frank Capra"
+  "dir": "Frank Capra",
+  "img": "posters/tt0038650.webp"
  },
  {
   "id": 34,
@@ -583,7 +609,8 @@ export const movies = [
   ],
   "year": 1953,
   "min": 137,
-  "dir": "Yasujiro Ozu"
+  "dir": "Yasujiro Ozu",
+  "img": "posters/tt0046438.webp"
  },
  {
   "id": 37,
@@ -605,7 +632,8 @@ export const movies = [
   ],
   "year": 1984,
   "min": 145,
-  "dir": "Wim Wenders"
+  "dir": "Wim Wenders",
+  "img": "posters/tt0087884.jpeg"
  },
  {
   "id": 38,
@@ -627,7 +655,8 @@ export const movies = [
   ],
   "year": 1987,
   "min": 128,
-  "dir": "Wim Wenders"
+  "dir": "Wim Wenders",
+  "img": "posters/tt0093191.jpeg"
  },
  {
   "id": 39,
@@ -646,7 +675,8 @@ export const movies = [
   ],
   "year": 1988,
   "min": 124,
-  "dir": "Giuseppe Tornatore"
+  "dir": "Giuseppe Tornatore",
+  "img": "posters/tt0095765.webp"
  },
  {
   "id": 40,
@@ -669,7 +699,8 @@ export const movies = [
   ],
   "year": 1988,
   "min": 86,
-  "dir": "Hayao Miyazaki"
+  "dir": "Hayao Miyazaki",
+  "img": "posters/tt0096283.webp"
  },
  {
   "id": 41,
@@ -691,7 +722,8 @@ export const movies = [
   ],
   "year": 2001,
   "min": 125,
-  "dir": "Hayao Miyazaki"
+  "dir": "Hayao Miyazaki",
+  "img": "posters/tt0245429.jpeg"
  },
  {
   "id": 42,
@@ -713,7 +745,8 @@ export const movies = [
   ],
   "year": 2004,
   "min": 119,
-  "dir": "Hayao Miyazaki"
+  "dir": "Hayao Miyazaki",
+  "img": "posters/tt0347149.webp"
  },
  {
   "id": 43,
@@ -736,7 +769,8 @@ export const movies = [
   ],
   "year": 1989,
   "min": 103,
-  "dir": "Hayao Miyazaki"
+  "dir": "Hayao Miyazaki",
+  "img": "posters/tt0097814.jpeg"
  },
  {
   "id": 45,
@@ -759,7 +793,8 @@ export const movies = [
   ],
   "year": 2000,
   "min": 99,
-  "dir": "Wong Kar-Wai"
+  "dir": "Wong Kar-Wai",
+  "img": "posters/tt0118694.jpeg"
  },
  {
   "id": 46,
@@ -781,7 +816,8 @@ export const movies = [
   ],
   "year": 1995,
   "min": 98,
-  "dir": "Wong Kar-Wai"
+  "dir": "Wong Kar-Wai",
+  "img": "posters/tt0112913.jpeg"
  },
  {
   "id": 47,
@@ -802,7 +838,8 @@ export const movies = [
   ],
   "year": 1994,
   "min": 102,
-  "dir": "Wong Kar-Wai"
+  "dir": "Wong Kar-Wai",
+  "img": "posters/tt0109424.webp"
  },
  {
   "id": 50,
@@ -824,7 +861,8 @@ export const movies = [
   ],
   "year": 2003,
   "min": 102,
-  "dir": "Sofia Coppola"
+  "dir": "Sofia Coppola",
+  "img": "posters/tt0335266.webp"
  },
  {
   "id": 51,
@@ -845,7 +883,8 @@ export const movies = [
   ],
   "year": 2004,
   "min": 80,
-  "dir": "Richard Linklater"
+  "dir": "Richard Linklater",
+  "img": "posters/tt0381681.webp"
  },
  {
   "id": 52,
@@ -866,7 +905,8 @@ export const movies = [
   ],
   "year": 2013,
   "min": 109,
-  "dir": "Richard Linklater"
+  "dir": "Richard Linklater",
+  "img": "posters/tt2209418.webp"
  },
  {
   "id": 53,
@@ -888,7 +928,8 @@ export const movies = [
   ],
   "year": 2004,
   "min": 108,
-  "dir": "Michel Gondry"
+  "dir": "Michel Gondry",
+  "img": "posters/tt0338013.webp"
  },
  {
   "id": 54,
@@ -910,7 +951,8 @@ export const movies = [
   ],
   "year": 2013,
   "min": 126,
-  "dir": "Spike Jonze"
+  "dir": "Spike Jonze",
+  "img": "posters/tt1798709.webp"
  },
  {
   "id": 55,
@@ -931,7 +973,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 102,
-  "dir": "Christian Ditter"
+  "dir": "Christian Ditter",
+  "img": "posters/tt1638002.jpeg"
  },
  {
   "id": 56,
@@ -952,7 +995,8 @@ export const movies = [
   ],
   "year": 2016,
   "min": 129,
-  "dir": "Damien Chazelle"
+  "dir": "Damien Chazelle",
+  "img": "posters/tt3783958.jpeg"
  },
  {
   "id": 57,
@@ -973,7 +1017,8 @@ export const movies = [
   ],
   "year": 2009,
   "min": 95,
-  "dir": "Marc Webb"
+  "dir": "Marc Webb",
+  "img": "posters/tt1022603.jpeg"
  },
  {
   "id": 58,
@@ -996,7 +1041,8 @@ export const movies = [
   ],
   "year": 2011,
   "min": 94,
-  "dir": "Woody Allen"
+  "dir": "Woody Allen",
+  "img": "posters/tt1605783.jpeg"
  },
  {
   "id": 62,
@@ -1016,7 +1062,8 @@ export const movies = [
   ],
   "year": 2006,
   "min": 109,
-  "dir": "David Frankel"
+  "dir": "David Frankel",
+  "img": "posters/tt0458352.jpeg"
  },
  {
   "id": 65,
@@ -1039,7 +1086,8 @@ export const movies = [
   ],
   "year": 2013,
   "min": 114,
-  "dir": "Ben Stiller"
+  "dir": "Ben Stiller",
+  "img": "posters/tt0359950.webp"
  },
  {
   "id": 66,
@@ -1061,7 +1109,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 114,
-  "dir": "Jon Favreau"
+  "dir": "Jon Favreau",
+  "img": "posters/tt2883512.webp"
  },
  {
   "id": 67,
@@ -1082,7 +1131,8 @@ export const movies = [
   ],
   "year": 2006,
   "min": 102,
-  "dir": "Jonathan Dayton, Valerie Faris"
+  "dir": "Jonathan Dayton, Valerie Faris",
+  "img": "posters/tt0449059.webp"
  },
  {
   "id": 69,
@@ -1103,7 +1153,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 100,
-  "dir": "Wes Anderson"
+  "dir": "Wes Anderson",
+  "img": "posters/tt2278388.webp"
  },
  {
   "id": 74,
@@ -1125,7 +1176,8 @@ export const movies = [
   ],
   "year": 2010,
   "min": 113,
-  "dir": "Edgar Wright"
+  "dir": "Edgar Wright",
+  "img": "posters/tt0446029.jpeg"
  },
  {
   "id": 75,
@@ -1147,7 +1199,8 @@ export const movies = [
   ],
   "year": 1985,
   "min": 116,
-  "dir": "Robert Zemeckis"
+  "dir": "Robert Zemeckis",
+  "img": "posters/tt0088763.jpeg"
  },
  {
   "id": 76,
@@ -1168,7 +1221,8 @@ export const movies = [
   ],
   "year": 2001,
   "min": 179,
-  "dir": "Peter Jackson"
+  "dir": "Peter Jackson",
+  "img": "posters/tt0120737.jpeg"
  },
  {
   "id": 78,
@@ -1190,7 +1244,8 @@ export const movies = [
   ],
   "year": 1987,
   "min": 99,
-  "dir": "Rob Reiner"
+  "dir": "Rob Reiner",
+  "img": "posters/tt0093779.webp"
  },
  {
   "id": 80,
@@ -1211,7 +1266,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 169,
-  "dir": "Christopher Nolan"
+  "dir": "Christopher Nolan",
+  "img": "posters/tt0816692.jpeg"
  },
  {
   "id": 81,
@@ -1232,7 +1288,8 @@ export const movies = [
   ],
   "year": 2016,
   "min": 116,
-  "dir": "Denis Villeneuve"
+  "dir": "Denis Villeneuve",
+  "img": "posters/tt2543164.webp"
  },
  {
   "id": 82,
@@ -1253,7 +1310,8 @@ export const movies = [
   ],
   "year": 2010,
   "min": 148,
-  "dir": "Christopher Nolan"
+  "dir": "Christopher Nolan",
+  "img": "posters/tt1375666.jpeg"
  },
  {
   "id": 83,
@@ -1273,7 +1331,8 @@ export const movies = [
   ],
   "year": 1999,
   "min": 136,
-  "dir": "Lana Wachowski, Lilly Wachowski"
+  "dir": "Lana Wachowski, Lilly Wachowski",
+  "img": "posters/tt0133093.webp"
  },
  {
   "id": 84,
@@ -1293,7 +1352,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 108,
-  "dir": "Alex Garland"
+  "dir": "Alex Garland",
+  "img": "posters/tt0470752.jpeg"
  },
  {
   "id": 86,
@@ -1313,7 +1373,8 @@ export const movies = [
   ],
   "year": 2015,
   "min": 141,
-  "dir": "Ridley Scott"
+  "dir": "Ridley Scott",
+  "img": "posters/tt3659388.webp"
  },
  {
   "id": 88,
@@ -1333,7 +1394,8 @@ export const movies = [
   ],
   "year": 1968,
   "min": 149,
-  "dir": "Stanley Kubrick"
+  "dir": "Stanley Kubrick",
+  "img": "posters/tt0062622.jpeg"
  },
  {
   "id": 90,
@@ -1354,7 +1416,8 @@ export const movies = [
   ],
   "year": 2011,
   "min": 113,
-  "dir": "Olivier Nakache, Éric Toledano"
+  "dir": "Olivier Nakache, Éric Toledano",
+  "img": "posters/tt1675434.jpeg"
  },
  {
   "id": 91,
@@ -1374,7 +1437,8 @@ export const movies = [
   ],
   "year": 1998,
   "min": 127,
-  "dir": "Gus Van Sant"
+  "dir": "Gus Van Sant",
+  "img": "posters/tt0119217.jpeg"
  },
  {
   "id": 92,
@@ -1393,7 +1457,8 @@ export const movies = [
   ],
   "year": 1994,
   "min": 142,
-  "dir": "Frank Darabont"
+  "dir": "Frank Darabont",
+  "img": "posters/tt0111161.webp"
  },
  {
   "id": 95,
@@ -1413,7 +1478,8 @@ export const movies = [
   ],
   "year": 1995,
   "min": 127,
-  "dir": "David Fincher"
+  "dir": "David Fincher",
+  "img": "posters/tt0114369.webp"
  },
  {
   "id": 96,
@@ -1434,7 +1500,8 @@ export const movies = [
   ],
   "year": 2001,
   "min": 113,
-  "dir": "Christopher Nolan"
+  "dir": "Christopher Nolan",
+  "img": "posters/tt0209144.webp"
  },
  {
   "id": 97,
@@ -1453,7 +1520,8 @@ export const movies = [
   ],
   "year": 2010,
   "min": 138,
-  "dir": "Martin Scorsese"
+  "dir": "Martin Scorsese",
+  "img": "posters/tt1130884.webp"
  },
  {
   "id": 98,
@@ -1473,7 +1541,8 @@ export const movies = [
   ],
   "year": 2006,
   "min": 131,
-  "dir": "Christopher Nolan"
+  "dir": "Christopher Nolan",
+  "img": "posters/tt0482571.webp"
  },
  {
   "id": 99,
@@ -1493,7 +1562,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 149,
-  "dir": "David Fincher"
+  "dir": "David Fincher",
+  "img": "posters/tt2267998.jpeg"
  },
  {
   "id": 102,
@@ -1513,7 +1583,8 @@ export const movies = [
   ],
   "year": 1979,
   "min": 117,
-  "dir": "Ridley Scott"
+  "dir": "Ridley Scott",
+  "img": "posters/tt0078748.webp"
  },
  {
   "id": 103,
@@ -1533,7 +1604,8 @@ export const movies = [
   ],
   "year": 2017,
   "min": 104,
-  "dir": "Jordan Peele"
+  "dir": "Jordan Peele",
+  "img": "posters/tt5052448.jpeg"
  },
  {
   "id": 107,
@@ -1555,7 +1627,8 @@ export const movies = [
   ],
   "year": 2002,
   "min": 129,
-  "dir": "Kátia Lund, Fernando Meirelles"
+  "dir": "Kátia Lund, Fernando Meirelles",
+  "img": "posters/tt0317248.jpeg"
  },
  {
   "id": 108,
@@ -1575,7 +1648,8 @@ export const movies = [
   ],
   "year": 1998,
   "min": 111,
-  "dir": "Walter Salles"
+  "dir": "Walter Salles",
+  "img": "posters/tt0140888.jpeg"
  },
  {
   "id": 109,
@@ -1595,7 +1669,8 @@ export const movies = [
   ],
   "year": 2015,
   "min": 112,
-  "dir": "Anna Muylaert"
+  "dir": "Anna Muylaert",
+  "img": "posters/tt3742378.jpeg"
  },
  {
   "id": 110,
@@ -1618,7 +1693,8 @@ export const movies = [
   ],
   "year": 2008,
   "min": 98,
-  "dir": "Andrew Stanton"
+  "dir": "Andrew Stanton",
+  "img": "posters/tt0910970.webp"
  },
  {
   "id": 112,
@@ -1639,7 +1715,8 @@ export const movies = [
   ],
   "year": 2015,
   "min": 95,
-  "dir": "Ronnie Del Carmen, Pete Docter"
+  "dir": "Ronnie Del Carmen, Pete Docter",
+  "img": "posters/tt2096673.webp"
  },
  {
   "id": 113,
@@ -1661,7 +1738,8 @@ export const movies = [
   ],
   "year": 2017,
   "min": 105,
-  "dir": "Adrian Molina, Lee Unkrich"
+  "dir": "Adrian Molina, Lee Unkrich",
+  "img": "posters/tt2380307.webp"
  },
  {
   "id": 114,
@@ -1684,7 +1762,8 @@ export const movies = [
   ],
   "year": 2018,
   "min": 117,
-  "dir": "Bob Persichetti, Peter Ramsey, Rodney Rothman"
+  "dir": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
+  "img": "posters/tt4633694.jpeg"
  },
  {
   "id": 117,
@@ -1707,7 +1786,8 @@ export const movies = [
   ],
   "year": 2007,
   "min": 111,
-  "dir": "Brad Bird, Jan Pinkava"
+  "dir": "Brad Bird, Jan Pinkava",
+  "img": "posters/tt0382932.jpeg"
  },
  {
   "id": 122,
@@ -1727,7 +1807,8 @@ export const movies = [
   ],
   "year": 2016,
   "min": 112,
-  "dir": "Barry Jenkins"
+  "dir": "Barry Jenkins",
+  "img": "posters/tt4975722.webp"
  },
  {
   "id": 123,
@@ -1747,7 +1828,8 @@ export const movies = [
   ],
   "year": 2014,
   "min": 107,
-  "dir": "Damien Chazelle"
+  "dir": "Damien Chazelle",
+  "img": "posters/tt2582802.jpeg"
  },
  {
   "id": 124,
@@ -1768,7 +1850,8 @@ export const movies = [
   ],
   "year": 2017,
   "min": 164,
-  "dir": "Denis Villeneuve"
+  "dir": "Denis Villeneuve",
+  "img": "posters/tt1856101.webp"
  },
  {
   "id": 125,
@@ -1789,7 +1872,8 @@ export const movies = [
   ],
   "year": 1998,
   "min": 80,
-  "dir": "Tom Tykwer"
+  "dir": "Tom Tykwer",
+  "img": "posters/tt0130827.jpeg"
  },
  {
   "id": 128,
@@ -1809,7 +1893,8 @@ export const movies = [
   ],
   "year": 2019,
   "min": 131,
-  "dir": "Rian Johnson"
+  "dir": "Rian Johnson",
+  "img": "posters/tt8946378.webp"
  },
  {
   "id": 129,
@@ -1829,7 +1914,8 @@ export const movies = [
   ],
   "year": 2019,
   "min": 133,
-  "dir": "Bong Joon Ho"
+  "dir": "Bong Joon Ho",
+  "img": "posters/tt6751668.webp"
  },
  {
   "id": 130,
@@ -1851,7 +1937,8 @@ export const movies = [
   ],
   "year": 2019,
   "min": 121,
-  "dir": "Céline Sciamma"
+  "dir": "Céline Sciamma",
+  "img": "posters/tt8613070.webp"
  },
  {
   "id": 131,
@@ -1873,7 +1960,8 @@ export const movies = [
   ],
   "year": 2023,
   "min": 106,
-  "dir": "Celine Song"
+  "dir": "Celine Song",
+  "img": "posters/tt13238346.webp"
  },
  {
   "id": 133,
@@ -1895,7 +1983,8 @@ export const movies = [
   ],
   "year": 2020,
   "min": 90,
-  "dir": "Max Barbakow"
+  "dir": "Max Barbakow",
+  "img": "posters/tt9484998.webp"
  },
  {
   "id": 134,
@@ -1916,7 +2005,8 @@ export const movies = [
   ],
   "year": 2019,
   "min": 98,
-  "dir": "Jeff Chan, Andrew Rhymer"
+  "dir": "Jeff Chan, Andrew Rhymer",
+  "img": "posters/tt7645122.webp"
  },
  {
   "id": 136,
@@ -1935,7 +2025,8 @@ export const movies = [
   ],
   "year": 2024,
   "min": 132,
-  "dir": "Luca Guadagnino"
+  "dir": "Luca Guadagnino",
+  "img": "posters/tt16426418.jpeg"
  },
  {
   "id": 139,
@@ -1959,7 +2050,8 @@ export const movies = [
   ],
   "year": 2022,
   "min": 140,
-  "dir": "Daniel Kwan, Daniel Scheinert"
+  "dir": "Daniel Kwan, Daniel Scheinert",
+  "img": "posters/tt6710474.webp"
  },
  {
   "id": 140,
@@ -1979,7 +2071,8 @@ export const movies = [
   ],
   "year": 2023,
   "min": 124,
-  "dir": "Wim Wenders"
+  "dir": "Wim Wenders",
+  "img": "posters/tt27503384.jpeg"
  },
  {
   "id": 141,
@@ -1999,7 +2092,8 @@ export const movies = [
   ],
   "year": 2023,
   "min": 133,
-  "dir": "Alexander Payne"
+  "dir": "Alexander Payne",
+  "img": "posters/tt14849194.jpeg"
  },
  {
   "id": 142,
@@ -2021,6 +2115,7 @@ export const movies = [
   ],
   "year": 2022,
   "min": 101,
-  "dir": "Charlotte Wells"
+  "dir": "Charlotte Wells",
+  "img": "posters/tt19770238.webp"
  }
 ];
