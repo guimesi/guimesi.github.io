@@ -1,0 +1,196 @@
+[hidden]{display:none!important}
+.modes{display:flex;padding:4px;background:#16151e;border:1px solid #2a2937;border-radius:12px;gap:3px}
+.modes a{color:#bdbacb;font-size:.94rem;font-weight:700;padding:0 16px;height:36px;border-radius:8px;letter-spacing:-.015em}
+.modes a:hover,.outline:hover{background:#2b2938;color:white}
+.modes a[aria-current]{background:#382e54;color:#d4c1ff}
+.modes i{width:17px;height:17px}
+.outline{font-weight:700;letter-spacing:-.015em;display:inline-flex;align-items:center;border:1px solid #3b3a49;border-radius:10px;background:#1b1b26;color:#ebe9f6;height:43px;font-size:.97rem;padding:0 16px}
+.lab-intro{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.shuffle{flex:none}
+.shuffle i{color:#cbb8ff;width:17px}
+.lab-columns{display:grid;grid-template-columns:1.16fr 1fr;gap:22px;align-items:stretch}
+.evidence{display:flex;flex-direction:column}
+.lab-scene{position:relative;aspect-ratio:480/178;isolation:isolate;overflow:hidden;background:#332667;border-bottom:1px solid #353246}
+#labScene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+.lab-scene .square{position:absolute;right:12px;top:12px;width:32px;height:32px}
+.lab-scene .square i{width:16px;height:16px}
+#labSound{right:50px}
+.word{position:absolute;transform:translate(-50%,-50%);background:#f5f2ff;color:#422798;min-width:74px;height:39px;border:2px solid #261843;box-shadow:0 3px #21153399;display:flex;align-items:center;justify-content:center;top:36%;border-radius:9px;font-family:Mono,monospace}
+.word:after{content:'';width:9px;height:9px;transform:rotate(45deg);background:inherit;position:absolute;bottom:-6px;border-right:2px solid #261843;border-bottom:2px solid #261843}
+.word.right{left:82.92%;background:#fff2da;color:#864318}
+.word.left{left:17.08%}
+.word .sig{gap:6px}.word .wave{width:29px}.word b{font-weight:400}
+.word.waiting{visibility:hidden}.word.corrupted{background:#ffb1ad}
+.lab-scene .label{font-size:.81rem;padding:2px 8px}
+.lab-scene .role1{color:#e2ceff;left:17.08%;top:90.5%}
+.lab-scene .role2{color:#ffdaaa;left:82.92%;top:90.5%}
+#labGem{left:50%;top:72%;font:700 .89rem DM,sans-serif;background:#17122cd9}
+.unknown{font:700 1.36rem Space,DM,sans-serif}
+.clue-body{padding:19px 24px 17px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.clue-title,.solve-top,.verdict,#sceneInfo,#labNote{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clue-title h2{font-size:1.15rem}
+.clue-title span{font-size:.90rem;color:#bcbaca}
+#labBefore b{font-family:Mono,monospace;font-weight:400;color:#f4efff;padding-left:4px}
+#clueGrid{margin:10px 0 14px}
+.clue-line{display:grid;width:100%;grid-template-columns:1.2fr 1fr 1fr;gap:4px;align-items:center;text-align:left;justify-items:center;height:47px;padding:0 12px;border-radius:8px;border:1px solid transparent}
+.clue-line span:first-child{justify-self:start}
+button.clue-line{border-top-color:#2d2b39;border-radius:0}
+button.clue-line[aria-pressed=true]{background:#252134;border-radius:8px;border:1px solid #453b60}
+button.clue-line:hover{background:#2c293c;border-radius:8px}
+.col-names{height:33px;color:#aaa8be;font-size:.90rem}
+.stone{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.stone img,.score-line img{image-rendering:pixelated;width:25px;height:26px;object-fit:contain}
+.sig{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:1rem Mono,monospace}
+.sig b{font-weight:400}
+.one{color:#ceb4ff}.two{color:#ffc182}
+.reserved-text{grid-column:span 2;font-size:.91rem;color:#d0c5ec}
+#sceneInfo{color:#b8b5ca;font-size:.91rem;min-height:28px;justify-content:flex-start;line-height:1.35}
+#sceneInfo>i{color:#bca4ff;width:17px}
+#sceneInfo b{color:#e4dbff}
+#another,.detail-link,#resetLab{font-size:.92rem;color:#cfbbff}
+#another{margin-left:auto;flex:none;min-height:30px}
+#another i,.detail-link i,#resetLab i{width:16px;height:16px}
+#another:hover,.detail-link:hover,#resetLab:hover{color:white}
+.solve{padding:26px 27px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+#solveTitle{font-size:1.38rem;letter-spacing:-.04em}
+#solveTitle:focus{outline:none}
+#solveTitle i{width:23px;height:23px}
+.solve-top .hint i{width:18px;height:18px}
+.solve-copy,.explanation{color:#c1bed2;line-height:1.5;font-size:1.03rem;letter-spacing:-.013em}
+.explanation b{color:#efebff;font-family:Mono,monospace;font-weight:400}
+#mapPreview{display:grid;grid-template-columns:1.08fr repeat(3,1fr);border:1px solid #302e3f;background:#11111a;border-radius:12px;padding:11px 8px}
+#mapPreview>div{display:grid;grid-template-rows:42px 42px;align-items:center;justify-items:center}
+#mapPreview>div+div{border-left:1px solid #2a2837}
+#mapPreview>div:first-child{font-size:.93rem;color:#bfbdd0}
+#mapPreview .sig{gap:8px}
+#mapPreview .wave{width:32px}
+.guess-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.guess{height:49px;border:1px solid #3b3949;border-radius:10px;font:1.06rem Mono,monospace;letter-spacing:.25em;padding-left:.25em;background:#1e1e29;color:#d7d4e6;position:relative}
+.guess:hover{background:#2b2939;border-color:#675c7e}
+.guess[aria-pressed=true]{background:#3c2e5d;border-color:#bc9dff;color:#ecddff;box-shadow:inset 0 0 0 1px #bc9dff}
+.solve-actions{display:flex;align-items:stretch;gap:11px;margin-top:5px}
+.solve-actions button{height:47px;white-space:nowrap;padding:0 13px}
+.solve-actions .primary{flex:1.35}
+.solve-actions .outline{flex:1}
+.solve-actions i{width:17px;height:17px}
+.verdict{font-size:.96rem;color:#c7c4d6}
+.verdict span:first-child{font: .96rem Mono,monospace;color:#dbccff}
+.score-table{background:#11111a;border:1px solid #302e3f;border-radius:12px;padding:8px 15px}
+.score-line{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:center;gap:5px;min-height:54px;text-align:right;font:1rem Mono,monospace;color:#c6c2d5}
+.score-line+.score-line{border-top:1px solid #2b2938}
+.score-line>*:first-child{display:flex;gap:8px;align-items:center;text-align:left;color:#eeebfc;font-family:DM,sans-serif;font-weight:700}
+.score-line strong{font:700 1.35rem Space,DM,sans-serif;letter-spacing:-.035em}
+.score-head,.score-head span:first-child{color:#b2aec4;font: .89rem DM,sans-serif;min-height:33px}
+.win{color:#71efcd}.loss{color:#ff989f}
+.detail-link{align-self:flex-start;min-height:28px}
+.lab-settings{margin-top:22px;padding:21px 26px;display:grid;grid-template-columns:1fr 1fr .88fr;gap:38px;align-items:start}
+.lab-settings>div{min-width:0}
+.lab-settings .options{margin-top:9px}
+.lab-settings .options button{height:34px;flex:auto}
+.lab-noise{display:grid;grid-template-columns:1fr auto;align-items:center}
+#labNoiseLabel{font:.94rem Mono,monospace;color:#cbb7ff}
+#labNoise{grid-column:span 2;margin:17px 0 0}
+#labNote{padding:15px 3px 4px;color:#a7a4ba;font-size:.90rem}
+#resetLab{flex:none}
+#labBlocked{background:#1c1b28;border:1px solid var(--border);border-radius:16px;max-width:700px;margin:0 0 90px;padding:28px;display:grid;justify-items:start;gap:20px}
+#labBlocked p{color:#c4bfd2}
+.probTable{border-collapse:collapse;width:100%;margin:13px 0;text-align:right;color:#e7e2f3;font-size:.95rem}
+.probTable td,.probTable th{padding:8px 4px;border-bottom:1px solid #363546;font-weight:400}
+.probTable th{color:#bda7ef}
+.probTable td:first-child,.probTable th:first-child{text-align:left}
+.codeLinks{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+@media(max-width:1150px){
+  .modes a{padding:0 11px}.by{display:none}
+  .lab-columns{gap:15px;grid-template-columns:1.12fr 1fr}
+  .clue-body{padding:18px}
+  .solve{padding:21px;gap:15px}
+  .lab-settings{gap:24px;padding:20px}
+  .solve-actions button{padding:0 8px}
+}
+@media(max-width:940px){
+  .modes a{font-size:.88rem}.quiet span{display:none}
+  .quiet{width:28px}
+  .lab-columns{grid-template-columns:1fr}
+  .clue-body{padding:18px 23px}
+  .solve{padding:22px 23px;gap:18px}
+  .lab-settings{grid-template-columns:1fr 1fr}
+  .lab-noise{grid-column:span 2}
+  .lab-intro{gap:10px}.lab-intro p{max-width:525px}
+  .lab-settings .options button{padding:0 4px;font-size:.85rem}
+}
+@media(max-width:740px){
+  .top{height:auto;min-height:66px;flex-wrap:wrap;padding:13px 0 10px;row-gap:11px}
+  .modes{order:3;width:100%;padding:3px}
+  .modes a{flex:1;font-size:.92rem;padding:0 5px;white-space:nowrap}
+  .lab-intro{display:block;padding:20px 0 17px}
+  .lab-intro p{margin-top:7px;font-size:1rem;line-height:1.36}
+  .shuffle{display:none}
+  .lab-columns{gap:13px}
+  .lab-scene{aspect-ratio:2.5}
+  .lab-scene .square{right:6px;top:6px;width:28px;height:28px}
+  #labSound{right:40px}
+  .word{min-width:51px;height:25px;border-radius:6px;border-width:1px;top:max(35%,49px)}
+  .word:after{width:6px;height:6px;bottom:-4px;border-width:0 1px 1px 0}
+  .word .sig{font-size:.88rem;gap:4px}
+  .word .wave{width:21px}
+  .unknown{font-size:1rem}
+  .lab-scene .label{font-size:.75rem;padding:1px 6px}
+  #labGem{font-size:.79rem;top:73%}
+  .clue-body{padding:13px 15px 11px}
+  .clue-title h2{font-size:1.06rem}
+  .clue-title h2 i{width:16px;height:16px}
+  #labBefore{font-size:.8rem;letter-spacing:-.02em}
+  #labBefore b{padding:0}
+  .clue-line{height:40px;padding:0 4px}
+  .col-names{height:25px;font-size:.83rem}
+  .stone{font-size:.92rem;gap:6px}
+  .stone img{width:20px;height:21px}
+  .sig{gap:6px;font-size:.93rem}
+  .sig .wave{width:26px}
+  #clueGrid{margin:6px 0}
+  #sceneInfo{font-size:.86rem;line-height:1.28}
+  #sceneInfo>i{display:none}
+  .reserved-text{font-size:.85rem}
+  .solve{padding:17px;gap:13px}
+  #solveTitle{font-size:1.16rem}
+  .solve-copy,.explanation{font-size:1rem;line-height:1.36}
+  .guess-list{gap:8px}
+  .guess{height:43px;font-size:1rem;letter-spacing:.16em}
+  #mapPreview{padding:5px 3px}
+  #mapPreview>div{grid-template-rows:31px 31px}
+  #mapPreview .wave{width:21px}
+  #mapPreview .sig{gap:5px}
+  #mapPreview>div:first-child{font-size:.85rem}
+  .solve-actions{gap:8px;margin-top:2px}
+  .solve-actions button{font-size:.91rem;height:44px;gap:5px}
+  .score-table{padding:6px 10px}
+  .score-line{grid-template-columns:1.3fr .85fr 1fr;font-size:.95rem;min-height:44px}
+  .score-line strong{font-size:1.14rem}
+  .score-line>*:first-child{gap:5px}
+  .score-line img{width:19px;height:20px}
+  .lab-settings{grid-template-columns:1fr;gap:15px;margin-top:13px;padding:17px}
+  .lab-noise{grid-column:auto}
+  #labNoise{margin-top:6px}
+  #labNote{flex-direction:column;align-items:flex-start;gap:12px;font-size:.85rem;line-height:1.45}
+  .probTable td,.probTable th{font-size:.82rem;padding:7px 2px}
+}
+@media(max-width:385px){
+  .modes a{font-size:.85rem;gap:5px}
+  .modes i{width:15px;height:15px}
+  .solve{padding:14px}
+  .solve-actions button{font-size:.85rem;padding:0 6px}
+  .solve-actions i,.clue-title h2 i{display:none}
+  #labBefore{font-size:.75rem}
+  .stone{font-size:.85rem}
+  .reserved-text{font-size:.79rem}
+  .clue-line{grid-template-columns:1.4fr 1fr 1fr}
+  .lab-scene .square{width:23px;height:23px}
+  .word{top:max(35%,44px)}
+  #labSound{right:34px}
+  .score-line{font-size:.86rem}
+  .score-line strong{font-size:1.02rem}
+  .verdict span:first-child,.verdict{font-size:.84rem}
+  .lab-settings{padding:14px}
+  .lab-settings .options button{font-size:.81rem}
+  .probTable td,.probTable th{font-size:.75rem}
+}

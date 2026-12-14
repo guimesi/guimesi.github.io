@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344" fill="none">
+<defs>
+ <radialGradient id="space" cx=".49" cy=".48" r=".72"><stop stop-color="#174c51"/><stop offset=".52" stop-color="#0b313a"/><stop offset="1" stop-color="#071b28"/></radialGradient>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.4" fill="#7fe7d9" opacity=".28"/></pattern>
+ <linearGradient id="box" x2=".6" y2=".9"><stop stop-color="#206c68"/><stop offset="1" stop-color="#0b2938"/></linearGradient>
+ <linearGradient id="rim" x2="1" y2=".85"><stop stop-color="#d2fff3"/><stop offset=".28" stop-color="#52e5cb"/><stop offset=".57" stop-color="#0e6668"/><stop offset="1" stop-color="#77fbdb"/></linearGradient>
+ <radialGradient id="glass" cx=".8" cy=".8" r=".94"><stop stop-color="#0c2f36"/><stop offset=".72" stop-color="#155459"/><stop offset="1" stop-color="#62c1bb"/></radialGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+ <path id="tracks" d="M-10 165H312H648M195 165C226 165 212 66 250 66H401C441 66 418 165 459 165M199 165C226 165 216 266 250 266H399C437 266 423 165 462 165"/>
+ <g id="agent"><rect x="-33" y="-33" width="66" height="66" rx="15" fill="#02151e" transform="translate(0 5)"/><rect x="-33" y="-33" width="66" height="66" rx="15" fill="url(#box)" stroke="#7eebd2" stroke-width="2"/><g stroke="#a6ffea" stroke-width="3.6" stroke-linejoin="round"><rect x="-17" y="-10" width="34" height="24" rx="7" fill="#0a2a36"/><path d="M0-16v6m-21 9v6m42-6v6m-27-6v6m12-6v6" stroke-linecap="round"/></g></g>
+ <g id="chip"><rect x="-24" y="-24" width="48" height="48" rx="12" fill="url(#box)" stroke="#6dccbe" stroke-width="2"/><path d="m-11-1 7 8 15-15" stroke="#8affd4" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+</defs>
+<path fill="url(#space)" d="M0 0h640v344H0z"/><path fill="url(#dots)" d="M0 0h640v344H0z"/>
+<g stroke="#70e5d0"><use href="#tracks" stroke-width="8" filter="url(#glow)" opacity=".44"/><use href="#tracks" stroke-width="2.3" opacity=".78"/><use href="#tracks" stroke-width="3" stroke="#a8ffed" stroke-dasharray="4 49"/></g>
+<g opacity=".55" stroke="#50a69f" stroke-width="2" stroke-dasharray="6 8"><path d="M-10 63H30Q57 63 57 90V136Q57 165 80 165M-10 265H32Q57 265 57 235V190Q57 165 80 165M531 165H554C617 165 559 63 615 63H661M531 165H554C617 165 559 265 615 265H661"/></g>
+<use href="#agent" x="133" y="165"/><use href="#agent" x="514" y="165"/><use href="#chip" x="317" y="66"/><use href="#chip" x="317" y="266"/>
+<g stroke-linecap="round"><path d="m368 208 64 67" stroke="#021d29" stroke-width="26"/><path d="m368 208 64 64" stroke="url(#rim)" stroke-width="22"/><path d="m380 216 53 53" stroke="#92f8df" stroke-width="5"/>
+<circle cx="320" cy="165" r="72" fill="#08383c" stroke="#052128" stroke-width="15"/><circle cx="320" cy="162" r="72" fill="url(#glass)" stroke="url(#rim)" stroke-width="11"/><circle cx="320" cy="162" r="62" stroke="#d6fff9" opacity=".36" stroke-width="2"/>
+<path d="M258 165H382" stroke="#70eacf" stroke-width="3"/><circle cx="320" cy="164" r="36" fill="#ff614e" opacity=".72" filter="url(#glow)"/><rect x="290" y="134" width="60" height="60" rx="15" fill="#632e37" stroke="#ff9d87" stroke-width="3"/><path d="M320 149v17m0 11v.3" stroke="#ffb398" stroke-width="7"/><path d="M269 145Q278 119 306 111" stroke="#c1fff3" stroke-width="4" opacity=".75"/>
+</g></svg>

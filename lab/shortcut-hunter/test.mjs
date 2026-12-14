@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import d from './data.mjs';
+assert.equal(d.models.length,3);
+assert.equal(d.overlap.join('/'),'52285/36570/26273/10516');
+assert.deepEqual(d.transfer.map(([a,b])=>[a,+b.toFixed(4)]),[[.9321,.6799],[.9601,.6873],[.9602,.6523]]);
+assert.deepEqual(d.meta,[.5165,.9611,.9611,.9612]);
+assert.deepEqual(d.masking,[[.9321,.932,.9322],[.9601,.9558,.9572],[.9602,.9575,.961]]);
+for(let i=0;i<3;i++)assert.equal(d.transfer[i][0],d.clean[i][0]);
+assert.deepEqual(d.means,[.4596,.4221,.5149]);
+for(const [k,[lo,mean,hi]] of d.stats.entries())assert(lo<=mean&&mean<=hi&&d.means[k]===mean);
+assert.equal(d.files.length,8);
+console.log('Shortcut Hunter OK | five experiments, three aggregate Jaccard comparisons');
