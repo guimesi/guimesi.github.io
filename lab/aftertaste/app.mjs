@@ -1,8 +1,8 @@
-import {movies} from './catalog.mjs';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score} from './engine.mjs';
+import {movies,picks} from './collection.mjs';
+import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=taste1';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs';
-import {examples, references, sessions, limits, compare} from './scenarios.mjs';
+import {research} from './study.mjs?v=taste1';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=taste1';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={
@@ -22,7 +22,12 @@ const svg={
 const ic=(s,active=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(active?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(s==='dice'?2:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+svg[s]+'"/></svg>';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const title=m=>esc(en?m.en:m.pt);
-// Every view uses the same local poster. Fall back only for missing or broken artwork.
+const avatar='<img src="../../assets/favicon-8bit.png" alt="" width="32" height="32" class="pixel">';
+const badge='<a class="tasteSeal" href="#taste">'+avatar+'<span>Guilherme’s Taste</span></a>';
+const runtime=m=>m.min?m.min+' min':ui('Minissérie','Miniseries');
+const tagsFor=m=>m.tags.filter(k=>k!=='end'&&k!=='couple');
+const altTitle=m=>m.en!==m.pt?esc(en?m.pt:m.en):'';
+// Use original artwork when available and a local fallback on network errors.
 const filmsByPoster=new Map(movies.filter(m=>m.img).map(m=>[m.img,m]));
 function poster(m){
  return m.img||fallbackPoster(m);
@@ -70,9 +75,10 @@ function msg(t){
  notice=setTimeout(()=>$('toast').classList.remove('visible'),2200);
 }
 function setNav(){
- const names=[['discover',ui('Descobrir','Discover')],['profile',ui('Meu gosto','My taste')],['saved',ui('Minha lista','Watchlist')],['project',ui('O projeto','Project')]];
+ const names=[['discover',ui('Descobrir','Discover')],['taste','Guilherme’s Taste'],['profile',ui('Meu gosto','My taste')],['saved',ui('Minha lista','Watchlist')],['project',ui('O projeto','Project')]];
  for(const [id,name] of names){
    const el=$(id+'Nav');el.textContent=name;
+   if(id==='taste')el.insertAdjacentHTML('afterbegin',avatar);
    if(where===id)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
    if(id==='saved'&&pref.saved.length)el.innerHTML+=' <small>'+pref.saved.length+'</small>';
  }
@@ -122,19 +128,19 @@ function toggle(key,id){
  if(key==='saved')msg(add?ui('Salvo na sua lista','Saved to watchlist'):ui('Removido da lista','Removed from watchlist'));
 }
 function cards(rows,context='discover'){
- return rows.map(({m,parts})=>{
+ return rows.map(({m,parts,highlight})=>{
   const selected=pref.saved.includes(m.id);
-  const tags=[...new Set([...(parts||[]),...q.must.filter(k=>hasTag(m,k)),...m.tags])].filter(k=>k!=='end'&&k!=='couple');
-  const line=context==='discover'?m.blurb[+en]:tags.slice(0,2).map(label).join(' · ');
+  const tags=[...new Set([...(parts||[]),...(context==='discover'?q.must.filter(k=>hasTag(m,k)):[]),...m.tags])].filter(k=>k!=='end'&&k!=='couple');
+  const line=(context==='discover'&&m.blurb?.[+en])||tags.slice(0,context==='discover'?3:2).map(label).join(' · ');
   const desc=ui('Abrir ','Open ')+title(m);
-  return '<article class="film"><div class="poster"><button class="cover" data-film="'+m.id+'" aria-label="'+desc+'"><img src="'+poster(m)+'" alt=""></button>'+
+  return '<article class="film"><div class="poster"><button class="cover" data-film="'+m.id+'" aria-label="'+desc+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""></button>'+(highlight?badge:'')+
     '<button class="mark" aria-pressed="'+selected+'" data-mark="'+m.id+'" aria-label="'+(selected?ui('Remover da lista','Remove from watchlist'):ui('Salvar na lista','Save to watchlist'))+' · '+title(m)+'">'+ic('book',selected)+'</button></div>'+
-    '<button class="filmname" data-film="'+m.id+'">'+title(m)+'</button><div class="meta">'+m.year+'<i></i>'+m.min+' min</div><p>'+esc(line)+'</p></article>';
+    '<button class="filmname" data-film="'+m.id+'">'+title(m)+'</button><div class="meta">'+m.year+'<i></i>'+runtime(m)+'</div><p>'+esc(line)+'</p></article>';
  }).join('');
 }
 const hasTag=has;
 function renderResults(reset=false){
- list=rank(q,pref);
+ list=spotlight(rank(q,pref),size());
  if(reset||offset>=list.length)offset=0;
  const n=size();
  offset=Math.floor(offset/n)*n;
@@ -171,10 +177,12 @@ function details(id){
  const common=related?.common.slice(0,3).map(t=>label(t).toLowerCase()).join(', ');
  const paragraph=related&&common?ui('Em comum com ','In common with ')+'<b>'+title(index.get(related.id))+'</b> — '+common+'.':'';
  const shared=related?.n?ui(related.n+' pessoas deram nota 4 ou mais aos dois filmes no MovieLens.',related.n+' MovieLens viewers rated both films at least 4 out of 5.'):'';
- const signal=shared||(related?ui('Este par tem menos de três avaliações positivas em comum. A comparação usa apenas os atributos dos filmes.','This pair has fewer than three shared positive ratings. Only film attributes are used for this comparison.'):active?ui('A ordem segue os filtros, o clima da sessão e a seleção editorial. Marque favoritos em Meu gosto para personalizar a lista.','The order reflects your filters, mood and editorial picks. Choose favorites in My taste to personalize future picks.'):ui('Marque este filme como favorito para incluí-lo nas próximas comparações.','Add this film to your favorites to include it in future comparisons.'));
+ const signal=shared||(related?ui('A comparação deste par usa os atributos dos filmes.','This pair is compared using film attributes alone.'):active?ui('A ordem segue os filtros, o clima da sessão e a seleção editorial. Marque favoritos em Meu gosto para personalizar a lista.','The order reflects your filters, mood and editorial picks. Choose favorites in My taste to personalize future picks.'):ui('Marque este filme como favorito para incluí-lo nas próximas comparações.','Add this film to your favorites to include it in future comparisons.'));
  const action=(k,ico,a,b)=>'<button class="border" data-act="'+k+'" aria-pressed="'+pref[k].includes(id)+'">'+ic(ico,pref[k].includes(id)&&ico!=='eye')+(pref[k].includes(id)?b:a)+'</button>';
- show('<div class="details"><img class="modalposter" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+m.min+' min</div><h2 id="modalTitle">'+title(m)+'</h2><p class="direct">'+esc(m.dir)+'</p><p>'+esc(m.blurb[+en])+'</p></section></div>'+
-  '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||m.tags.filter(k=>k!=='end'&&k!=='couple').slice(0,3).map(label).join(' · '))+'</div>'+
+ show('<div class="details"><img class="modalposter" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+runtime(m)+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
+  (m.dir||altTitle(m)?'<p class="direct">'+(m.dir?esc(m.dir):altTitle(m))+'</p>':'')+
+  (m.blurb?'<p>'+esc(m.blurb[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
+  '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
   (paragraph?'<p>'+paragraph+'</p>':'')+
   '<p>'+signal+'</p><p class="small">'+(active&&q.limit?ui('Dentro do limite de ','Within your ')+q.limit+ui(' minutos. ',' minute limit. '):'')+
   (active&&q.must.includes('end')?ui('O filtro de desfecho foi respeitado.','Your ending filter is applied.'):'')+'</p></div><div class="buttons">'+
@@ -213,9 +221,40 @@ function profileGrid(){
  const v=norm($('find').value);
  $('pinned').innerHTML='<div class="minirow">'+['likes','seen'].map(k=>'<button class="option" data-show="'+k+'">'+(k==='likes'?ui('Favoritos','Favorites'):ui('Vistos','Watched'))+' · '+pref[k].length+'</button>').join('')+'<button class="option" data-show="all">'+ui('Todos','All')+' · '+movies.length+'</button></div>';
  const show=$('profileGrid').dataset.show||'all';
- const found=movies.filter(m=>(show==='all'||pref[show].includes(m.id))&&norm(m.pt+' '+m.en+' '+m.dir+' '+m.year).includes(v));
- $('profileGrid').innerHTML=found.map(m=>'<div class="rowPick"><button data-film="'+m.id+'"><img loading="lazy" src="'+poster(m)+'" alt=""><span>'+title(m)+'<small>'+m.year+'</small></span></button>'+['likes','seen'].map((k,j)=>'<button aria-label="'+(j?ui('Visto','Seen'):ui('Favorito','Favorite'))+' · '+title(m)+'" data-pref="'+k+':'+m.id+'" aria-pressed="'+pref[k].includes(m.id)+'">'+ic(j?'eye':'heart',!j&&pref[k].includes(m.id))+'</button>').join('')+'</div>').join('')||'<p>'+ui('Nenhum filme encontrado.','No films found.')+'</p>';
+ const found=movies.filter(m=>(show==='all'||pref[show].includes(m.id))&&norm(m.pt+' '+m.en+' '+(m.dir||'')+' '+m.year).includes(v));
+ $('profileGrid').innerHTML=found.map(m=>'<div class="rowPick"><button data-film="'+m.id+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><span>'+title(m)+'<small>'+m.year+'</small></span></button>'+['likes','seen'].map((k,j)=>'<button aria-label="'+(j?ui('Visto','Seen'):ui('Favorito','Favorite'))+' · '+title(m)+'" data-pref="'+k+':'+m.id+'" aria-pressed="'+pref[k].includes(m.id)+'">'+ic(j?'eye':'heart',!j&&pref[k].includes(m.id))+'</button>').join('')+'</div>').join('')||'<p>'+ui('Nenhum filme encontrado.','No films found.')+'</p>';
  $('pinned').querySelector('[data-show="'+show+'"]').setAttribute('aria-pressed',true);
+}
+let tasteSearch='',tasteGenre='',tastePage=0;
+const tasteMovies=movies.filter(m=>picks.has(m.id));
+function taste(){
+ const searchLabel=ui('Buscar por título ou ano','Search by title or year');
+ const genreLabel=ui('Todos os gêneros','All genres');
+ $('sub').innerHTML='<section class="curation"><div class="tasteHead">'+avatar+'<div><h1>Guilherme’s <em>Taste</em></h1>'+
+ '<p>'+ui('Uma seleção pessoal de '+picks.size+' títulos. Escolha um para descobrir outros com algo em comum.','A personal selection of '+picks.size+' titles. Pick one to discover others like it.')+'</p></div></div>'+
+ '<div class="shelfTools"><label class="searchbox">'+ic('search')+'<input type="search" id="tasteFind" aria-label="'+searchLabel+'" placeholder="'+searchLabel+'"></label>'+
+ '<select id="tasteGenre" aria-label="'+ui('Filtrar por gênero','Filter by genre')+'"><option value="">'+genreLabel+'</option>'+
+ genres.filter(g=>tasteMovies.some(m=>has(m,g))).sort((a,b)=>label(a).localeCompare(label(b))).map(g=>'<option value="'+g+'">'+label(g)+'</option>').join('')+'</select>'+
+ '<div class="turn"><small role="status" id="tasteCount"></small><button id="tastePrev" aria-label="'+ui('Página anterior','Previous page')+'">'+ic('prev')+'</button><button id="tasteNext" aria-label="'+ui('Próxima página','Next page')+'">'+ic('next')+'</button></div></div>'+
+ '<div id="tasteGrid" class="films"></div></section>';
+ $('tasteFind').value=tasteSearch;$('tasteGenre').value=tasteGenre;
+ $('tasteFind').oninput=e=>{tasteSearch=e.target.value;tastePage=0;tasteGrid()};
+ $('tasteGenre').onchange=e=>{tasteGenre=e.target.value;tastePage=0;tasteGrid()};
+ $('tastePrev').onclick=()=>{tastePage--;tasteGrid()};
+ $('tasteNext').onclick=()=>{tastePage++;tasteGrid()};
+ tasteGrid();
+}
+function tasteGrid(){
+ const term=norm(tasteSearch);
+ const first=[130,37,30,20,45];
+ const found=tasteMovies.filter(m=>(!tasteGenre||has(m,tasteGenre))&&norm(m.en+' '+m.pt+' '+m.year).includes(term))
+ .sort((a,b)=>((first.indexOf(a.id)+1)||99)-((first.indexOf(b.id)+1)||99)||(en?a.en:a.pt).localeCompare(en?b.en:b.pt,en?'en':'pt-BR'));
+ const n=size()*2;
+ tastePage=Math.max(0,Math.min(tastePage,Math.ceil(found.length/n)-1));
+ const start=tastePage*n;
+ $('tasteCount').textContent=found.length?(start+1)+'–'+Math.min(found.length,start+n)+ui(' de ',' of ')+found.length:ui('Nenhum resultado','No matches');
+ $('tastePrev').disabled=!start;$('tasteNext').disabled=start+n>=found.length;
+ $('tasteGrid').innerHTML=cards(found.slice(start,start+n).map(m=>({m})),'taste')||'<p class="noMatch">'+ui('Nenhum título encontrado. Tente outro nome ou gênero.','No matches. Try a different title or genre.')+'</p>';
 }
 function library(){
  $('sub').innerHTML='<div class="eyebrow">Aftertaste</div><h1>'+ui('Minha lista','Watchlist')+'</h1><p class="summary">'+ui('Salvos neste navegador. Use o marcador para adicionar ou remover filmes.','Saved in this browser. Use the bookmark to add or remove films.')+'</p>'+(pref.saved.length?'<div class="films">'+cards([...pref.saved].reverse().map(id=>({m:index.get(id)})),'saved')+'</div>':'<a href="#discover" class="gold">'+ui('Escolher um filme','Find a film')+'</a>');
@@ -248,7 +287,7 @@ function comparison(){
   for(const button of $('timeCaps').children)button.setAttribute('aria-pressed',+button.dataset.minutes===minutes);
   const {before,requested,after}=compare(reference,sessionChoice,minutes,en?'en':'pt');
   const column=(name,matches)=>{
-   const rows=matches.slice(0,3).map(({m})=>'<li><img loading="lazy" alt="" src="'+poster(m)+'"><span>'+title(m)+'<small>'+m.year+' · '+m.min+' min</small></span></li>').join('');
+   const rows=matches.slice(0,3).map(({m})=>'<li><img loading="lazy" alt="" referrerpolicy="no-referrer" src="'+poster(m)+'"><span>'+title(m)+'<small>'+m.year+' · '+m.min+' min</small></span></li>').join('');
    return '<div><h3>'+name+'</h3><small>'+matches.length+(matches.length===1?ui(' candidato',' candidate'):ui(' candidatos',' candidates'))+'</small><ol>'+rows+'</ol></div>';
   };
   $('compareLists').innerHTML=column(ui('Só a referência','Reference only'),before)+column(ui('Com o pedido de hoje','With tonight’s request'),after);
@@ -270,9 +309,9 @@ function comparison(){
 }
 function page(top=true){
  if($('popup').open)$('popup').close();
- where=location.hash.slice(1);if(!['profile','saved','project'].includes(where))where='discover';
+ where=location.hash.slice(1);if(!['taste','profile','saved','project'].includes(where))where='discover';
  setNav();$('discover').hidden=where!=='discover';$('sub').hidden=where==='discover';
- if(where==='discover')renderResults();else if(where==='profile')profile();else if(where==='saved')library();else {$('sub').innerHTML=research(en,facts);comparison()}
+ if(where==='discover')renderResults();else if(where==='taste')taste();else if(where==='profile')profile();else if(where==='saved')library();else {$('sub').innerHTML=research(en,facts);comparison()}
  if(top)window.scrollTo(0,0);
 }
 function goResults(){
@@ -294,14 +333,19 @@ $('next').onclick=()=>{if(offset+size()<list.length)offset+=size();renderResults
 $('info').onclick=()=>{location.hash='project';if(where==='project')window.scrollTo(0,0)};
 $('close').onclick=()=>$('popup').close();
 $('popup').onclick=e=>{if(e.target===$('popup')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
+const similarText=m=>ui('Um filme parecido com '+m.pt,'A film similar to '+m.en);
 for(const l of ['pt','en'])$(l).onclick=()=>{
  let dirty=$('query').value!==text;let val=$('query').value;
- en=l==='en';const preset=examples.find(x=>x.includes(text));if(preset)text=preset[+en];
+ const ref=q.refs.length===1&&index.get(q.refs[0]);
+ const generated=ref&&text===similarText(ref);
+ en=l==='en';if(generated)text=similarText(ref);
+ const preset=examples.find(x=>x.includes(text));if(preset)text=preset[+en];
  try{localStorage.setItem('aftertaste-lang',l)}catch{}
  const url=new URL(location.href);url.searchParams.set('lang',l);window.history.replaceState(null,'',url);
  translate();if(dirty)$('query').value=val;page(false);
 };
 document.addEventListener('click',event=>{
+ if(event.target.closest('.tasteSeal')&&$('popup').open)$('popup').close();
  const b=event.target.closest('button');if(!b)return;
  const d=b.dataset;
  if(d.film)details(+d.film);
@@ -314,11 +358,11 @@ document.addEventListener('click',event=>{
   }
  }else if(d.act){
    const id=current;toggle(d.act,id);
-   if(where==='profile')profileGrid();else if(where==='saved')library();else renderResults();
+   if(where==='profile')profileGrid();else if(where==='saved')library();else if(where==='taste')tasteGrid();else renderResults();
    if(where==='saved'&&!pref.saved.includes(id))$('popup').close();else{details(id);$('content').querySelector('[data-act="'+d.act+'"]').focus({preventScroll:true})}
  }else if(d.similar!==undefined){
    const m=index.get(current);$('popup').close();
-   text=ui('Um filme parecido com ','A film similar to ')+m.en;$('query').value=text;
+   text=similarText(m);$('query').value=text;
    q=blank();q.refs=[m.id];q.novelty=0;q.detected=true;offset=0;
    if(where==='discover'){renderResults();$('choices').scrollIntoView()}else location.hash='discover';
  }else if(d.pref){
@@ -342,5 +386,5 @@ document.addEventListener('click',event=>{
  else if(d.apply!==undefined){text=$('query').value.trim();q=draft;q.detected=true;$('popup').close();renderResults(true);goResults()}
 });
 window.addEventListener('hashchange',()=>page());
-let lastSize=size();window.addEventListener('resize',()=>{if(lastSize!==size()){lastSize=size();if(where==='discover')renderResults(true)}});
+let lastSize=size();window.addEventListener('resize',()=>{if(lastSize!==size()){lastSize=size();if(where==='discover')renderResults(true);else if(where==='taste')tasteGrid()}});
 translate();page();

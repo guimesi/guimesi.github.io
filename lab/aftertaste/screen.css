@@ -90,3 +90,45 @@ footer{margin-top:56px;flex-wrap:wrap;gap:12px;font-size:.8rem}#sub{padding-top:
 #compareLists li{display:flex;align-items:center;gap:14px;font-weight:600;line-height:1.3;border-top:1px solid var(--line);padding:12px 0;min-height:105px}
 #compareLists img{width:52px;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
 @media(max-width:620px){#compareLists{gap:12px}#compareLists h3{font-size:.95rem;min-height:3em}#compareLists li{align-items:flex-start;gap:7px;display:flex;flex-direction:column;font-size:.91rem;min-height:210px}#compareLists img{width:74px}#compareLists small{font-size:.8rem}}
+
+/* Personal selections */
+.pixel{image-rendering:pixelated;border-radius:50%;object-fit:cover;background:#ffd99e}
+#tasteNav,.tasteSeal,.tasteHead,.shelfTools{display:flex;align-items:center}
+#tasteNav{gap:7px}
+#tasteNav .pixel{width:25px;height:25px}
+.tasteSeal{width:fit-content;max-width:calc(100% - 14px);gap:6px;padding:3px 10px 3px 3px;border-radius:22px;border:1px solid #fed39c99;background:#18110df5;color:#ffcf94;font-size:.75rem;line-height:1.15;font-weight:700;box-shadow:0 2px 12px #08050855}
+.tasteSeal:hover{background:#3c291a;border-color:var(--gold)}
+.tasteSeal .pixel{width:24px;height:24px}
+.poster .tasteSeal{position:absolute;bottom:8px;left:7px}
+.details .tasteSeal{margin-top:12px;max-width:100%}
+.tasteHead{gap:22px}
+.tasteHead .pixel{width:86px;height:86px;border:2px solid var(--gold)}
+.tasteHead h1{font-size:clamp(2.5rem,5vw,4rem)}
+.tasteHead p{margin-top:12px;color:#d0cac6}
+.shelfTools{gap:14px;margin:34px 0 27px}
+.shelfTools .searchbox{flex:1;min-width:0;max-width:455px}
+.shelfTools input{min-width:0;height:45px}
+.shelfTools select{height:47px;color:var(--text);background:#1b191b;border:1px solid #ffffff38;border-radius:12px;padding:0 13px}
+.shelfTools .turn{margin-left:auto}
+.noMatch{grid-column:1/-1;color:var(--sub)}
+@media(min-width:781px){nav{position:static;transform:none;gap:clamp(16px,2vw,36px)}}
+@media(min-width:781px) and (max-width:940px){nav{font-size:.8rem;gap:14px}#tasteNav .pixel{display:none}}
+@media(max-width:780px){.shelfTools{flex-wrap:wrap;gap:12px}.shelfTools .searchbox{flex:1 0 100%;max-width:none}.tasteHead{align-items:flex-start;gap:14px}.tasteHead .pixel{width:60px;height:60px}}
+@media(max-width:620px){
+ nav{font-size:clamp(.72rem,3.15vw,.85rem);gap:8px}
+ #projectNav{display:none}
+ #tasteNav{gap:4px}
+ #tasteNav .pixel{width:19px;height:19px}
+ .tasteHead{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
+ .tasteHead>div{display:contents}
+ .tasteHead h1{font-size:clamp(1.7rem,7.85vw,2.6rem)}
+ .tasteHead p{margin:0;grid-column:1/-1;font-size:.95rem}
+ .tasteHead .pixel{width:48px;height:48px}
+ .shelfTools{margin-top:20px}
+ .shelfTools select{padding:0 7px;max-width:49%;font-size:.85rem;height:40px}
+ .shelfTools .turn small{display:block;font-size:.735rem}
+ .tasteSeal{font-size:.69rem;padding-right:6px;gap:4px}
+ .tasteSeal .pixel{width:22px;height:22px}
+}
+@media(max-width:390px){#tasteNav .pixel{display:none}.shelfTools .turn{gap:5px}.shelfTools select{width:44%}}
+@media(max-width:350px){nav{gap:4px;font-size:.67rem}.shelfTools .turn small{font-size:.66rem}.shelfTools select{width:41%}}

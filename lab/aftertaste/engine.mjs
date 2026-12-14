@@ -1,19 +1,23 @@
-import {movies} from './catalog.mjs';
+import {movies,picks} from './collection.mjs';
 import {coLikes} from './neighbors.mjs';
 
 export const index=new Map(movies.map(m=>[m.id,m]));
 export const labels={
+ doc:['Documentário','Documentary'],war:['Guerra','War'],western:['Faroeste','Western'],sport:['Esporte','Sport'],
  rom:['Romance','Romance'],com:['Comédia','Comedy'],drama:['Drama','Drama'],scifi:['Ficção científica','Sci-fi'],thrill:['Suspense','Thriller'],mystery:['Mistério','Mystery'],crime:['Crime','Crime'],action:['Ação','Action'],horror:['Terror','Horror'],animation:['Animação','Animation'],fantasy:['Fantasia','Fantasy'],adventure:['Aventura','Adventure'],family:['Família','Family'],music:['Música','Music'],br:['Brasil','Brazil'],
  light:['Leve','Light'],warm:['Aconchegante','Cozy'],inspire:['Inspirador','Inspiring'],tender:['Delicado','Tender'],sad:['Melancólico','Melancholic'],tense:['Tenso','Tense'],dark:['Sombrio','Dark'],odd:['Inusitado','Offbeat'],quiet:['Contemplativo','Contemplative'],fast:['Ritmo rápido','Fast-paced'],slow:['Ritmo lento','Slow-paced'],city:['Vida urbana','City life'],talk:['Bons diálogos','Dialogue'],nostalgia:['Nostalgia','Nostalgia'],travel:['Viagem','Travel'],friends:['Amizade','Friendship'],visual:['Fotografia','Cinematography'],end:['Final feliz','Happy ending'],classic:['Clássico','Classic'],modern:['Desde 2010','Since 2010'],couple:['Casal se forma','New couple'],romcom:['Comédia romântica','Romantic comedy']
 };
-export const genres=Object.keys(labels).slice(0,15);
-export const tone=Object.keys(labels).slice(15,25);
+export const genres=Object.keys(labels).slice(0,19);
+export const tone=Object.keys(labels).slice(19,29);
 export function norm(s){
  return s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 }
 const extras={2:['harry e sally','when harry met sally'],4:['amelie poulain'],11:['10 coisas que odeio em voce'],14:['pride and prejudice'],20:['se meu apartamento falasse'],26:['singing in the rain'],30:['vertigo'],45:['fa yeung nin wa'],53:['brilho eterno'],56:['la la land'],57:['500 dias com ela'],69:['grand budapest hotel'],76:['senhor dos aneis','lord of the rings','lotr'],95:['seven'],108:['central do brasil'],110:['wall e','walle'],130:['portrait of a lady on fire','portrait de la jeune fille en feu','retrato de uma jovem em chamas'],134:['plus one'],141:['os rejeitados']};
-const names=movies.flatMap(m=>[m.en,m.pt,...(extras[m.id]||[])].map(v=>[norm(v),m.id])).sort((a,b)=>b[0].length-a[0].length);
+const names=movies.flatMap(m=>[...new Set([m.en,m.pt,...(extras[m.id]||[])].map(norm))].filter(Boolean)
+ .flatMap(t=>[[t+' '+m.year,m.id],[t,m.id]])).sort((a,b)=>b[0].length-a[0].length);
+const ambiguous=new Set(['after','fall','smile','yesterday','nope','sorria','friends','adolescence','adolescencia']);
 const patterns={
+ doc:'documentario[s]?|documentary|documentaries',war:'guerra|war',western:'faroeste|western[s]?',sport:'esporte[s]?|sport[s]?',
  rom:'romcom|rom com|romance[s]?|romantica[s]?|romantico[s]?|romantic|amor|apaixonar|love story|love again|believe in love|fall in love|casal|comedia romantica',
  com:'romcom|rom com|comedia[s]?|comedy|comedies|engracado|engracada|divertido|rir|dar risada[s]?|funny|laugh|hilario|hilarious|humor',
  drama:'drama[s]?|dramatic[oa]?|dramatic',thrill:'suspense|thriller[s]?|suspenseful',mystery:'misterio|mystery|detetive|investigacao|detective|whodunit|plot twist|reviravolta[s]?|mind bending|quebra cabeca',crime:'crime|policial|criminoso|gangster',action:'acao|action|adrenalina',horror:'terror|horror|scary|assustador|sustos?',scifi:'ficcao(?: cientifica)?|sci fi|scifi|science fiction|futurista|espaco|space',animation:'animacao|animado|desenho|animation|animated|anime|animes',fantasy:'fantasia|fantasy|magic[oa]|magical',adventure:'aventura|aventuras|adventure',family:'familia|family|criancas|kids|children',music:'musica[l]?|musicais|music|musicals?',br:'brasil|brasileir[oa]s?|nacional|brazilian|brazil',
@@ -25,7 +29,7 @@ const patterns={
  couple:'casal se forma|se apaixonam|formacao do casal|forme o casal|formasse o casal|friends to lovers|fall in love|viram um casal|casal se formando'
 };
 const arc=new Set([1,2,4,6,7,8,10,11,13,14,21,22,24,26,29,45,53,54,55,56,57,74,110,130,133,134]);
-export const has=(m,k)=>k==='romcom'?m.tags.includes('rom')&&m.tags.includes('com'):k==='classic'?m.year<1980:k==='modern'?m.year>=2010:k==='couple'?arc.has(m.id):m.tags.includes(k);
+export const has=(m,k)=>k==='romcom'?m.tags.includes('rom')&&m.tags.includes('com'):k==='classic'?m.year<1980:k==='modern'?m.year>=2010:k==='couple'?arc.has(m.id)||m.tags.includes('couple'):m.tags.includes(k);
 export const blank=()=>({must:[],want:[],avoid:[],refs:[],blocked:[],limit:0,after:0,before:0,novelty:1,detected:false});
 const neg=/(?:^| )(?:sem|nada de|evitar|evite|nao gosto de|nao quero|nao tenha|nao seja|menos|no|avoid|not|nothing|without|dont want|dont like|nao curto)(?: (?:nenhum|nenhuma|de|um|uma|muito|algo|nada|filmes?|que|me|faca|a|any|too|to|something|more|movies?)){0,4} $/;
 const distinct=a=>Array.from(new Set(a));
@@ -39,7 +43,7 @@ export function parse(text){
   const at=s.indexOf(token);
   if(at<0)continue;
   const before=s.slice(0,at+1);
-  if(name.length<=3&&!/(?:like|love|amei|adoro|tipo|de|como|filme|vi|movie|gosto|inspirado em|similar to) $/.test(before)&&s.trim()!==name)continue;
+  if((name.length<=3||ambiguous.has(name))&&!/(?:like|love|amei|adoro|tipo|de|como|filme|vi|movie|gosto|inspirado em|similar to) $/.test(before)&&s.trim()!==name)continue;
   if(neg.test(before)||/(?:ja vi|assisti|already seen|watched|odeio) $/.test(before))q.blocked.push(id);
   else q.refs.push(id);
   s=s.split(token).join(' ');
@@ -89,13 +93,17 @@ export function parse(text){
  return q;
 }
 export function match(m,q){
- return q.must.every(k=>has(m,k))&&!q.avoid.some(k=>has(m,k))&&(!q.limit||m.min<=q.limit)&&(!q.after||m.year>=q.after)&&(!q.before||m.year<=q.before)&&!q.blocked.includes(m.id);
+ return q.must.every(k=>has(m,k))&&!q.avoid.some(k=>has(m,k))&&(!q.limit||(m.min>0&&m.min<=q.limit))&&(!q.after||m.year>=q.after)&&(!q.before||m.year<=q.before)&&!q.blocked.includes(m.id);
 }
-const features=m=>m.tags.filter(k=>k!=='end');
+const features=m=>m.tags.filter(k=>k!=='end'&&k!=='couple');
+const pos=new Map(movies.map((m,i)=>[m.id,i]));
+const similarities=movies.map(()=>new Float64Array(movies.length).fill(-1));
 function likeness(a,b){
+ const i=pos.get(a.id),j=pos.get(b.id);
+ if(similarities[i][j]>=0)return similarities[i][j];
  const a1=features(a),b1=features(b);
  const common=a1.filter(x=>b1.includes(x));
- return common.length/Math.sqrt(a1.length*b1.length);
+ return similarities[i][j]=similarities[j][i]=common.length/Math.sqrt(a1.length*b1.length);
 }
 export function score(m,q,profile){
  const aff=distinct([...q.refs,...profile.likes]).map(i=>index.get(i)).filter(Boolean).map(f=>{
@@ -112,19 +120,46 @@ export function score(m,q,profile){
  const value=(q.want.length?1-wt:0)*mood+wt*familiar+.045*prior;
  return {m,aff,parts,mood,familiar,value};
 }
-export function rank(q,profile={likes:[],seen:[]}){
+export function rank(q,profile={likes:[],seen:[]},pool=movies){
  const avoid=new Set([...profile.seen,...profile.likes,...q.refs]);
- const candidates=movies.filter(m=>match(m,q)&&!avoid.has(m.id)).map(m=>score(m,q,profile));
+ const candidates=pool.filter(m=>match(m,q)&&!avoid.has(m.id)).map(m=>score(m,q,profile));
  const ordered=[];
  const penalty=[.015,.095,.34][q.novelty];
+ // Keep a five-item window per candidate instead of rescoring all five neighbors.
+ const windows=new Map(candidates.map(c=>[c,new Float64Array(5)]));
  while(candidates.length){
+  const last=ordered.at(-1)?.m;
   let best=-Infinity,idx=0;
   candidates.forEach((c,i)=>{
-    const near=Math.max(0,...ordered.slice(-5).map(p=>likeness(p.m,c.m)+(p.m.dir===c.m.dir ? .3 : 0)));
+    const w=windows.get(c);
+    if(last)w[(ordered.length-1)%5]=likeness(last,c.m)+(last.dir&&last.dir===c.m.dir ? .3 : 0);
+    const near=Math.max(w[0],w[1],w[2],w[3],w[4]);
     const v=c.value-penalty*near;
     if(v>best){idx=i;best=v}
   });
   ordered.push(candidates.splice(idx,1)[0]);
  }
  return ordered;
+}
+
+// Only mix already eligible candidates. A personal pick can take a slot
+// among near ties, never at the cost of a better match for the requested mood.
+export function spotlight(rows,width){
+ const items=rows.slice(),selected=new Set();
+ for(let start=0;start<items.length;start+=width){
+  const end=Math.min(start+width,items.length),page=items.slice(start,end);
+  const eligible=row=>picks.has(row.m.id)&&(!page[0].parts.length||row.mood>=page[0].mood);
+  const found=page.filter(eligible).slice(0,2);
+  if(!found.length){
+   const threshold=page.at(-1).value-.05;
+   const next=items.findIndex((row,i)=>i>=end&&row.value>=threshold&&eligible(row));
+   if(next>=0){
+    const [pick]=items.splice(next,1);
+    items.splice(Math.min(start+2,end-1),0,pick);
+    found.push(pick);
+   }
+  }
+  for(const item of found)selected.add(item.m.id);
+ }
+ return items.map(row=>({...row,highlight:selected.has(row.m.id)}));
 }

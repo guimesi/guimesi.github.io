@@ -1,5 +1,7 @@
 // The project page, command-line comparison and parity tests use the same inputs.
-import {blank, parse, rank} from './engine.mjs';
+import {blank, parse, rank as scorePool} from './engine.mjs?v=taste1';
+import {movies as baseline} from './catalog.mjs';
+const rank=q=>scorePool(q,undefined,baseline);
 
 export const examples=[
  ['Adoro In the Mood for Love, mas hoje quero um romance leve e sem final triste.','I love In the Mood for Love, but tonight I want a light romance. No sad endings.'],

@@ -16,3 +16,10 @@ Title, release year, director and runtime metadata were checked with Cinemeta, h
 The web demo uses film posters sourced via MetaHub (https://images.metahub.space/). Poster artwork belongs to its respective rights holders and is excluded from the standalone recommendation engine download. The demo draws a geometric cover locally if a poster is unavailable.
 Film notes, tags and mood labels are editorial interpretations. Runtime can vary by release. The cinema header is an AI-generated illustration.
 DM Sans and Playfair Display use the SIL Open Font License, included in dmsans-OFL.txt and playfairdisplay-OFL.txt.
+
+EXTENDED COLLECTION
+Guilherme’s Taste identifies a set of personal selections. No individual ratings, activity timestamps or reviews are included.
+The original MovieLens experiment and its comparison use the original 95 films. Additional titles use content features only.
+Public title IDs, years, genres and runtimes were cross-checked against IMDb, MovieLens and the IMDb title catalogue at https://github.com/EduDev-Commons/Datasets-Updated/tree/main/imdb-title-catalogue
+Information courtesy of IMDb (https://www.imdb.com). Used for a non-commercial portfolio demonstration. See https://developer.imdb.com/non-commercial-datasets/
+For additional films, a browser may request artwork from MetaHub by public IMDb ID. Search queries and the local preference lists are not sent with those requests.
