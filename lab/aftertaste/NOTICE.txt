@@ -44,3 +44,16 @@ IMDb records are omitted. Original catalog identifiers, titles, runtimes,
 ranking features and personal picks are unchanged. Source datasets can contain
 errors, and country/language lists may be incomplete. Missing facts remain
 empty. The prior editorial ending labels are not rendered in film profiles.
+
+CATALOG ENRICHMENT — TASTE EDITORIAL PASS
+taste-editorial.mjs adds 107 original, bilingual, spoiler-avoiding editorial
+descriptions to complete the current 196-title personal selection. Manually
+compiled director, original title, country, language and format details are
+marked as editorial; not every field is independently verified. Where included,
+editorial references point to the relevant distributor, festival, classification
+authority, or title listing. Country and language fields may be partial.
+Original rankings, title IDs, years, runtimes and user preferences are unchanged.
+The documentary You Can See Everything (2026) has a title-specific reference to
+the Australian classification record; existing ranking tags are deliberately
+not revised in this editorial pass. Formats distinguish feature-length TV
+episodes and stand-up specials from films when explicitly cataloged.

@@ -1,9 +1,9 @@
-import {movies,picks} from './collection.mjs?v=metadata2';
-import {metadataSearch} from './film-metadata.mjs?v=metadata2';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata2';
+import {movies,picks} from './collection.mjs?v=metadata3';
+import {metadataSearch} from './film-metadata.mjs?v=metadata3';
+import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata3';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=metadata2';
-import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata2';
+import {research} from './study.mjs?v=metadata3';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata3';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={
@@ -31,12 +31,12 @@ const altTitle=m=>m.en!==m.pt?esc(en?m.pt:m.en):'';
 
 const formatLabels={
  feature:['Longa-metragem','Feature film'],short:['Curta-metragem','Short film'],
- miniseries:['Minissérie','Miniseries'],'short-length':['Curta duração','Short length'],
+ miniseries:['Minissérie','Miniseries'],special:['Especial','Special'],episode:['Episódio de TV','TV episode'],'short-length':['Curta duração','Short length'],
  'feature-length':['Longa duração','Feature length']
 };
 function localizedCode(code,type){
  const special={
-  CSK:['Tchecoslováquia','Czechoslovakia'],cmn:['Mandarim','Mandarin'],
+  CSK:['Tchecoslováquia','Czechoslovakia'],SU:['União Soviética','Soviet Union'],cmn:['Mandarim','Mandarin'],
   nan:['Taiwanês','Taiwanese'],kvk:['Língua de sinais coreana','Korean Sign Language'],
   zxx:['Sem diálogo falado','No spoken dialogue'],yue:['Cantonês','Cantonese']
  };
@@ -60,9 +60,10 @@ function catalogFacts(m){
  ].join('');
  const missing=i.note?'':'<p class="catalog-pending">'+ui('Nota editorial ainda não disponível. O perfil acima usa os atributos já catalogados.','Editorial note not available yet. The profile above uses the existing catalog attributes.')+'</p>';
  const source=i.source?'<a class="catalog-source" href="'+esc(i.source)+'" target="_blank" rel="noopener noreferrer">'+ui('Referência dos metadados','Metadata reference')+' ↗</a>':'';
+ const editorialRef=i.editorialReference&&i.editorialReference!==i.source?'<a class="catalog-source" href="'+esc(i.editorialReference)+'" target="_blank" rel="noopener noreferrer">'+ui('Referência editorial','Editorial reference')+' ↗</a>':'';
  const manualNote=i.editorial?'<p class="catalog-pending">'+ui('Ficha com informações editoriais compiladas manualmente; alguns campos ainda precisam de conferência.','Manually compiled editorial information; some fields still need verification.')+'</p>':'';
  const dataNote=i.metadataMatch?'<p class="catalog-pending">'+ui('Dados cruzados com base externa; países e idiomas podem estar incompletos.','Matched to an external dataset; country and language lists may be incomplete.')+'</p>':'';
- return '<section class="catalog-facts"><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+missing+manualNote+dataNote+source+'</section>';
+ return '<section class="catalog-facts"><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+missing+manualNote+dataNote+source+editorialRef+'</section>';
 }
 
 // Use original artwork when available and a local fallback on network errors.

@@ -1,3 +1,4 @@
+import {tasteEditorial} from './taste-editorial.mjs?v=metadata3';
 /* Catalog enrichment. Facts from exact IMDb ID + year, or unique title/year
  * and compatible runtime where no external ID is available. Editorial entries
  * are manually compiled, not independently verified in full. Notes are original.
@@ -811,20 +812,21 @@ const groups={
 // Length categories are not claims about the production format. The null runtimes in the
 // existing collection explicitly identify miniseries. A title-specific verified format wins.
 export function enrichFilm(movie){
- const manual=editorialMetadata[movie.imdb], imported=datasetMetadata[movie.imdb];
+ const manual=editorialMetadata[movie.imdb], imported=datasetMetadata[movie.imdb], taste=tasteEditorial[movie.imdb];
  const grouped=Object.fromEntries(Object.entries(groups).map(([key,codes])=>[key,movie.tags.filter(tag=>codes.includes(tag))]));
  const lengthBand=movie.min==null?null:movie.min<40?'short-length':'feature-length';
- const format=manual?.format||(movie.min==null?'miniseries':null);
+ const format=taste?.format||manual?.format||(movie.min==null?'miniseries':null);
  return {...movie,info:{
   ...grouped,format,lengthBand,decade:Math.floor(movie.year/10)*10,
-  director:movie.dir||imported?.director||manual?.director||null,
-  originalTitle:imported?.originalTitle||manual?.originalTitle||null,
-  countries:manual?.countries||imported?.countries||[],
-  languages:manual?.languages||imported?.languages||[],
-  note:manual?.note||movie.blurb||null,
+  director:taste?.director||movie.dir||imported?.director||manual?.director||null,
+  originalTitle:imported?.originalTitle||manual?.originalTitle||taste?.originalTitle||null,
+  countries:manual?.countries|| (imported?.countries?.length?imported.countries:taste?.countries)||[],
+  languages:manual?.languages|| (imported?.languages?.length?imported.languages:taste?.languages)||[],
+  note:manual?.note||movie.blurb||taste?.note||null,
   source:imported?.source||null,
+  editorialReference:taste?.reference||null,
   metadataMatch:imported?.match||null,
-  editorial:!!manual,
+  editorial:!!(manual||taste),
   // Editorial recommendation signals, deliberately NOT rendered in spoiler-free metadata.
   ending:movie.tags.includes('end')?'happy':null,
   couple:movie.tags.includes('couple')?true:null
