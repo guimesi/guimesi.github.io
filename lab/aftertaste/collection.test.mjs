@@ -4,15 +4,15 @@ import {examples,compare,references,sessions,limits} from './scenarios.mjs';
 import {research} from './study.mjs';
 import {facts} from './neighbors.mjs';
 import assert from 'node:assert/strict';
-assert.equal(movies.length,606);assert.equal(index.size,movies.length);
-assert.equal(new Set(movies.map(m=>m.imdb)).size,606);
-assert.equal(picks.size,197); for(const id of picks)assert(index.has(id));
+assert.equal(movies.length,605);assert.equal(index.size,movies.length);
+assert.equal(new Set(movies.map(m=>m.imdb)).size,605);
+assert.equal(picks.size,196); for(const id of picks)assert(index.has(id));
 for(const m of movies) {
  assert(m.tags.length&&m.en&&m.pt&&m.img);
  for(const t of m.tags)assert(labels[t],m.en+':'+t);
  assert(!match(m,{...blank(),limit:1}));
 }
-for(const lang of [false,true])assert(research(lang,facts).includes('606'));
+for(const lang of [false,true])assert(research(lang,facts).includes('605'));
 const selected=[...picks];
 let count=0;
 for(const [pt,en] of examples){
@@ -55,4 +55,4 @@ for(const ref of references)for(const i of sessions.keys())for(const m of limits
  assert(a.after.every(r=>r.m.id<1000&&(!m||r.m.min<=m)));
  assert.deepEqual(a.after.map(r=>r.m.id),b.after.map(r=>r.m.id));
 }
-console.log(count,'result pages / 606 films / 197 selections /',references.length*sessions.length*limits.length,'bilingual comparisons OK');
+console.log(count,'result pages / 605 films / 196 selections /',references.length*sessions.length*limits.length,'bilingual comparisons OK');
