@@ -39,7 +39,7 @@ for(let seed=1001;seed<=2000;seed++){
 }
 assert(Math.abs(own/n-metrics.self_a.mean)<1e-9);
 assert(Math.abs(other/n-metrics.direct.mean)<1e-9);
-for(const [file,sep] of [['index.html',','],['en.html','.']]){
+for(const [file,sep] of [['pt.html',','],['index.html','.']]){
  const home=read('../'+file).split('id="study-babel"')[1].split('</dialog>')[0];
  const means=[own,other].map(sum=>(sum*100/n).toFixed(1).replace('.',sep)+'%').join(' → ');
  assert(home.includes(means));

@@ -148,7 +148,7 @@
     series.querySelector('span').textContent = extra ? 'Cinema' : t('Anatomia de um assistente de IA','Anatomy of an AI Assistant');
     series.querySelector('b').textContent = extra ? 'Extra' : '0'+(current+1)+' / 08';
     const home = byId('home');
-    home.href = (en ? '../../en.html' : '../../') + '#' + homeTarget(projects[current][0]);
+    home.href = (en ? '../../' : '../../pt.html') + '#' + homeTarget(projects[current][0]);
     home.setAttribute('aria-label',t('Voltar ao portfólio','Back to portfolio'));
     home.querySelector('.long').textContent = home.getAttribute('aria-label');
     home.querySelector('.short').textContent = t('Portfólio','Portfolio');

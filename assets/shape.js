@@ -29,7 +29,7 @@ function parametric(canvas,makeSurface) {
    spot(at,(1-dx)*(1-dy)*q,r,g,b);spot(at+4,dx*(1-dy)*q,r,g,b);
    spot(at+w*4,(1-dx)*dy*q,r,g,b);spot(at+w*4+4,dx*dy*q,r,g,b);
  }
- return function paint(time=0,horizontal=0,vertical=0){
+ return function paint(time=0,horizontal=0,vertical=0,zoomFactor=1){
   pix.fill(0);ctx.clearRect(0,0,w,h);
   const xrot=1.14+.08*sin(time*.4)+vertical,yrot=-.21+.13*sin(.3*time)+horizontal,zrot=-.23+.12*sin(time*.2);
   const ax=cos(xrot),bx=sin(xrot),ay=cos(yrot),by=sin(yrot),az=cos(zrot),bz=sin(zrot);
@@ -45,7 +45,7 @@ function parametric(canvas,makeSurface) {
     const mx=r+rad*co,my=shift+rad*si*1.16;
     const x=mx*ct,y=mx*st;
     const yy=y*ax-my*bx,zz=y*bx+my*ax,xx=x*ay-zz*by,z=x*by+zz*ay;
-    const zoom=scale*(1+.04*z);
+    const zoom=scale*zoomFactor*(1+.04*z);
     const X=zoom*(az*xx-bz*yy)*1.21+w*.5,Y=zoom*(bz*xx+az*yy)+h*.5;
     const index=i*m+j;px[index]=X;py[index]=Y;
     const depth=min(1,max(.0,.5+.22*z));
@@ -61,7 +61,7 @@ function parametric(canvas,makeSurface) {
   }
   for(const [i,j,a,k,b] of dust){
     const idx=i*m+j;
-    const radius=scale*(a+.015)*.79;
+    const radius=scale*zoomFactor*(a+.015)*.79;
     const x=px[idx]+radius*cos(b*2*PI+time*.34),y=py[idx]+radius*sin(b*2*PI+time*.35);
     point(x,y,(.09+.75*k)*s,157,154,255)
   }

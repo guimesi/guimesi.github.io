@@ -21,7 +21,7 @@
 <body>
   <header>
     <div class="wrap topbar">
-      <a class="logo" href="/"><img class="monogram" src="/assets/go.svg" width="61" height="29" alt="Guilherme Oliveira"></a>
+      <a class="logo" href="/pt.html"><img class="monogram" src="/assets/go.svg" width="61" height="29" alt="Guilherme Oliveira"></a>
       <div class="lang">
         <a lang="pt-BR" hreflang="pt-BR" aria-label="Português" href="/404.html?lang=pt" aria-current="true">PT</a>
         <i></i>
@@ -34,8 +34,8 @@
     <h1>Página não encontrada</h1>
     <p>O link pode estar incompleto ou a página pode ter mudado de endereço.</p>
     <div class="actions">
-      <a class="btn primary" href="/#lab">Explorar o AI Lab <span aria-hidden="true">→</span></a>
-      <a class="btn" href="/">Voltar ao portfólio</a>
+      <a class="btn primary" href="/pt.html#lab">Explorar o AI Lab <span aria-hidden="true">→</span></a>
+      <a class="btn" href="/pt.html">Voltar ao portfólio</a>
     </div>
   </main>
   <script>
@@ -48,9 +48,9 @@
       document.querySelector('h1').textContent = 'Page not found';
       document.querySelector('main p').textContent = 'The link may be incomplete or the page may have moved.';
       const [lab, home] = document.querySelectorAll('main a');
-      lab.href = '/en.html#lab';
+      lab.href = '/#lab';
       lab.firstChild.textContent = 'Explore the AI Lab ';
-      document.querySelector('.logo').href = home.href = '/en.html';
+      document.querySelector('.logo').href = home.href = '/';
       home.textContent = 'Back to portfolio';
     }
   </script>

@@ -68,7 +68,7 @@ function changeLanguage(to){
 }
 function localize(){
  document.documentElement.lang=t('pt-BR','en');
- $('home').href=t('../../#demo-inside-the-black-box','../../en.html#demo-inside-the-black-box');
+ $('home').href=t('../../pt.html#demo-inside-the-black-box','../../#demo-inside-the-black-box');
  $('goExplore').textContent=t('Explorar','Explore');$('goModel').textContent=t('O modelo','The model');
  $('code').innerHTML=icon('code')+t('Código','Code');$('code').setAttribute('aria-label',t('Código, pesos e testes no GitHub','Code, weights and tests on GitHub'));
  pressed($('pt'),!en);pressed($('en'),en);
@@ -240,7 +240,7 @@ function explain(){
  <table><thead><tr>${t('<th>Idioma</th><th>Simples</th><th>Negação</th><th>Contraste</th><th>Total</th>','<th>Language</th><th>Simple</th><th>Negation</th><th>Contrast</th><th>Total</th>')}</tr></thead><tbody>${pairs}</tbody></table>
  <p>${t('O teste usa a mesma gramática artificial do treino. O resultado não mede desempenho em críticas reais, ironia ou texto livre. As probabilidades não foram calibradas. A demo é independente dos modelos e dados da minha pesquisa sobre notícias falsas.','Testing uses the same artificial grammar as training. This result does not measure performance on real reviews, irony or unrestricted text. Probabilities were not calibrated. This demo is separate from the models and data in my fake news research.')}</p>
  <button class="btn" id="tryError">${icon('flow')}${t('Reproduzir o único erro','Reproduce the only error')}</button>
- <div class="links"><a class="btn" href="https://github.com/guimesi/inside-the-black-box" target="_blank" rel="noopener noreferrer">${icon('code')}${t('Código, pesos e testes','Code, weights and tests')}</a><a href="${t('../../#research','../../en.html#research')}">${t('Minha pesquisa','My research')}</a></div></div></section>`;
+ <div class="links"><a class="btn" href="https://github.com/guimesi/inside-the-black-box" target="_blank" rel="noopener noreferrer">${icon('code')}${t('Código, pesos e testes','Code, weights and tests')}</a><a href="${t('../../pt.html#research','../../#research')}">${t('Minha pesquisa','My research')}</a></div></div></section>`;
  $('tryError').onclick=()=>{resetExample(errorIndex);location.hash='explore'};
  $('inspect').onclick=()=>{mode='matrix';location.hash='explore'};
 }

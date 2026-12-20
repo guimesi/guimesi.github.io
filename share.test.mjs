@@ -17,9 +17,9 @@ assert.equal(pages.length,20);
 const images=new Set();
 for(const url of pages){
  const file=local(url),src=read(file),head=src.split('</head>')[0];
- const en=file.endsWith('en.html'),home=!file.startsWith('lab/');
- const ptURL=home?base:new URL('index.html',url).href;
- const enURL=new URL('en.html',url).href;
+ const home=!file.startsWith('lab/'),en=home?file==='index.html':file.endsWith('en.html');
+ const ptURL=home?base+'pt.html':new URL('index.html',url).href;
+ const enURL=home?base:new URL('en.html',url).href;
  const meta=key=>{
   const hits=tags(head,new RegExp('<meta (?:name|property)="'+key+'" content="([^"]+)"','g'));
   assert.equal(hits.length,1,file+' '+key);
@@ -28,7 +28,7 @@ for(const url of pages){
  const lang=en?'en':'pt-BR';
  assert(head.includes('<html lang="'+lang+'">'));
  assert(head.includes('<link rel="canonical" href="'+url+'">'));
- for(const [lc,target] of [['pt-BR',ptURL],['en',enURL],['x-default',ptURL]]){
+ for(const [lc,target] of [['pt-BR',ptURL],['en',enURL],['x-default',home?enURL:ptURL]]){
   assert(pages.includes(target));
   assert(head.includes('<link rel="alternate" hreflang="'+lc+'" href="'+target+'">'),file+' '+lc);
  }
@@ -68,4 +68,6 @@ for(const url of pages){
  }
 }
 assert.equal(images.size,10);
+assert.equal(read('en.html'),read('index.html'),'Legacy English entry stays in sync');
+assert(read('assets/return.js').includes("en ? '../../' : '../../pt.html'"));
 console.log('20 static pages, reciprocal locales, metadata, 10 social cards and thumbnail budgets OK');
