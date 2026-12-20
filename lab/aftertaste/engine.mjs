@@ -1,4 +1,4 @@
-import {movies,picks} from './collection.mjs';
+import {movies,picks} from './collection.mjs?v=metadata1';
 import {coLikes} from './neighbors.mjs';
 
 export const index=new Map(movies.map(m=>[m.id,m]));

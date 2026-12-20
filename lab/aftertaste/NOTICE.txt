@@ -23,3 +23,15 @@ The original MovieLens experiment and its comparison use the original 95 films. 
 Public title IDs, years, genres and runtimes were cross-checked against IMDb, MovieLens and the IMDb title catalogue at https://github.com/EduDev-Commons/Datasets-Updated/tree/main/imdb-title-catalogue
 Information courtesy of IMDb (https://www.imdb.com). Used for a non-commercial portfolio demonstration. See https://developer.imdb.com/non-commercial-datasets/
 For additional films, a browser may request artwork from MetaHub by public IMDb ID. Search queries and the local preference lists are not sent with those requests.
+
+CATALOG ENRICHMENT — PHASE 1
+The additional title-specific metadata in film-metadata.mjs was checked against
+the linked film archive, museum, distributor or festival pages. Each record
+retains its source URL. Country/language lists reflect the consulted source
+and may not cover every production country or spoken language. Romanized titles
+are shown as supplied by the source. The new bilingual notes are original
+editorial descriptions, not copied synopses. Unknown facts are left empty.
+For the remaining titles, structured profiles reorganize existing editorial
+tags; runtime bands alone do not establish film/TV production type. Existing
+runtime values, titles, IDs, recommendation features and personal picks are
+preserved. Ending labels remain editorial and are not exposed in normal cards.

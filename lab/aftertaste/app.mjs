@@ -1,8 +1,9 @@
-import {movies,picks} from './collection.mjs';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=demo2';
+import {movies,picks} from './collection.mjs?v=metadata1';
+import {metadataSearch} from './film-metadata.mjs';
+import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata1';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=taste3';
-import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=demo2';
+import {research} from './study.mjs?v=metadata1';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata1';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={
@@ -27,6 +28,41 @@ const badge='<a class="tasteSeal" href="#taste">'+avatar+'<span>Guilherme’s Ta
 const runtime=m=>m.min?m.min+' min':ui('Minissérie','Miniseries');
 const tagsFor=m=>m.tags.filter(k=>k!=='end'&&k!=='couple');
 const altTitle=m=>m.en!==m.pt?esc(en?m.pt:m.en):'';
+
+const formatLabels={
+ feature:['Longa-metragem','Feature film'],short:['Curta-metragem','Short film'],
+ miniseries:['Minissérie','Miniseries'],'short-length':['Curta duração','Short length'],
+ 'feature-length':['Longa duração','Feature length']
+};
+function localizedCode(code,type){
+ const special={
+  CSK:['Tchecoslováquia','Czechoslovakia'],cmn:['Mandarim','Mandarin'],
+  nan:['Taiwanês','Taiwanese'],kvk:['Língua de sinais coreana','Korean Sign Language'],
+  zxx:['Sem diálogo falado','No spoken dialogue'],yue:['Cantonês','Cantonese']
+ };
+ if(special[code])return special[code][+en];
+ try{return new Intl.DisplayNames([ui('pt-BR','en')],{type}).of(code)||code}catch{return code}
+}
+function catalogFacts(m){
+ const i=m.info;
+ const row=(name,value)=>value?'<div><dt>'+esc(name)+'</dt><dd>'+esc(value)+'</dd></div>':'';
+ const list=keys=>keys.map(label).join(' · ');
+ const factRows=[
+  row(ui('Título original','Original title'),i.originalTitle),
+  row(ui('Direção','Director'),i.director),
+  row(ui('País / região','Country / region'),i.countries.map(v=>localizedCode(v,'region')).join(' · ')),
+  row(ui('Idioma original','Original language'),i.languages.map(v=>localizedCode(v,'language')).join(' · ')),
+  row(ui('Formato','Format'),formatLabels[i.format||i.lengthBand]?.[+en]),
+  row(ui('Gêneros','Genres'),list(i.genres)),
+  row(ui('Atmosfera','Mood'),list(i.mood)),
+  row(ui('Temas','Themes'),list(i.themes)),
+  row(ui('Estilo','Style'),list(i.style))
+ ].join('');
+ const missing=i.note?'':'<p class="catalog-pending">'+ui('Nota editorial ainda não disponível. O perfil acima usa os atributos já catalogados.','Editorial note not available yet. The profile above uses the existing catalog attributes.')+'</p>';
+ const source=i.source?'<a class="catalog-source" href="'+esc(i.source)+'" target="_blank" rel="noopener noreferrer">'+ui('Fonte da ficha','Metadata source')+' ↗</a>':'';
+ return '<section class="catalog-facts"><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+missing+source+'</section>';
+}
+
 // Use original artwork when available and a local fallback on network errors.
 const filmsByPoster=new Map(movies.filter(m=>m.img).map(m=>[m.img,m]));
 function poster(m){
@@ -131,11 +167,15 @@ function cards(rows,context='discover'){
  return rows.map(({m,parts})=>{
   const selected=pref.saved.includes(m.id);
   const tags=[...new Set([...(parts||[]),...(context==='discover'?q.must.filter(k=>hasTag(m,k)):[]),...m.tags])].filter(k=>k!=='end'&&k!=='couple');
-  const line=(context==='discover'&&m.blurb?.[+en])||tags.slice(0,context==='discover'?3:2).map(label).join(' · ');
+  const profileLine=tags.slice(0,3).map(label).join(' · ');
+  const note=m.info.note?.[+en];
   const desc=ui('Abrir ','Open ')+title(m);
   return '<article class="film"><div class="poster"><button class="cover" data-film="'+m.id+'" aria-label="'+desc+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""></button>'+(picks.has(m.id)?badge:'')+
     '<button class="mark" aria-pressed="'+selected+'" data-mark="'+m.id+'" aria-label="'+(selected?ui('Remover da lista','Remove from watchlist'):ui('Salvar na lista','Save to watchlist'))+' · '+title(m)+'">'+ic('book',selected)+'</button></div>'+
-    '<button class="filmname" data-film="'+m.id+'">'+title(m)+'</button><div class="meta">'+m.year+'<i></i>'+runtime(m)+'</div><p>'+esc(line)+'</p></article>';
+    '<button class="filmname" data-film="'+m.id+'">'+title(m)+'</button><div class="meta">'+m.year+'<i></i>'+runtime(m)+'</div>'+ 
+    (m.info.director?'<p class="card-director">'+esc(m.info.director)+'</p>':'')+
+    '<p class="card-profile">'+esc(profileLine)+'</p>'+
+    (note?'<p class="card-note">'+esc(note)+'</p>':'')+'</article>';
  }).join('');
 }
 const hasTag=has;
@@ -181,8 +221,9 @@ function details(id){
  const signal=shared||(related?ui('A comparação deste par usa os atributos dos filmes.','This pair is compared using film attributes alone.'):active?ui('A ordem segue os filtros, o clima da sessão e a seleção editorial. Marque favoritos em Meu gosto para personalizar a lista.','The order reflects your filters, mood and editorial picks. Choose favorites in My taste to personalize future picks.'):ui('Marque este filme como favorito para incluí-lo nas próximas comparações.','Add this film to your favorites to include it in future comparisons.'));
  const action=(k,ico,a,b)=>'<button class="border" data-act="'+k+'" aria-pressed="'+pref[k].includes(id)+'">'+ic(ico,pref[k].includes(id)&&ico!=='eye')+(pref[k].includes(id)?b:a)+'</button>';
  show('<div class="details"><img class="modalposter" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+runtime(m)+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
-  (m.dir||altTitle(m)?'<p class="direct">'+(m.dir?esc(m.dir):altTitle(m))+'</p>':'')+
-  (m.blurb?'<p>'+esc(m.blurb[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
+  (m.info.director?'<p class="direct">'+esc(m.info.director)+'</p>':altTitle(m)?'<p class="direct">'+altTitle(m)+'</p>':'')+
+  (m.info.note?'<p>'+esc(m.info.note[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
+  catalogFacts(m)+
   '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
   (paragraph?'<p>'+paragraph+'</p>':'')+
   '<p>'+signal+'</p><p class="small">'+(active&&q.limit?ui('Dentro do limite de ','Within your ')+q.limit+ui(' minutos. ',' minute limit. '):'')+
@@ -222,14 +263,14 @@ function profileGrid(){
  const v=norm($('find').value);
  $('pinned').innerHTML='<div class="minirow">'+['likes','seen'].map(k=>'<button class="option" data-show="'+k+'">'+(k==='likes'?ui('Favoritos','Favorites'):ui('Vistos','Watched'))+' · '+pref[k].length+'</button>').join('')+'<button class="option" data-show="all">'+ui('Todos','All')+' · '+movies.length+'</button></div>';
  const show=$('profileGrid').dataset.show||'all';
- const found=movies.filter(m=>(show==='all'||pref[show].includes(m.id))&&norm(m.pt+' '+m.en+' '+(m.dir||'')+' '+m.year).includes(v));
+ const found=movies.filter(m=>(show==='all'||pref[show].includes(m.id))&&norm(metadataSearch(m)).includes(v));
  $('profileGrid').innerHTML=found.map(m=>'<div class="rowPick"><button data-film="'+m.id+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><span>'+title(m)+'<small>'+m.year+'</small></span></button>'+['likes','seen'].map((k,j)=>'<button aria-label="'+(j?ui('Visto','Seen'):ui('Favorito','Favorite'))+' · '+title(m)+'" data-pref="'+k+':'+m.id+'" aria-pressed="'+pref[k].includes(m.id)+'">'+ic(j?'eye':'heart',!j&&pref[k].includes(m.id))+'</button>').join('')+'</div>').join('')||'<p>'+ui('Nenhum filme encontrado.','No films found.')+'</p>';
  $('pinned').querySelector('[data-show="'+show+'"]').setAttribute('aria-pressed',true);
 }
 let tasteSearch='',tasteGenre='',tastePage=0;
 const tasteMovies=movies.filter(m=>picks.has(m.id));
 function taste(){
- const searchLabel=ui('Buscar por título ou ano','Search by title or year');
+ const searchLabel=ui('Título, direção ou ano','Title, director or year');
  const genreLabel=ui('Todos os gêneros','All genres');
  $('sub').innerHTML='<section class="curation"><div class="tasteHead">'+avatar+'<div><h1>Guilherme’s <em>Taste</em></h1>'+
  '<p>'+ui('Uma seleção pessoal de '+picks.size+' títulos. Escolha um para descobrir outros com algo em comum.','A personal selection of '+picks.size+' titles. Pick one to discover others like it.')+'</p></div></div>'+
@@ -248,7 +289,7 @@ function taste(){
 function tasteGrid(){
  const term=norm(tasteSearch);
  const first=[130,37,30,20,45];
- const found=tasteMovies.filter(m=>(!tasteGenre||has(m,tasteGenre))&&norm(m.en+' '+m.pt+' '+m.year).includes(term))
+ const found=tasteMovies.filter(m=>(!tasteGenre||has(m,tasteGenre))&&norm(metadataSearch(m)).includes(term))
  .sort((a,b)=>((first.indexOf(a.id)+1)||99)-((first.indexOf(b.id)+1)||99)||(en?a.en:a.pt).localeCompare(en?b.en:b.pt,en?'en':'pt-BR'));
  const n=size()*2;
  tastePage=Math.max(0,Math.min(tastePage,Math.ceil(found.length/n)-1));

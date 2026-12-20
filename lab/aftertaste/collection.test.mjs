@@ -1,8 +1,9 @@
-import {index,labels,parse,rank,match,blank,spotlight} from './engine.mjs?v=demo2';
-import {movies,picks} from './collection.mjs';
+import {index,labels,parse,rank,match,blank,spotlight} from './engine.mjs?v=metadata1';
+import {movies,picks} from './collection.mjs?v=metadata1';
 import {examples,compare,references,sessions,limits} from './scenarios.mjs';
 import {research} from './study.mjs';
 import {facts} from './neighbors.mjs';
+import {verifiedMetadata,metadataCoverage,metadataSearch} from './film-metadata.mjs';
 import assert from 'node:assert/strict';
 assert.equal(movies.length,605);assert.equal(index.size,movies.length);
 assert.equal(new Set(movies.map(m=>m.imdb)).size,605);
@@ -12,6 +13,26 @@ for(const m of movies) {
  for(const t of m.tags)assert(labels[t],m.en+':'+t);
  assert(!match(m,{...blank(),limit:1}));
 }
+const coverage=metadataCoverage(movies);
+assert.equal(coverage.total,605);assert.equal(coverage.profiles,605);
+assert.equal(coverage.verified,Object.keys(verifiedMetadata).length);
+assert.equal(coverage.verified,34);
+assert.equal(new Set(Object.keys(verifiedMetadata)).size,34);
+assert(movies.every(m=>m.info&&(!m.info.note||(m.info.note.length===2&&m.info.note.every(v=>typeof v==='string'&&v.length>0)))));
+for(const m of movies){
+ const i=m.info;
+ assert.equal(i.decade,Math.floor(m.year/10)*10);
+ assert.equal(i.ending,m.tags.includes('end')?'happy':null);
+ for(const group of [i.genres,i.mood,i.themes,i.style,i.origin])assert(group.every(k=>m.tags.includes(k)&&k!=='end'&&k!=='couple'));
+ if(i.source){assert(i.source.startsWith('https://'));assert(i.director&&i.note);}
+ if(m.min==null)assert.equal(i.format,'miniseries');
+ if(!i.source){assert.equal(i.originalTitle,null);assert.equal(i.countries.length,0);assert.equal(i.languages.length,0);}
+}
+const late=movies.find(m=>m.imdb==='tt0041154');
+assert.equal(late.info.director,'Yasujiro Ozu');assert.equal(late.info.originalTitle,'Banshun');
+assert(metadataSearch(late).includes('Banshun'));
+assert.equal(movies.find(m=>m.imdb==='tt0056119').info.format,'short');
+assert.equal(movies.find(m=>m.imdb==='tt9059760').info.format,'miniseries');
 for(const lang of [false,true])assert(research(lang,facts).includes('605'));
 const selected=[...picks];
 let count=0;
