@@ -37,6 +37,11 @@
     #home{gap:11px}
     #home img{width:35px}
     #home .short{display:none}
+    #series{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#bab9c8;white-space:nowrap}
+    #series b{font:500 .8rem ui-monospace,monospace;color:#c5afff}
+    @media(max-width:1170px){#series span{display:none}}
+    @media(max-width:480px){.strip #choose span{display:none}.strip #choose{width:38px}}
+    @media(max-width:365px){.strip #home .short{display:none}}
     .move{display:flex;height:100%;gap:8px}
     .move a{padding:0 8px;min-width:42px}
     .move a svg,#choose svg{color:#bca8ff}
@@ -69,7 +74,7 @@
       .strip{width:94%}#home{gap:8px}#home .long{display:none}#home .short{display:inline}.move #choose{gap:6px;padding:0 6px}
       .row{gap:11px;padding-inline:11px}
     }
-    @media(max-width:310px){#home .short{display:none}}
+    @media(max-width:300px){.move a{min-width:30px}.strip #choose{width:30px}}
     @media(max-width:359px){
       .copy small{font-size:11px}.here{font-size:11px}.row{gap:8px;padding-inline:9px}
     }
@@ -77,6 +82,7 @@
   `+(onSite ? picker : `
     <nav class="strip">
       <a id="home"><img src="../../assets/go.svg" alt=""><span class="long"></span><span class="short"></span></a>
+      <span id="series"><span></span><b></b></span>
       <div class="move">
         <a id="prev">${icon('prev')}<span></span></a>
         ${picker}
@@ -117,8 +123,9 @@
     byId('heading').textContent = title;
     byId('close').setAttribute('aria-label',t('Fechar','Close'));
     byId('choose').querySelector('span').textContent = onSite ? title : t('Projetos','Projects');
+    if (!onSite) byId('choose').setAttribute('aria-label', t('Projetos','Projects'));
     byId('list').innerHTML = projects.map(([slug, name, pt, english], i) => {
-      const label = '<span class="num" aria-hidden="true">0'+(i+1)+'</span><span class="copy"><strong>'+name+'</strong><small>'+t(pt,english)+'</small></span>';
+      const label = '<span class="num" aria-hidden="true">'+(slug==='aftertaste'?'＋':'0'+(i+1))+'</span><span class="copy"><strong>'+name+'</strong><small>'+t(pt,english)+'</small></span>';
       return i === current
         ? '<div class="row" aria-current="page">'+label+'<span class="here">'+t('Atual','Current')+'</span></div>'
         : '<a class="row" href="'+url(slug)+'">'+label+icon('arrow')+'</a>';
@@ -126,6 +133,10 @@
     if (onSite) return;
 
     root.querySelector('nav').setAttribute('aria-label',t('Projetos do portfólio','Portfolio projects'));
+    const extra = projects[current][0] === 'aftertaste';
+    const series = byId('series');
+    series.querySelector('span').textContent = extra ? 'Cinema' : t('Anatomia de um assistente de IA','Anatomy of an AI Assistant');
+    series.querySelector('b').textContent = extra ? 'Extra' : '0'+(current+1)+' / 08';
     const home = byId('home');
     home.href = (en ? '../../en.html' : '../../') + '#' + homeTarget(projects[current][0]);
     home.setAttribute('aria-label',t('Voltar ao portfólio','Back to portfolio'));

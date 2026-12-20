@@ -28,7 +28,13 @@ textarea{display:block;resize:none;outline:none!important;width:calc(100% - 27px
 .shortcuts svg,.option svg,.border svg{width:16px;height:16px}
 .shortcuts button.chip,.option[aria-pressed=true],.border[aria-pressed=true]{border-color:#d4a97759;background:#302319ca;color:#f4c993}
 .chip svg:last-child{width:14px;height:14px;opacity:.75;margin-left:2px}.shortcuts button:hover,.option:hover,.border:hover{border-color:#e5b77b}
-.reference{color:var(--sub);font-size:.9rem}
+#queryError:empty{display:none}
+#queryError{margin:10px 0 0;font-size:.91rem;color:#ffce9a}
+.prompt:has([aria-invalid=true]){border-color:#ffb777}
+.shortcuts .chip[data-remove^="refs:"]{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.chip svg{flex-shrink:0}
+.credits{margin:22px 0 0;color:var(--sub);font-size:.84rem}
+.credits a{color:var(--gold);text-underline-offset:3px}
 .carousel{margin-top:clamp(43px,4vw,72px);scroll-margin-top:32px}.section-title,.turn,footer,.filterEnd,.detailsFoot{justify-content:space-between}.section-title{margin-bottom:23px;gap:10px}.section-title>div:first-child{gap:20px}
 #privateNote{color:#bfb9b4;font-size:.875rem;gap:6px;margin-top:6px}#privateNote svg{width:16px;height:16px}.turn{gap:10px}.turn small{margin-right:7px;color:var(--sub);font-size:.89rem;font-variant-numeric:tabular-nums}.turn button{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:#ffffff04}
 .turn button:hover:enabled{border-color:#edd0a6}

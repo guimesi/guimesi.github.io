@@ -12,8 +12,8 @@ export function mountStudy({pt,show,gemIcons,icon,reduced,history,names}){
   const pct=v=>fmt(v)+'%';
   const ic=key=>'<i>'+icon(key)+'</i>';
   const image=id=>'<img src="'+gemIcons[id]+'" alt="">';
-  const link=(mode,text,key,style='outline',preset='')=>'<a class="'+style+'" data-route href="?mode='+mode+'&amp;lang='+ui('en','pt')+(preset?'&amp;case='+preset:'')+'">'+ic(key)+text+'</a>';
-  const pack=()=>'<a class="primary" href="https://github.com/guimesi/babel/archive/refs/heads/main.zip" download>'+ic('archive')+ui('Download experiment','Baixar experimento')+'</a>';
+  const link=(mode,text,key,style='outline',preset='')=>'<a class="'+style+'" data-route href="?mode='+mode+(preset?'&amp;case='+preset:'')+'">'+ic(key)+text+'</a>';
+  const pack=()=>'<a class="primary" href="https://github.com/guimesi/babel/archive/refs/heads/main.zip" download>'+ic('archive')+ui('Download experiment (ZIP)','Baixar experimento (ZIP)')+'</a>';
   const csv=()=>'<a class="outline" href="https://github.com/guimesi/babel/raw/d9c4bddaeb06fa696b82f74a2985bbbb444f52f2/results/replication.csv" download>'+ic('table')+ui('Replication CSV','CSV da replicação')+'</a>';
   const meter=(key,text)=>'<div class="study-tag">'+ic(key)+text+'</div>';
   const options=(id,title,items)=>'<div class="options" id="'+id+'" role="group" aria-label="'+title+'">'+items.map(name=>'<button>'+name+'</button>').join('')+'</div>';

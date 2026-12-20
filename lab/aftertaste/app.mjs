@@ -1,8 +1,8 @@
 import {movies,picks} from './collection.mjs';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=taste1';
+import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=demo2';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=taste1';
-import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=taste1';
+import {research} from './study.mjs?v=demo2';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=demo2';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={
@@ -96,15 +96,18 @@ function translate(){
  $('next').innerHTML=ic('next');$('next').setAttribute('aria-label',ui('Mais filmes','More films'));
  $('resultsTitle').textContent=ui('Para a sua noite','Tonight’s picks');
  $('privateNote').innerHTML=ic('safe')+ui('Sem spoilers','Spoiler-free');
+ $('creditLine').textContent=ui('Pôsteres via MetaHub · Dados de MovieLens, IMDb e Cinemeta.','Posters via MetaHub · Data from MovieLens, IMDb and Cinemeta.');
+ $('credits').textContent=ui('Créditos e condições de uso ↗','Credits and terms ↗');
  $('info').textContent=ui('Como funciona','How it works');
  $('close').innerHTML=ic('close');$('close').setAttribute('aria-label',ui('Fechar','Close'));
 }
 function chip(code,name,group){
- const ico=({rom:'heart',end:'smile',light:'sun',time:'clock',ref:'film'})[code]||'check';
+ const ico=group==='refs'?'film':({rom:'heart',end:'smile',light:'sun',time:'clock',ref:'film'})[code]||'check';
  return '<button class="chip" data-remove="'+group+':'+code+'" aria-label="'+ui('Remover ','Remove ')+name+'">'+ic(ico)+name+ic('close')+'</button>';
 }
 function renderChips(){
  const c=[];
+ for(const id of q.refs)c.push(chip(id,title(index.get(id)),'refs'));
  for(const k of [...q.must.filter(k=>k!=='end'),...q.want,...q.must.filter(k=>k==='end')]){
    c.push(chip(k,label(k),q.must.includes(k)?'must':'want'));
  }
@@ -112,7 +115,6 @@ function renderChips(){
  if(q.limit)c.push(chip('time',ui('Até ','Up to ')+q.limit+' min','time'));
  if(q.after||q.before)c.push(chip('year',[q.after||'…',q.before||'…'].join('–'),'year'));
  for(const k of q.avoid)c.push(chip(k,ui('Sem ','No ')+label(k).toLowerCase(),'avoid'));
- if(c.length===0&&q.refs.length)c.push('<span class="reference">'+ui('Referência','Based on')+' · '+q.refs.map(id=>title(index.get(id))).join(', ')+'</span>');
  $('chips').innerHTML=c.slice(0,4).join('')+(c.length>4?'<button id="moreTags">+'+(c.length-4)+'</button>':'');
 }
 function save(){
@@ -138,6 +140,7 @@ function cards(rows,context='discover'){
 }
 const hasTag=has;
 function renderResults(reset=false){
+ if(reset)queryError(false);
  list=spotlight(rank(q,pref),size());
  if(reset||offset>=list.length)offset=0;
  const n=size();
@@ -315,15 +318,23 @@ function page(top=true){
 function goResults(){
  if(matchMedia('(max-width:800px)').matches||$('choices').getBoundingClientRect().top>innerHeight*.65)$('choices').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
+function queryError(invalid){
+ const input=$('query');
+ if(invalid)input.setAttribute('aria-invalid','true');
+ else input.removeAttribute('aria-invalid');
+ $('queryError').textContent=invalid?ui('Escreva um título ou o que quer sentir. Você também pode usar um exemplo.','Enter a film title or a mood, or try an example.'):'';
+}
+$('query').oninput=()=>queryError(false);
 function execute(){
  const typed=$('query').value.trim();
+ queryError(!typed);
  if(!typed){$('query').focus();return}
  if(text!==typed)q=parse(typed);
  text=typed;renderResults(true);goResults();
 }
 $('queryForm').onsubmit=e=>{e.preventDefault();execute()};
 $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('queryForm').requestSubmit()}};
-$('erase').onclick=()=>{$('query').value='';$('query').focus()};
+$('erase').onclick=()=>{queryError(false);$('query').value='';$('query').focus()};
 $('sample').onclick=()=>{sample=(sample+1)%examples.length;$('query').value=examples[sample][+en];text=$('query').value;q=parse(text);renderResults(true)};
 $('filter').onclick=filters;
 $('previous').onclick=()=>{offset=Math.max(0,offset-size());renderResults()};
@@ -340,7 +351,9 @@ for(const l of ['pt','en'])$(l).onclick=()=>{
  const preset=examples.find(x=>x.includes(text));if(preset)text=preset[+en];
  try{localStorage.setItem('aftertaste-lang',l)}catch{}
  const url=new URL(location.href);url.pathname=new URL(l==='en'?'en.html':'index.html',url).pathname;window.history.replaceState(null,'',url);
- translate();if(dirty)$('query').value=val;page(false);
+ translate();if(dirty)$('query').value=val;
+ if($('query').hasAttribute('aria-invalid'))queryError(true);
+ page(false);
 };
 document.addEventListener('click',event=>{
  if(event.target.closest('.tasteSeal')&&$('popup').open)$('popup').close();
@@ -360,7 +373,7 @@ document.addEventListener('click',event=>{
    if(where==='saved'&&!pref.saved.includes(id))$('popup').close();else{details(id);$('content').querySelector('[data-act="'+d.act+'"]').focus({preventScroll:true})}
  }else if(d.similar!==undefined){
    const m=index.get(current);$('popup').close();
-   text=similarText(m);$('query').value=text;
+   text=similarText(m);$('query').value=text;queryError(false);
    q=blank();q.refs=[m.id];q.novelty=0;q.detected=true;offset=0;
    if(where==='discover'){renderResults();$('choices').scrollIntoView()}else location.hash='discover';
  }else if(d.pref){
@@ -370,7 +383,7 @@ document.addEventListener('click',event=>{
  else if(d.refine!==undefined||b.id==='moreTags')filters();
  else if(d.remove){
    const [field,k]=d.remove.split(':');
-   if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else q[field]=q[field].filter(x=>x!==k);
+   if(field==='refs')q.refs=q.refs.filter(id=>id!==+k);else if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else q[field]=q[field].filter(x=>x!==k);
    renderResults(true);
  }else if(d.option){
    const [field,k]=d.option.split(':');const add=!draft[field].includes(k);

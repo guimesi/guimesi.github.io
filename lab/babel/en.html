@@ -30,12 +30,12 @@
 <meta name="twitter:image:alt" content="Babel · Two pixel-art robots exchange a signal beneath a starry sky.">
 
 <link rel="icon" href="babel.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=demo2">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="project.css">
-<script type="module" src="app.mjs?v=share1"></script>
+<script type="module" src="app.mjs?v=demo2"></script>
 </head>
-<body><portfolio-bar data-demo="babel"><script src="../../assets/return.js?v=share1"></script></portfolio-bar>
+<body><portfolio-bar data-demo="babel"><script src="../../assets/return.js?v=demo2"></script></portfolio-bar>
 <noscript><p>Can two agents invent a language? Train pairs, swap listeners and test a translation between signaling codes learned through reinforcement learning. Enable JavaScript to try the demo. <a href="../../en.html#lab">Explore all projects</a></p></noscript>
 <header><div class="container top">
   <div class="identity"><img src="babel.svg" width="33" height="33" alt=""><strong>Babel</strong><span class="by">Guilherme Oliveira</span></div>
@@ -47,7 +47,7 @@
   <nav>
     <button id="about" class="quiet"><i data-ic="book"></i><span data-t="about">How it works</span></button>
     <button id="source" class="quiet"><i data-ic="code"></i><span data-t="code">Source code</span></button>
-    <div class="lang"><button id="en" lang="en" aria-label="English">EN</button><button id="pt" lang="pt-BR" aria-label="Português">PT</button></div>
+    <div class="lang"><button id="pt" lang="pt-BR" aria-label="Português">PT</button><button id="en" lang="en" aria-label="English">EN</button></div>
   </nav>
 </div></header>
 <main class="container">
@@ -100,8 +100,9 @@
         <button role="switch" id="swap" aria-labelledby="swapLabel" aria-checked="false"><span></span></button>
       </div>
       <div class="accuracy">
-        <div class="row"><span data-t="rate">Success rate</span><button class="hint" data-hint="rate"><i data-ic="info"></i></button></div>
+        <div class="row"><span data-t="rate">This pair’s accuracy</span><button class="hint" data-hint="rate"><i data-ic="info"></i></button></div>
         <div class="plotrow"><strong id="score"></strong><svg id="plot" viewBox="0 0 184 62" role="img"></svg></div>
+        <div id="comparison" hidden></div>
       </div>
     </aside>
   </div>

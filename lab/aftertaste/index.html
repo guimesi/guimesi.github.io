@@ -31,10 +31,10 @@
 
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="cinema.png" as="image">
-<link rel="stylesheet" href="screen.css?v=taste1">
-<script type="module" src="app.mjs?v=share1"></script>
+<link rel="stylesheet" href="screen.css?v=demo2">
+<script type="module" src="app.mjs?v=demo2"></script>
 <style>.art{top:41px}</style></head>
-<body><portfolio-bar data-demo="aftertaste"><script src="../../assets/return.js?v=share1"></script></portfolio-bar>
+<body><portfolio-bar data-demo="aftertaste"><script src="../../assets/return.js?v=demo2"></script></portfolio-bar>
 <noscript><p>Diga que filme você adora e o que quer sentir hoje. Encontre recomendações sem spoilers entre 606 títulos e explore a seleção Guilherme’s Taste. Ative o JavaScript para testar a demo. <a href="../../#lab">Explorar todos os projetos</a></p></noscript>
 <header><div class="wrap bar">
  <a class="logo" href="#discover" aria-label="Aftertaste"><img src="mark.svg" alt="">Aftertaste</a>
@@ -47,16 +47,17 @@
   <div class="wrap">
    <div class="lead">
     <h1 id="headline"></h1>
-    <form id="queryForm" role="search">
+    <form id="queryForm" role="search" novalidate>
       <div class="prompt">
-        <textarea maxlength="500" id="query" spellcheck="false" rows="2" required></textarea>
+        <textarea maxlength="500" id="query" spellcheck="false" rows="2" required aria-describedby="queryError"></textarea>
         <button type="button" id="erase" class="icon"></button>
         <div class="tools">
           <button type="button" id="sample"></button>
           <button type="submit" class="gold" id="submit"></button>
         </div>
       </div>
-    </form>
+    <p id="queryError" role="alert"></p>
+</form>
     <div class="shortcuts"><button id="filter"></button><div id="chips"></div></div>
    </div>
   </div>
@@ -65,6 +66,7 @@
   <div class="section-title"><div><h2 id="resultsTitle"></h2><span id="privateNote"></span></div>
   <div class="turn"><small id="pageLabel"></small><button id="previous"></button><button id="next"></button></div></div>
   <div id="queryNote" role="status"></div><div class="films" id="results"></div>
+<p class="credits"><span id="creditLine"></span> <a id="credits" href="NOTICE.txt" target="_blank" rel="noopener noreferrer"></a></p>
  </section>
 </main>
 <main id="sub" class="wrap" hidden></main>

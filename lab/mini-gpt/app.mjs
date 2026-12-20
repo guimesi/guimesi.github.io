@@ -1,4 +1,5 @@
 import {decoder,words,sentences} from './engine.mjs';
+import {reference} from './reference.mjs';
 const $=id=>document.getElementById(id);
 const en=document.documentElement.lang==='en',lang=en?'en':'pt';
 const t=(a,b)=>en?b:a;
@@ -23,7 +24,8 @@ $('lab').innerHTML=`<div class="stack"><section class="panel">
 <div class="metrics"><div class="metric"><strong id="epoch"></strong><small>${t('Épocas','Epochs')}</small></div>
 <div class="metric"><strong id="loss"></strong><small>${t('Perda no treino','Training loss')}</small></div>
 <div class="metric"><strong>18</strong><small>${t('Frases','Sentences')}</small></div></div>
-<svg id="plot" preserveAspectRatio="none" viewBox="0 0 500 100" role="img" aria-label="${t('Perda por época','Loss by epoch')}"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".3"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient></defs><path d="M0 5H500 M0 50H500 M0 95H500" stroke="#ffffff22"/><path id="area" fill="url(#fill)"/><path id="curve" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg>
+<p class="note" id="progress"></p>
+<svg id="plot" aria-describedby="progress" preserveAspectRatio="none" viewBox="0 0 500 100" role="img" aria-label="${t('Perda por época','Loss by epoch')}"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".3"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient></defs><path d="M0 5H500 M0 50H500 M0 95H500" stroke="#ffffff22"/><path id="reference" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/><path id="area" fill="url(#fill)"/><path id="curve" fill="none" stroke="var(--accent)" stroke-width="2.5"/></svg>
 <div class="buttons"><button id="train" class="primary"></button><button id="advance">+ 10 ${t('épocas','epochs')}</button><button id="reset">${t('Reiniciar','Reset')}</button></div>
 <details><summary>${t('Ver o conjunto de treino','View training data')}</summary><p>${t('Cada linha aparece uma ou duas vezes. A cidade depende do sujeito e o verbo varia. A repetição altera a probabilidade aprendida.','Each line occurs once or twice. The city depends on the subject and the verb varies. Repetition changes the learned probability.')}</p><div id="samples"></div></details>
 </section><section class="panel"><h2>${t('02 / Mudar o contexto','02 / Change the context')}</h2>
@@ -57,9 +59,20 @@ function predict(){
  $('clear').disabled=!draws.length;
  $('hint').textContent=model.steps<20?t('O modelo ainda pode sortear palavras sem sentido. Treine até 40 épocas e compare.','The model may still sample nonsensical words. Train to 40 epochs and compare.'):t('Cada token sorteado entra no contexto do seguinte. A geração para no ponto final ou após quatro tokens.','Each sampled token joins the next context. Generation stops at a period or after four tokens.');
 }
+const horizon=reference.length-1;
+function curve(values,end){
+ return values.map((v,i)=>(1+498*i/end)+','+(97-92*v/3)).join(' L');
+}
+$('reference').setAttribute('d','M'+curve(reference,horizon));
 function update(){
  $('epoch').textContent=model.steps;$('loss').textContent=fmt(history.at(-1),3);
- const xy=history.map((v,i)=>(1+498*i/Math.max(10,model.steps))+','+(97-92*v/3)).join(' L');
+ const xy=curve(history,Math.max(horizon,model.steps));
+ const preview=model.steps<horizon;
+ $('reference').style.display=preview?'':'none';
+ const end=preview?horizon:model.steps;
+ const label=preview?t('Prévia','Preview'):t('Seu treino','Your run');
+ const loss=preview?reference.at(-1):history.at(-1);
+ $('progress').textContent=label+' · '+end+t(' épocas',' epochs')+' · '+fmt(history[0],3)+' → '+fmt(loss,3);
  $('curve').setAttribute('d','M'+xy+(model.steps?'':'h3'));
  $('area').setAttribute('d','M1 98L'+xy+'V98Z');
  $('train').textContent=frame?t('Pausar','Pause'):t('Treinar','Train')+' +40';

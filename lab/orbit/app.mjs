@@ -14,7 +14,7 @@ function header(tabs,current){
  const appName=location.pathname.split('/').filter(Boolean).at(-2);
  $('pt').setAttribute('aria-pressed',!en);$('en').setAttribute('aria-pressed',en);
  $('source').innerHTML=icon('code')+t('Código, dados e testes','Code, data and tests');
- $('menu').innerHTML=tabs.map(([key,name])=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'<a href="'+$('source').getAttribute('href')+'" download>'+icon('code')+t('Código','Code')+'</a>';
+ $('menu').innerHTML=tabs.map(([key,name])=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'<a href="'+$('source').getAttribute('href')+'" target="_blank" rel="noopener noreferrer">'+icon('code')+t('Código','Code')+'</a>';
 }
 function boot(){
  for(const id of ['pt','en'])$(id).onclick=()=>{

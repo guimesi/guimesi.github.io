@@ -60,7 +60,7 @@
   </div>
  </section>
  <section class="lab wrap" id="lab">
-  <div class="lab-heading"><h2>Anatomy of an AI Assistant</h2><portfolio-bar><script src="assets/return.js?v=share1"></script></portfolio-bar></div>
+  <div class="lab-heading"><h2>Anatomy of an AI Assistant</h2><portfolio-bar><script src="assets/return.js?v=demo2"></script></portfolio-bar></div>
   <p class="lab-intro">From the first token to the answer, explore eight experiments on language models, retrieval, agents and evaluation. Finish with a film recommendation.</p>
   <div class="cards">
  <article class="project token-lab" id="demo-token-lab">
@@ -269,8 +269,8 @@
  <div class="sheet">
  <div class="bar"><span class="topic">Reinforcement learning</span><button type="button" class="dismiss" autofocus aria-label="Close"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <h2 id="name-babel">Babel</h2>
- <div class="finding"><strong>97.8% → 33.4%</strong><span>Expected accuracy after swapping listeners</span></div>
- <section><h3>Architecture</h3><p>A sender sees a target and chooses one of three symbols. A listener guesses the target. The pair earns a reward for a match and updates its choice probabilities.</p></section><section><h3>Experiment</h3><p>Train two pairs independently. Connect the first sender to the second listener. Use examples from two targets to learn a mapping between their codes.</p></section><section><h3>Results</h3><p>Across 1,000 replications, the original pair averaged 97.8% expected accuracy. With a new listener it fell to 33.4%. A mapping fitted on two targets lifted the three-target average to 95.2%.</p></section><section><h3>Limitations</h3><p>The game measures coordination with three symbols. The translator receives aligned examples, and both agents have already seen all three targets during training.</p></section>
+ <div class="finding"><strong>97.8% → 33.4%</strong><span>Mean accuracy before and after the swap · 1,000 comparisons</span></div>
+ <section><h3>Architecture</h3><p>A sender sees a target and chooses one of three symbols. A listener guesses the target. The pair earns a reward for a match and updates its choice probabilities.</p></section><section><h3>Experiment</h3><p>Train two pairs independently. Connect the first sender to the second listener. Use examples from two targets to learn a mapping between their codes.</p></section><section><h3>Results</h3><p>Across 1,000 comparisons, swapping listeners cut mean accuracy from 97.8% to 33.4%. Two clues brought it back to 95.2% across all three targets. In the demo, the new listener interprets all three signals differently, so accuracy drops from 98.6% to 0.64% before translation.</p></section><section><h3>Limitations</h3><p>The game measures coordination with three symbols. The translator receives aligned examples, and both agents have already seen all three targets during training.</p></section>
  <div class="links"><a class="btn primary" href="lab/babel/en.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Open demo</a><a class="btn" href="https://github.com/guimesi/babel"  target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Code on GitHub</a></div>
  </div></dialog><dialog id="study-inside-the-black-box" class="study" aria-labelledby="name-inside-the-black-box">
  <div class="sheet">

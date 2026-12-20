@@ -5,10 +5,10 @@ export const index=new Map(movies.map(m=>[m.id,m]));
 export const labels={
  doc:['Documentário','Documentary'],war:['Guerra','War'],western:['Faroeste','Western'],sport:['Esporte','Sport'],
  rom:['Romance','Romance'],com:['Comédia','Comedy'],drama:['Drama','Drama'],scifi:['Ficção científica','Sci-fi'],thrill:['Suspense','Thriller'],mystery:['Mistério','Mystery'],crime:['Crime','Crime'],action:['Ação','Action'],horror:['Terror','Horror'],animation:['Animação','Animation'],fantasy:['Fantasia','Fantasy'],adventure:['Aventura','Adventure'],family:['Família','Family'],music:['Música','Music'],br:['Brasil','Brazil'],
- light:['Leve','Light'],warm:['Aconchegante','Cozy'],inspire:['Inspirador','Inspiring'],tender:['Delicado','Tender'],sad:['Melancólico','Melancholic'],tense:['Tenso','Tense'],dark:['Sombrio','Dark'],odd:['Inusitado','Offbeat'],quiet:['Contemplativo','Contemplative'],fast:['Ritmo rápido','Fast-paced'],slow:['Ritmo lento','Slow-paced'],city:['Vida urbana','City life'],talk:['Bons diálogos','Dialogue'],nostalgia:['Nostalgia','Nostalgia'],travel:['Viagem','Travel'],friends:['Amizade','Friendship'],visual:['Fotografia','Cinematography'],end:['Final feliz','Happy ending'],classic:['Clássico','Classic'],modern:['Desde 2010','Since 2010'],couple:['Casal se forma','New couple'],romcom:['Comédia romântica','Romantic comedy']
+ light:['Leve','Light'],warm:['Aconchegante','Cozy'],inspire:['Inspirador','Inspiring'],tender:['Delicado','Tender'],sad:['Melancólico','Melancholic'],tense:['Tenso','Tense'],dark:['Sombrio','Dark'],odd:['Inusitado','Offbeat'],quiet:['Contemplativo','Contemplative'],fast:['Ritmo rápido','Fast-paced'],slow:['Ritmo lento','Slow-paced'],city:['Vida urbana','City life'],talk:['Bons diálogos','Dialogue'],nostalgia:['Nostalgia','Nostalgia'],travel:['Viagem','Travel'],friends:['Amizade','Friendship'],visual:['Fotografia','Cinematography'],end:['Final feliz','Happy ending'],classic:['Clássico','Classic'],modern:['Desde 2010','Since 2010'],couple:['Casal se forma','New couple'],romcom:['Comédia romântica','Romantic comedy'],reflect:['Para refletir','Thought-provoking']
 };
 export const genres=Object.keys(labels).slice(0,19);
-export const tone=Object.keys(labels).slice(19,29);
+export const tone=[...Object.keys(labels).slice(19,29),'reflect'];
 export function norm(s){
  return s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 }
@@ -17,6 +17,7 @@ const names=movies.flatMap(m=>[...new Set([m.en,m.pt,...(extras[m.id]||[])].map(
  .flatMap(t=>[[t+' '+m.year,m.id],[t,m.id]])).sort((a,b)=>b[0].length-a[0].length);
 const ambiguous=new Set(['after','fall','smile','yesterday','nope','sorria','friends','adolescence','adolescencia']);
 const patterns={
+ reflect:'(?:me |te |nos )?(?:deix[ea]|deixem|deixam) pensando|(?:me |nos )?(?:faca|facam|faz|fazer) (?:pensar|refletir)|(?:para|pra) (?:pensar(?! (?:na|no|nas|nos|em) )|refletir)|reflexiv[oa]s?|thought provoking|makes? (?:me|you|us) think|something to think about|(?:keeps?|leaves?|gets?) (?:me|you|us) thinking|food for thought',
  doc:'documentario[s]?|documentary|documentaries',war:'guerra|war',western:'faroeste|western[s]?',sport:'esporte[s]?|sport[s]?',
  rom:'romcom|rom com|romance[s]?|romantica[s]?|romantico[s]?|romantic|amor|apaixonar|love story|love again|believe in love|fall in love|casal|comedia romantica',
  com:'romcom|rom com|comedia[s]?|comedy|comedies|engracado|engracada|divertido|rir|dar risada[s]?|funny|laugh|hilario|hilarious|humor',
@@ -29,9 +30,21 @@ const patterns={
  couple:'casal se forma|se apaixonam|formacao do casal|forme o casal|formasse o casal|friends to lovers|fall in love|viram um casal|casal se formando'
 };
 const arc=new Set([1,2,4,6,7,8,10,11,13,14,21,22,24,26,29,45,53,54,55,56,57,74,110,130,133,134]);
-export const has=(m,k)=>k==='romcom'?m.tags.includes('rom')&&m.tags.includes('com'):k==='classic'?m.year<1980:k==='modern'?m.year>=2010:k==='couple'?arc.has(m.id)||m.tags.includes('couple'):m.tags.includes(k);
+// Editorial mood, separate from pace. Only affects requests that mention it,
+// so it cannot alter genre filters or the reference experiment's similarities.
+const reflective=new Set([
+ '12 Angry Men','Vertigo','Tokyo Story','Paris, Texas','Wings of Desire','In the Mood for Love',
+ 'Before Sunrise','Before Sunset','Before Midnight','Eternal Sunshine of the Spotless Mind',
+ 'Her','Interstellar','Arrival','Inception','The Matrix','Ex Machina','2001: A Space Odyssey',
+ 'Memento','The Prestige','Get Out','City of God','The Second Mother','Moonlight','Whiplash',
+ 'Blade Runner 2049','Parasite','Portrait of a Lady on Fire','Past Lives','Perfect Days','Aftersun',
+ '8½','Akira','Anatomy of a Fall','Annihilation','Being John Malkovich','Bicycle Thieves',
+ 'Blade Runner','Citizen Kane','Drive My Car','La Jetée','Persona','Poor Things','Snowpiercer',
+ 'The Seventh Seal','The Substance','Twelve Monkeys','V for Vendetta','Woman in the Dunes'
+]);
+export const has=(m,k)=>k==='reflect'?reflective.has(m.en):k==='romcom'?m.tags.includes('rom')&&m.tags.includes('com'):k==='classic'?m.year<1980:k==='modern'?m.year>=2010:k==='couple'?arc.has(m.id)||m.tags.includes('couple'):m.tags.includes(k);
 export const blank=()=>({must:[],want:[],avoid:[],refs:[],blocked:[],limit:0,after:0,before:0,novelty:1,detected:false});
-const neg=/(?:^| )(?:sem|nada de|evitar|evite|nao gosto de|nao quero|nao tenha|nao seja|menos|no|avoid|not|nothing|without|dont want|dont like|nao curto)(?: (?:nenhum|nenhuma|de|um|uma|muito|algo|nada|filmes?|que|me|faca|a|any|too|to|something|more|movies?)){0,4} $/;
+const neg=/(?:^| )(?:sem|nada de|evitar|evite|nao gosto de|nao quero|nao tenha|nao seja|menos|no|avoid|not|nothing|without|dont want|dont like|nao curto)(?: (?:nenhum|nenhuma|de|um|uma|muito|algo|nada|filmes?|que|me|faca|a|any|that|will|a film|too|to|something|more|movies?)){0,4} $/;
 const distinct=a=>Array.from(new Set(a));
 export function parse(text){
  const q=blank();
@@ -79,7 +92,7 @@ export function parse(text){
   const reg=new RegExp('\\b(?:'+re+')\\b','g');
   for(const m of s.matchAll(reg)){
    const prefix=s.slice(0,m.index);
-   if(neg.test(prefix))q.avoid.push(k);
+   if(neg.test(prefix)||(k==='reflect'&&/\bnao $/.test(prefix)))q.avoid.push(k);
    else if(genres.includes(k)||['classic','modern','couple'].includes(k))q.must.push(k);
    else q.want.push(k);
   }

@@ -1,7 +1,8 @@
 import {train,success,randomStream,trial,STRIDE,EPISODES} from './model.mjs';
 import {createWorld,jewelIcon,waveSvg} from './world.mjs';
-import {mountLab} from './lab.mjs';
-import {mountStudy} from './project.mjs';
+import {results} from './results.mjs';
+import {mountLab} from './lab.mjs?v=demo2';
+import {mountStudy} from './project.mjs?v=demo2';
 const $=id=>document.getElementById(id);
 const icons={
  chart:'<path d="M3 3v18h18M7 16v-5m5 5V5m5 11V8"/>',
@@ -34,7 +35,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=icon(e.dataset.ic)
 const copy={
  en:{
  about:'How it works',code:'Source code',question:'Can two agents invent a <em>language?</em>',intro:'Only the speaker sees the target. Can the listener find the right crystal from a single signal?',
- target:'Target',speaker:'Speaker',listener:'Listener',other:'Listener B',control:'Experiment',reset:'Reset',stage:'Training stage',stages:['Untrained','Learning','Trained'],symbols:'Vocabulary size',noise:'Signal noise',swap:'Swap listener',rate:'Success rate',dict:'Signal dictionary',dictHelp:'Pick a crystal to set the next target.',foot:'Multi-agent reinforcement learning',
+ target:'Target',speaker:'Speaker',listener:'Listener',other:'Listener B',control:'Experiment',reset:'Reset',stage:'Training stage',stages:['Untrained','Learning','Trained'],symbols:'Vocabulary size',noise:'Signal noise',swap:'Swap listener',rate:'This pair’s accuracy',dict:'Signal dictionary',dictHelp:'Pick a crystal to set the next target.',foot:'Multi-agent reinforcement learning',
  play:'Play',pause:'Pause',step:'Finish round and pause',speeds:'Playback speed',mute:'Mute',sound:'Enable sound',expand:'Expand simulation',shrink:'Exit expanded view',round:'Round',ok:'Match',miss:'Miss',close:'Close',names:['Ruby','Emerald','Amber'],tie:'No favorite',choice:'Set target',plot:'Expected success as training progresses',signal:'Signal',sent:'sent',received:'received',chose:'Listener chose',
  hints:{
  stage:'Choose a saved point in training. The agents start with equal probabilities, learn for 500 episodes in the middle setting and finish at 2,400. The animation samples the selected policies without updating them.',
@@ -45,7 +46,7 @@ const copy={
  },
  pt:{
  about:'Como funciona',code:'Código-fonte',question:'Dois agentes podem inventar uma <em>língua?</em>',intro:'Só o emissor vê o alvo. Será que o ouvinte consegue encontrar o cristal certo com um único sinal?',
- target:'Alvo',speaker:'Emissor',listener:'Ouvinte',other:'Ouvinte B',control:'Experimento',reset:'Restaurar',stage:'Etapa do treino',stages:['Início','Aprendendo','Treinados'],symbols:'Nº de sinais',noise:'Ruído no sinal',swap:'Trocar ouvinte',rate:'Taxa de acerto',dict:'Dicionário de sinais',dictHelp:'Escolha o cristal que será o próximo alvo.',foot:'Aprendizado por reforço multiagente',
+ target:'Alvo',speaker:'Emissor',listener:'Ouvinte',other:'Ouvinte B',control:'Experimento',reset:'Restaurar',stage:'Etapa do treino',stages:['Início','Aprendendo','Treinados'],symbols:'Nº de sinais',noise:'Ruído no sinal',swap:'Trocar ouvinte',rate:'Acerto desta dupla',dict:'Dicionário de sinais',dictHelp:'Escolha o cristal que será o próximo alvo.',foot:'Aprendizado por reforço multiagente',
  play:'Iniciar',pause:'Pausar',step:'Concluir rodada e pausar',speeds:'Velocidade',mute:'Desligar som',sound:'Ligar som',expand:'Ampliar simulação',shrink:'Sair da tela ampliada',round:'Rodada',ok:'Acerto',miss:'Erro',close:'Fechar',names:['Rubi','Esmeralda','Âmbar'],tie:'Sem preferência',choice:'Definir alvo',plot:'Probabilidade de acerto ao longo do treino',signal:'Sinal',sent:'enviado',received:'recebido',chose:'O ouvinte escolheu',
  hints:{
  stage:'Escolha um ponto do treino. Os agentes começam com probabilidades iguais. A etapa intermediária mostra os agentes após 500 episódios e a última, após 2.400. A animação usa as estratégias da etapa escolhida sem alterar o treino.',
@@ -59,7 +60,7 @@ let lang=document.documentElement.lang==='en'?'en':'pt';
 let t=copy[lang];
 let inLab=false,inProject=false;
 const pt=()=>lang==='pt';
-const pct=v=>(v*100).toFixed(1).replace('.',pt()?',':'.')+'%';
+const pct=v=>(v*100).toFixed(v>0&&v<.01?2:1).replace('.',pt()?',':'.')+'%';
 const gemIcons=[0,1,2].map(jewelIcon);
 const modelPairs=[1,2,3].map(k=>[train(k,1),train(k,3)]);
 const checkpoints=[0,500/STRIDE,EPISODES/STRIDE];
@@ -111,7 +112,20 @@ function renderPlot(values){
     '<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="'+c+'" stroke="#18151d" stroke-width="1.5"/>';
   $('score').textContent=pct(values[index]);
 }
+const {n,metrics}=results.replication;
+function comparison(){
+  const panel=$('comparison');
+  panel.hidden=k!==3||stage!==2||noise!==0;
+  if(panel.hidden)return;
+  const count=n.toLocaleString(pt()?'pt-BR':'en-US');
+  const mean=pt()?'Média de '+count+' comparações':'Mean over '+count+' comparisons';
+  const values=pct(metrics.self_a.mean)+' → '+pct(metrics.direct.mean);
+  const why=pt()?'O ouvinte B associa cada sinal a outro cristal. Por isso, acerta menos que ao acaso ('+pct(1/3)+').':
+    'Listener B maps every signal to a different crystal, so accuracy falls below chance ('+pct(1/3)+').';
+  panel.innerHTML='<div>'+mean+' <b>'+values+'</b></div>'+(swap?'<p>'+why+'</p>':'');
+}
 function readout(){
+  comparison();
   const key=pt()?'Cada cartão mostra o sinal preferido do emissor para aquele alvo e a chance de ele enviá-lo. ':'Each card shows the speaker’s preferred signal for that target and how often it sends it. ';
   const a=success(speak,listen,noise);
   let note='';
@@ -237,31 +251,20 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal')){
   const r=$('modal').getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close();
 }});
-let benchmark;
-function evaluate(){
-  if(benchmark)return benchmark;
-  let own=0,other=0;
-  for(let s=1;s<=100;s++){
-    const a=train(3,s).at(-1),b=train(3,s+100).at(-1);
-    own+=success(a.speak,a.listen);other+=success(a.speak,b.listen);
-  }
-  return benchmark=[own/100,other/100];
-}
-
 $('about').onclick=()=>{
   if(inProject)return study.about();
   if(inLab)return lab.explain();
-  const [self,cross]=evaluate().map(pct);
+  const self=pct(metrics.self_a.mean),cross=pct(metrics.direct.mean);
   const html=pt()?
   '<p>O emissor vê um dos três cristais e escolhe um sinal. O ouvinte recebe somente esse sinal e escolhe um cristal. Os dois recebem um ponto se acertarem e zero se errarem.</p>'+
   '<h3>Experimente trocar o ouvinte</h3><p>Com três sinais, agentes treinados e nenhum ruído, ative a troca. Os dois ouvintes aprenderam a tarefa com parceiros diferentes. Eles podem discordar sobre o significado de cada símbolo.</p>'+
   '<h3>Como aprendem</h3><p>Cada agente ajusta uma tabela de probabilidades com o algoritmo REINFORCE. A recompensa é compartilhada. Ninguém informa aos agentes qual sinal usar para cada cristal. O treino acontece no seu navegador.</p><p>'+t.hints.stage+' '+t.hints.rate+'</p>'+
-  '<h3>O resultado se repete?</h3><p>As sementes 1 e 3 ilustram dois códigos incompatíveis. Em <b>100 comparações</b> com três sinais, 2.400 episódios e sem ruído, a média foi de <b>'+self+'</b> com o parceiro original e <b>'+cross+'</b> com outro parceiro. O teste compara as sementes de 1 a 100 com as de 101 a 200, na mesma ordem.</p>'+
+  '<h3>O resultado se repete?</h3><p>A simulação usa as sementes 1 e 3. O emissor costuma enviar B para o rubi, mas o ouvinte B entende âmbar. Os outros dois sinais também mudam de significado. Em <b>1.000 comparações</b> com três sinais, 2.400 episódios e sem ruído, a média foi de <b>'+self+'</b> com o parceiro original e <b>'+cross+'</b> com outro parceiro. A replicação compara as sementes de 1.001 a 2.000 com as de 2.001 a 3.000, na mesma ordem.</p>'+
   '<h3>Limites do experimento</h3><p>É um código simples de símbolos. O cenário ilustra a escolha do modelo. Os agentes não aprendem a andar nem a construir frases.</p>':
   '<p>The speaker sees one of three crystals and picks a signal. The listener receives only that signal and picks a crystal. Both earn one point for a match and zero for a miss.</p>'+
   '<h3>Try swapping the listener</h3><p>Use three signals, trained agents and zero noise. Flip the switch. Each listener learned with a different partner, so they can disagree about what each signal means.</p>'+
   '<h3>How they learn</h3><p>Each agent updates a table of probabilities with the REINFORCE algorithm. Both use the same reward. Nobody tells them which signal goes with which crystal. Training runs in your browser.</p><p>'+t.hints.stage+' '+t.hints.rate+'</p>'+
-  '<h3>Does the result generalize?</h3><p>Seeds 1 and 3 illustrate two incompatible codes. Across <b>100 comparisons</b> with three signals, 2,400 episodes and zero noise, the mean success rate was <b>'+self+'</b> with the original partner and <b>'+cross+'</b> with an independent partner. Each seed from 1 to 100 is paired with its counterpart from 101 to 200.</p>'+
+  '<h3>Does the result generalize?</h3><p>The simulation uses seeds 1 and 3. The speaker usually sends B for ruby, but listener B reads it as amber. The other two signals also change meaning. Across <b>1,000 comparisons</b> with three signals, 2,400 episodes and zero noise, the mean success rate was <b>'+self+'</b> with the original partner and <b>'+cross+'</b> with an independent partner. Replication pairs seeds 1,001 through 2,000 with seeds 2,001 through 3,000 in order.</p>'+
   '<h3>Scope</h3><p>This is a simple signaling code. The landscape illustrates the listener’s choice. The agents learn neither locomotion nor sentence structure.</p>';
   show(t.about,html);
 };

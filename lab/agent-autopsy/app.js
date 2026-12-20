@@ -23,7 +23,7 @@ function translate(){
  document.documentElement.lang=en?'en':'pt-BR';
  $('nav').innerHTML=routes.map((v,i)=>'<a href="#'+v+'" '+(mode===v?'aria-current="page"':'')+'>'+t(['Investigação','Experimentos','O projeto'],['Investigation','Experiments','Project'])[i]+'</a>').join('');
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===(en?'en':'pt')));
- $('code').innerHTML=icon('code')+t('Código','Code');$('code').setAttribute('aria-label',t('Baixar código e testes','Download code and tests'));
+ $('code').innerHTML=icon('code')+t('Código','Code');$('code').setAttribute('aria-label',t('Código e testes no GitHub','Code and tests on GitHub'));
  $('foot').textContent=t('Simulação determinística · Dados sintéticos','Deterministic simulation · Synthetic data');
  $('close').innerHTML=icon('close');$('close').setAttribute('aria-label',t('Fechar','Close'));
 }

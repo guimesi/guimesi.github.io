@@ -159,4 +159,4 @@ dialog p{margin:19px 0 25px;font-size:1.14rem}mark{color:#abfff2;background:#1c4
 }
 @media(max-width:369px){.seg button{padding-inline:7px;font-size:.84rem}.limit{gap:4px}nav a{font-size:.83rem}#hero h1{font-size:2rem}#eyebrow{font-size:.695rem}#prompts button{font-size:.81rem}.brand{font-size:1.32rem}}
 textarea#query{border:0;background:transparent;resize:none;font-family:inherit;line-height:1.4;margin:0;align-self:center}
-html{overflow-x:clip}#hero{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);overflow:hidden}#hero:after,#hero:before{inset-inline:-45%}#ask textarea{color-scheme:light}.tip,.case{overflow-wrap:anywhere}
+html{overflow-x:clip}#hero{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);overflow:hidden;overflow:clip}#hero:after,#hero:before{inset-inline:-45%}#ask textarea{color-scheme:light}.tip,.case{overflow-wrap:anywhere}

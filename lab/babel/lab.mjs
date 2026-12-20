@@ -64,7 +64,10 @@ export function mountLab({getCopy,pt,show,waveSvg,gemIcons,icon,reduced,soundFX,
   }
   function gameHeader() {
     $('labQuestion').innerHTML=say('Can you crack their <em>code?</em>','Consegue decifrar o <em>código?</em>');
-    $('labIntro').textContent=say('Two pairs trained separately. Use two clues to help the second pair understand the first.','Duas duplas treinaram separadamente. Use duas pistas para que a segunda entenda os sinais da primeira.');
+    $('labIntro').textContent=say('Use two clues to translate one pair’s signals for the other.','Use duas pistas para traduzir os sinais de uma dupla para a outra.');
+    if(k===3&&scenario===0&&stage===2){
+      $('labIntro').textContent+=' '+say('In the classic puzzle, all three signals change meaning when you swap listeners.','No desafio clássico, os três sinais mudam de significado com a troca de ouvinte.');
+    }
     $('shuffle').hidden=k!==3;
     $('shuffle').innerHTML=ic('shuffle')+say('New puzzle','Novo desafio');
     $('shuffle').onclick=reroll;
@@ -136,7 +139,7 @@ export function mountLab({getCopy,pt,show,waveSvg,gemIcons,icon,reduced,soundFX,
   }
   function evidence(){
     $('clueTitle').innerHTML=ic('wave')+say('Signal clues','Pistas');
-    $('labBefore').innerHTML=say('Overall without translation','Global sem tradução')+' <b>'+pct(direct.global)+'</b>';
+    $('labBefore').innerHTML=say('Before translation','Antes da tradução')+' <b>'+pct(direct.global)+'</b>';
     $('labBefore').title=say('Overall success with the new listener before translation','Acerto global com o novo ouvinte antes da tradução');
     const hidden=config.hidden;
     const grid=$('clueGrid');

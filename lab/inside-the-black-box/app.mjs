@@ -45,7 +45,7 @@ function syncCase(){
  if(name)u.searchParams.set('case',name);else u.searchParams.delete('case');
  if(u.href!==location.href)history.replaceState(history.state,'',u);
 }
-let model,example=0,base=[],target=2,removed=false,layer=1,head=0,query=0,mode='flow',method=0,mute=false;
+let model,example=0,base=[],target=2,removed=false,layer=1,head=0,query=0,mode='flow',method=1,mute=false;
 let words=[],tokens=[],run,original,active,weights,peak,probe=null,igCache={};
 const activeId=()=>2*layer+head;
 function loadExample(i){
@@ -70,7 +70,7 @@ function localize(){
  document.documentElement.lang=t('pt-BR','en');
  $('home').href=t('../../#demo-inside-the-black-box','../../en.html#demo-inside-the-black-box');
  $('goExplore').textContent=t('Explorar','Explore');$('goModel').textContent=t('O modelo','The model');
- $('code').innerHTML=icon('code')+t('Código','Code');$('code').setAttribute('aria-label',t('Baixar código, pesos e testes','Download code, weights and tests'));
+ $('code').innerHTML=icon('code')+t('Código','Code');$('code').setAttribute('aria-label',t('Código, pesos e testes no GitHub','Code, weights and tests on GitHub'));
  pressed($('pt'),!en);pressed($('en'),en);
  $('eyebrow').textContent=t('Interpretabilidade','Interpretability');
  $('lead').textContent=t('Como uma palavra muda a previsão de um Transformer?','How does a single word change a Transformer’s prediction?');
@@ -194,12 +194,12 @@ function impact(){
  let values,extra='';
  if(method===0){
   values=words.map((w,i)=>infer(model,words.filter((_,j)=>j!==i),{mute:muted}).p-run.p);
-  extra=t('Variação na probabilidade de positivo ao retirar cada palavra, uma por vez. Remover muda também a posição das palavras seguintes.','Change in positive probability when deleting each word in turn. Deleting a word also shifts the positions that follow it.');
+  extra=t('Remover uma palavra desloca as seguintes. A variação em pontos percentuais combina o efeito da remoção e o da mudança de posição.','Deleting one word shifts the words after it. The change in percentage points reflects both the deletion and the shift in position.');
  }else{
   const key=words.join(' ')+muted;
   if(igCache.key!==key)igCache={key,...integrated(model,words,muted,768)};
   values=Array.from(igCache.grad);
-  extra=t('Contribuição de cada palavra para o logit positivo em relação a embeddings de palavras zerados. Resíduo da integração','Each word’s contribution to the positive logit relative to zero word embeddings. Integration residual')+' ≈ '+num(igCache.residual,3)+'.';
+  extra=t('As posições ficam fixas. A referência usa vetores de palavras zerados. Resíduo da integração','Positions stay fixed. The baseline uses zero word embeddings. Integration residual')+' ≈ '+num(igCache.residual,3)+'.';
  }
  const extent=Math.max(.00001,...values.map(Math.abs));
  $('visual').innerHTML='<div class="effects" style="--chars:'+Math.max(8,...words.map(w=>w.length))+'"><div class="effect-title">'+(method?t('Contribuição para o logit positivo','Contribution to the positive logit'):t('Variação ao remover cada palavra','Change when removing each word'))+'</div>'+values.map((v,i)=>'<div class="effect"><span>'+words[i]+'</span><div><i class="'+(v>=0?'pos':'neg')+'" style="width:'+50*Math.abs(v)/extent+'%"></i></div><small class="'+(v>=0?'plus':'minus')+'">'+(method?signed(v,2):points(v))+'</small></div>').join('')+'</div>';
@@ -240,7 +240,7 @@ function explain(){
  <table><thead><tr>${t('<th>Idioma</th><th>Simples</th><th>Negação</th><th>Contraste</th><th>Total</th>','<th>Language</th><th>Simple</th><th>Negation</th><th>Contrast</th><th>Total</th>')}</tr></thead><tbody>${pairs}</tbody></table>
  <p>${t('O teste usa a mesma gramática artificial do treino. O resultado não mede desempenho em críticas reais, ironia ou texto livre. As probabilidades não foram calibradas. A demo é independente dos modelos e dados da minha pesquisa sobre notícias falsas.','Testing uses the same artificial grammar as training. This result does not measure performance on real reviews, irony or unrestricted text. Probabilities were not calibrated. This demo is separate from the models and data in my fake news research.')}</p>
  <button class="btn" id="tryError">${icon('flow')}${t('Reproduzir o único erro','Reproduce the only error')}</button>
- <div class="links"><a class="btn" href="https://github.com/guimesi/inside-the-black-box/archive/refs/heads/main.zip" download>${icon('download')}${t('Código, pesos e testes','Code, weights and tests')}</a><a href="${t('../../#research','../../en.html#research')}">${t('Minha pesquisa','My research')}</a></div></div></section>`;
+ <div class="links"><a class="btn" href="https://github.com/guimesi/inside-the-black-box" target="_blank" rel="noopener noreferrer">${icon('code')}${t('Código, pesos e testes','Code, weights and tests')}</a><a href="${t('../../#research','../../en.html#research')}">${t('Minha pesquisa','My research')}</a></div></div></section>`;
  $('tryError').onclick=()=>{resetExample(errorIndex);location.hash='explore'};
  $('inspect').onclick=()=>{mode='matrix';location.hash='explore'};
 }
@@ -252,7 +252,7 @@ function route(){
  if(location.hash==='#calculation')$('math-section').scrollIntoView();else window.scrollTo(0,0);
 }
 function resetExample(i){
- layer=1;head=0;method=0;mode='flow';loadExample(i);
+ layer=1;head=0;method=1;mode='flow';loadExample(i);
 }
 function wire(){
  $('pt').onclick=()=>changeLanguage(false);$('en').onclick=()=>changeLanguage(true);

@@ -60,7 +60,7 @@
   </div>
  </section>
  <section class="lab wrap" id="lab">
-  <div class="lab-heading"><h2>Anatomy of an AI Assistant</h2><portfolio-bar><script src="assets/return.js?v=share1"></script></portfolio-bar></div>
+  <div class="lab-heading"><h2>Anatomy of an AI Assistant</h2><portfolio-bar><script src="assets/return.js?v=demo2"></script></portfolio-bar></div>
   <p class="lab-intro">Do primeiro token à resposta, explore oito experimentos sobre modelos de linguagem, busca, agentes e avaliação. No fim, uma indicação de cinema.</p>
   <div class="cards">
  <article class="project token-lab" id="demo-token-lab">
@@ -269,8 +269,8 @@
  <div class="sheet">
  <div class="bar"><span class="topic">Aprendizado por reforço</span><button type="button" class="dismiss" autofocus aria-label="Fechar"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <h2 id="name-babel">Babel</h2>
- <div class="finding"><strong>97,8% → 33,4%</strong><span>Acerto esperado ao trocar o ouvinte</span></div>
- <section><h3>Arquitetura</h3><p>Um emissor vê um alvo e escolhe um entre três símbolos. O ouvinte tenta identificar o alvo. O par recebe uma recompensa quando acerta e ajusta as probabilidades de suas escolhas.</p></section><section><h3>Experimento</h3><p>Treine duas duplas separadamente. Ligue o emissor da primeira ao ouvinte da segunda. Use exemplos de dois alvos para construir uma tradução entre os códigos.</p></section><section><h3>Resultados</h3><p>Em 1.000 repetições, o acerto esperado da primeira dupla foi de 97,8%. Com o novo ouvinte, caiu para 33,4%. A tradução com dois alvos elevou a média nos três alvos para 95,2%.</p></section><section><h3>Limitações</h3><p>O jogo mede coordenação com três símbolos. O tradutor recebe exemplos alinhados, e os agentes já viram os três alvos durante o treino.</p></section>
+ <div class="finding"><strong>97,8% → 33,4%</strong><span>Acerto médio antes e depois da troca · 1.000 comparações</span></div>
+ <section><h3>Arquitetura</h3><p>Um emissor vê um alvo e escolhe um entre três símbolos. O ouvinte tenta identificar o alvo. O par recebe uma recompensa quando acerta e ajusta as probabilidades de suas escolhas.</p></section><section><h3>Experimento</h3><p>Treine duas duplas separadamente. Ligue o emissor da primeira ao ouvinte da segunda. Use exemplos de dois alvos para construir uma tradução entre os códigos.</p></section><section><h3>Resultados</h3><p>Em 1.000 comparações, trocar o ouvinte reduziu o acerto médio de 97,8% para 33,4%. Com duas pistas, a média nos três alvos subiu para 95,2%. Na simulação, o novo ouvinte interpreta os três sinais de outro jeito. Por isso, antes da tradução, o acerto cai de 98,6% para 0,64%.</p></section><section><h3>Limitações</h3><p>O jogo mede coordenação com três símbolos. O tradutor recebe exemplos alinhados, e os agentes já viram os três alvos durante o treino.</p></section>
  <div class="links"><a class="btn primary" href="lab/babel/index.html"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Abrir demo</a><a class="btn" href="https://github.com/guimesi/babel"  target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg>Código no GitHub</a></div>
  </div></dialog><dialog id="study-inside-the-black-box" class="study" aria-labelledby="name-inside-the-black-box">
  <div class="sheet">
