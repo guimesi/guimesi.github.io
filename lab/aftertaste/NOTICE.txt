@@ -57,3 +57,13 @@ The documentary You Can See Everything (2026) has a title-specific reference to
 the Australian classification record; existing ranking tags are deliberately
 not revised in this editorial pass. Formats distinguish feature-length TV
 episodes and stand-up specials from films when explicitly cataloged.
+
+CATALOG ENRICHMENT — GENERAL COLLECTION, BATCH A
+catalog-notes-a.mjs supplies 121 original bilingual editorial descriptions
+and manually compiled supplemental facts for previously unannotated titles
+outside the personal selection. Existing factual fields take precedence.
+The original-title marker "=" identifies the English catalog title as the
+manually compiled original title. Facts and optional title references have
+not all been individually verified. Missing fields are not imputed from mood
+or genre labels. The catalog has 355 descriptions in each language; 250 titles
+still lack editorial notes. No ranking features or personal selections change.

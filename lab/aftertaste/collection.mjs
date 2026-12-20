@@ -1,5 +1,5 @@
 import {movies as original} from './catalog.mjs';
-import {enrichFilm} from './film-metadata.mjs?v=metadata3';
+import {enrichFilm} from './film-metadata.mjs?v=metadata4';
 
 // Film ID, title, localized title, year, runtime in minutes, discovery tags.
 // A series has no single film runtime. Existing IDs and browser preferences are stable.

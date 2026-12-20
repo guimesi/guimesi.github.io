@@ -1,4 +1,5 @@
-import {tasteEditorial} from './taste-editorial.mjs?v=metadata3';
+import {catalogNotesA} from './catalog-notes-a.mjs?v=metadata4';
+import {tasteEditorial} from './taste-editorial.mjs?v=metadata4';
 /* Catalog enrichment. Facts from exact IMDb ID + year, or unique title/year
  * and compatible runtime where no external ID is available. Editorial entries
  * are manually compiled, not independently verified in full. Notes are original.
@@ -802,6 +803,7 @@ const datasetRecords=[
 ["tt1156398","Ruben Fleischer",null,["US"],["en"],"imdb-id","https://www.imdb.com/title/tt1156398/"]
 ];
 export const datasetMetadata=Object.fromEntries(datasetRecords.map(([imdb,director,originalTitle,countries,languages,match,source])=>[imdb,{director,originalTitle,countries,languages,match,source}]));
+export const supplementalMetadata=Object.fromEntries(catalogNotesA.map(([imdb,director,countries,languages,originalTitle,format,reference,pt,en])=>[imdb,{director,countries,languages,originalTitle,format,reference,note:[pt,en]}]));
 const groups={
  genres:['doc','war','western','sport','rom','com','drama','scifi','thrill','mystery','crime','action','horror','animation','fantasy','adventure','family','music'],
  mood:['light','warm','inspire','tender','sad','tense','dark','odd','quiet'],
@@ -812,21 +814,21 @@ const groups={
 // Length categories are not claims about the production format. The null runtimes in the
 // existing collection explicitly identify miniseries. A title-specific verified format wins.
 export function enrichFilm(movie){
- const manual=editorialMetadata[movie.imdb], imported=datasetMetadata[movie.imdb], taste=tasteEditorial[movie.imdb];
+ const manual=editorialMetadata[movie.imdb], imported=datasetMetadata[movie.imdb], taste=tasteEditorial[movie.imdb], supplemental=supplementalMetadata[movie.imdb];
  const grouped=Object.fromEntries(Object.entries(groups).map(([key,codes])=>[key,movie.tags.filter(tag=>codes.includes(tag))]));
  const lengthBand=movie.min==null?null:movie.min<40?'short-length':'feature-length';
- const format=taste?.format||manual?.format||(movie.min==null?'miniseries':null);
+ const format=taste?.format||manual?.format||supplemental?.format||(movie.min==null?'miniseries':null);
  return {...movie,info:{
   ...grouped,format,lengthBand,decade:Math.floor(movie.year/10)*10,
-  director:taste?.director||movie.dir||imported?.director||manual?.director||null,
-  originalTitle:imported?.originalTitle||manual?.originalTitle||taste?.originalTitle||null,
-  countries:manual?.countries|| (imported?.countries?.length?imported.countries:taste?.countries)||[],
-  languages:manual?.languages|| (imported?.languages?.length?imported.languages:taste?.languages)||[],
-  note:manual?.note||movie.blurb||taste?.note||null,
+  director:taste?.director||movie.dir||imported?.director||manual?.director||supplemental?.director||null,
+  originalTitle:imported?.originalTitle||manual?.originalTitle||taste?.originalTitle||(supplemental?.originalTitle==='='?movie.en:supplemental?.originalTitle)||null,
+  countries:manual?.countries||(imported?.countries?.length?imported.countries:taste?.countries)||supplemental?.countries||[],
+  languages:manual?.languages||(imported?.languages?.length?imported.languages:taste?.languages)||supplemental?.languages||[],
+  note:manual?.note||movie.blurb||taste?.note||supplemental?.note||null,
   source:imported?.source||null,
-  editorialReference:taste?.reference||null,
+  editorialReference:taste?.reference||supplemental?.reference||null,
   metadataMatch:imported?.match||null,
-  editorial:!!(manual||taste),
+  editorial:!!(manual||taste||supplemental),
   // Editorial recommendation signals, deliberately NOT rendered in spoiler-free metadata.
   ending:movie.tags.includes('end')?'happy':null,
   couple:movie.tags.includes('couple')?true:null

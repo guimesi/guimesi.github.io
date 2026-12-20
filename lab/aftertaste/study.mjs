@@ -1,5 +1,5 @@
-import {movies,picks} from './collection.mjs?v=metadata3';
-import {metadataCoverage} from './film-metadata.mjs?v=metadata3';
+import {movies,picks} from './collection.mjs?v=metadata4';
+import {metadataCoverage} from './film-metadata.mjs?v=metadata4';
 export function research(en,facts){
  const t=(a,b)=>en?b:a,b=facts.benchmark;
  const number=n=>n.toLocaleString(t('pt-BR','en-US')),pct=n=>number(+(100*n/b.n).toFixed(1))+'%';
