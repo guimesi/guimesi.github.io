@@ -28,7 +28,7 @@
 <meta name="twitter:image:alt" content="Guilherme Oliveira, Data Scientist and ML Engineer, beside a violet point cloud.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://guimesi.github.io/en.html#profile","url":"https://guimesi.github.io/en.html","name":"Guilherme Oliveira · Data Scientist & ML Engineer","description":"Explore eight interactive AI experiments, a film recommender and my ENIAC 2026 research on fake news detection in Brazilian Portuguese.","inLanguage":"en","mainEntity":{"@type":"Person","@id":"https://guimesi.github.io/#person","url":"https://guimesi.github.io/","name":"Guilherme Oliveira","alternateName":"Guilherme de Oliveira Silva","jobTitle":"Data Scientist & ML Engineer","image":"https://guimesi.github.io/assets/guilherme-16bit.webp","sameAs":["https://github.com/guimesi","https://www.linkedin.com/in/guilherme-dos"]}}</script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-8bit.png"><link rel="preload" href="assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=anatomy1"><script src="assets/shape.js" defer></script><script src="portfolio.js?v=share1" defer></script>
+<link rel="stylesheet" href="portfolio.css?v=profile1"><script src="assets/shape.js" defer></script><script src="portfolio.js?v=share1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">Skip to content</a>
@@ -46,9 +46,9 @@
   <div class="intro-text">
    <div class="profession">Data Scientist &amp; ML Engineer</div>
    <h1>Guilherme<br>Oliveira<span>.</span></h1>
-   <p>I build cost estimation tools for engineering projects at ExxonMobil through BairesDev. At Itaú, I built a conversational AI system with specialized agents.</p>
+   <p>I build AI systems and study why models fail on new data. Try eight hands-on experiments and read <a class="paper" href="https://doi.org/10.5753/eniac.2026.30035" target="_blank" rel="noopener noreferrer">my ENIAC 2026 paper</a>.</p>
    <div class="actions">
-    <a class="btn primary" href="#lab"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.5c.8.5.8 1.4 0 1.9l-12 7.5c-.9.5-1.7 0-1.7-1z"/></svg>Explore demos</a>
+    <a class="btn primary" href="#lab">Go to AI Lab<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
     <a class="social" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/guilherme-dos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon linkedin" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0" fill="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3a2 2 0 1 1-.01 4A2 2 0 0 1 4 3ZM2 9h4v12H2zM9 9h3.8v1.7h.1c.6-1.2 1.9-2 3.9-2 4.2 0 5.2 2.7 5.2 6.2V21h-4v-5.9c0-1.9-.4-3.1-2.3-3.1-2 0-2.7 1.4-2.7 3.2V21H9Z"/></svg></a>
     <a class="social" aria-label="GitHub" title="GitHub" href="https://github.com/guimesi" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon code" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></svg></a>
     <a class="social" aria-label="Send email" title="guilherme.oliveirasilva@gmail.com" href="mailto:guilherme.oliveirasilva@gmail.com"><svg aria-hidden="true" class="icon mail" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-1 2 9 6 9-6"/></svg></a>
@@ -61,7 +61,7 @@
  </section>
  <section class="lab wrap" id="lab">
   <div class="lab-heading"><h2>Anatomy of an AI Assistant</h2><portfolio-bar><script src="assets/return.js?v=demo2"></script></portfolio-bar></div>
-  <p class="lab-intro">From the first token to the answer, explore eight experiments on language models, retrieval, agents and evaluation. Finish with a film recommendation.</p>
+  <p class="lab-intro">Follow a prompt from the first token to the final answer. Train a Transformer, inspect attention weights and trace an error across agents. Then let Aftertaste pick a film for tonight.</p>
   <div class="cards">
  <article class="project token-lab" id="demo-token-lab">
   <a class="demo" href="lab/token-lab/en.html" aria-label="Open demo · Token Lab">
@@ -161,9 +161,9 @@
    <img class="portrait" src="assets/guilherme-16bit.webp" width="512" height="512" loading="lazy" decoding="async" alt="Pixel art portrait of Guilherme Oliveira">
   </div>
   <div class="content">
-   <p class="lead">I started out automating processes at Itaú. Working with language models led me to a question I explored at FEI. How well does a model trained on one collection of news articles perform on another?</p>
-   <p>I studied this question using news in Brazilian Portuguese. I compared text classifiers with a model that knew only the publication year and category of each article. We published the results at ENIAC 2026.</p>
-   <a class="research-link" href="#research">View research<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <p class="lead">I started out automating banking processes at Itaú. Today I work at BairesDev, building cost estimation tools for ExxonMobil’s capital projects.</p>
+   <p>My master’s research at FEI focused on detecting fake news in Brazilian Portuguese. How does a classifier that sees only the article’s category compare with a model that reads the full text?</p>
+   <a class="research-link" href="#research">See the results<svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
    <div class="education">
     <h3>Education</h3>
     <div class="degree"><div><h4>M.Sc. in Electrical Engineering</h4><p>AI applied to automation and robotics</p><p>Centro Universitário FEI · Academic merit scholarship</p></div><span class="date">2024 — 2026</span></div>
@@ -176,18 +176,29 @@
  <section class="wrap split" id="experience">
   <div class="label"><h2>Experience</h2></div>
   <div class="content">
- <details class="job" open>
-  <summary><div><h3>BairesDev<span> · ExxonMobil</span></h3><div class="role">Data Scientist & Machine Learning Engineer</div></div><span class="date">Jan 2026 — present</span><span class="toggle"><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg><svg aria-hidden="true" class="icon minus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16"/></svg></span></summary>
-  <div class="job-body"><p>I build and deploy applications that combine project data, cost factors and business rules to update capital cost estimates. I automate data quality checks and built an LLM assistant for querying internal documents.</p><p class="stack">Python · SQL · Databricks · Snowflake · Streamlit</p></div>
- </details>
- <details class="job" >
-  <summary><div><h3>Núclea</h3><div class="role">Senior Data Scientist</div></div><span class="date">Nov 2025 — Jan 2026</span><span class="toggle"><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg><svg aria-hidden="true" class="icon minus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16"/></svg></span></summary>
-  <div class="job-body"><p>I developed predictive models to identify risks and support fraud prevention in financial infrastructure. I also worked on generative AI applications to automate the analysis of structured data and documents.</p></div>
- </details>
- <details class="job" >
-  <summary><div><h3>Itaú Unibanco</h3><div class="role">From automation intern to data scientist</div></div><span class="date">Feb 2018 — Jul 2025</span><span class="toggle"><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg><svg aria-hidden="true" class="icon minus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16"/></svg></span></summary>
-  <div class="job-body"><p>As a data scientist from January 2024 to July 2025, I led semantic analysis and text classification projects for banking data. I built a conversational assistant with specialized agents that an entire business division adopted.</p><h4>Previous roles at Itaú</h4><ul><li><span>May 2022 — Dec 2023</span>Anti-money laundering data analyst</li><li><span>Jun 2021 — Apr 2022</span>Operational risk analyst for Latin America</li><li><span>Jan 2020 — May 2021</span>Junior process engineer in mortgage lending</li><li><span>Apr 2019 — Dec 2019</span>Junior digital solutions analyst</li><li><span>Feb 2018 — Mar 2019</span>Automation intern</li></ul></div>
- </details></div>
+ <article class="job">
+  <div class="job-heading"><div><h3>BairesDev<span> · ExxonMobil</span></h3><div class="role">Data Scientist &amp; Machine Learning Engineer</div></div><span class="date">Jan 2026 — present</span></div>
+  <div class="job-body">
+    <p>I built and deployed applications that let ExxonMobil teams update cost estimates and compare costs across capital projects. These tools combine project data with cost factors and business rules.</p>
+    <p>I automated data quality checks and built an LLM assistant that answers questions about internal documents.</p>
+    <p class="stack">Python · SQL · Databricks · Snowflake · Streamlit</p>
+  </div>
+ </article>
+ <article class="job">
+  <div class="job-heading"><div><h3>Núclea</h3><div class="role">Senior Data Scientist</div></div><span class="date">Nov 2025 — Jan 2026</span></div>
+  <div class="job-body">
+    <p>I developed predictive models to flag risk and potential fraud in financial transactions. I also helped build generative AI tools to automate the analysis of documents and structured data.</p>
+  </div>
+ </article>
+ <article class="job">
+  <div class="job-heading"><div><h3>Itaú Unibanco</h3><div class="role">From automation intern to data scientist</div></div><span class="date">Feb 2018 — Jul 2025</span></div>
+  <div class="job-body">
+    <p>I led NLP projects focused on semantic analysis and large-scale text classification in banking. I also built an assistant with specialized AI agents.</p>
+    <details class="timeline"><summary>Career path at Itaú<span class="toggle"><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg><svg aria-hidden="true" class="icon minus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16"/></svg></span></summary>
+    <ul><li><span>Jan 2024 — Jul 2025</span>Data Scientist</li><li><span>May 2022 — Dec 2023</span>Anti-money laundering data analyst</li><li><span>Jun 2021 — Apr 2022</span>Operational risk analyst covering Argentina, Uruguay and Paraguay</li><li><span>Jan 2020 — May 2021</span>Junior process engineer in mortgage lending</li><li><span>Apr 2019 — Dec 2019</span>Junior digital solutions analyst</li><li><span>Feb 2018 — Mar 2019</span>Automation intern</li></ul>
+    </details>
+  </div>
+ </article></div>
  </section>
  <section class="wrap split" id="research">
   <div class="label"><h2>Research</h2><div class="sub">ENIAC 2026</div></div>
