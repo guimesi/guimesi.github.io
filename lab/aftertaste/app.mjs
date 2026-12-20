@@ -1,9 +1,9 @@
-import {movies,picks} from './collection.mjs?v=metadata1';
-import {metadataSearch} from './film-metadata.mjs';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata1';
+import {movies,picks} from './collection.mjs?v=metadata2';
+import {metadataSearch} from './film-metadata.mjs?v=metadata2';
+import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata2';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=metadata1';
-import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata1';
+import {research} from './study.mjs?v=metadata2';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata2';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={
@@ -51,7 +51,7 @@ function catalogFacts(m){
   row(ui('Título original','Original title'),i.originalTitle),
   row(ui('Direção','Director'),i.director),
   row(ui('País / região','Country / region'),i.countries.map(v=>localizedCode(v,'region')).join(' · ')),
-  row(ui('Idioma original','Original language'),i.languages.map(v=>localizedCode(v,'language')).join(' · ')),
+  row(ui('Idioma(s) catalogado(s)','Cataloged language(s)'),i.languages.map(v=>localizedCode(v,'language')).join(' · ')),
   row(ui('Formato','Format'),formatLabels[i.format||i.lengthBand]?.[+en]),
   row(ui('Gêneros','Genres'),list(i.genres)),
   row(ui('Atmosfera','Mood'),list(i.mood)),
@@ -59,8 +59,10 @@ function catalogFacts(m){
   row(ui('Estilo','Style'),list(i.style))
  ].join('');
  const missing=i.note?'':'<p class="catalog-pending">'+ui('Nota editorial ainda não disponível. O perfil acima usa os atributos já catalogados.','Editorial note not available yet. The profile above uses the existing catalog attributes.')+'</p>';
- const source=i.source?'<a class="catalog-source" href="'+esc(i.source)+'" target="_blank" rel="noopener noreferrer">'+ui('Fonte da ficha','Metadata source')+' ↗</a>':'';
- return '<section class="catalog-facts"><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+missing+source+'</section>';
+ const source=i.source?'<a class="catalog-source" href="'+esc(i.source)+'" target="_blank" rel="noopener noreferrer">'+ui('Referência dos metadados','Metadata reference')+' ↗</a>':'';
+ const manualNote=i.editorial?'<p class="catalog-pending">'+ui('Ficha com informações editoriais compiladas manualmente; alguns campos ainda precisam de conferência.','Manually compiled editorial information; some fields still need verification.')+'</p>':'';
+ const dataNote=i.metadataMatch?'<p class="catalog-pending">'+ui('Dados cruzados com base externa; países e idiomas podem estar incompletos.','Matched to an external dataset; country and language lists may be incomplete.')+'</p>':'';
+ return '<section class="catalog-facts"><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+missing+manualNote+dataNote+source+'</section>';
 }
 
 // Use original artwork when available and a local fallback on network errors.

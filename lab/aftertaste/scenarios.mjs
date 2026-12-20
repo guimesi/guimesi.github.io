@@ -1,5 +1,5 @@
 // The project page, command-line comparison and parity tests use the same inputs.
-import {blank, parse, rank as scorePool} from './engine.mjs?v=metadata1';
+import {blank, parse, rank as scorePool} from './engine.mjs?v=metadata2';
 import {movies as baseline} from './catalog.mjs';
 const rank=q=>scorePool(q,undefined,baseline);
 

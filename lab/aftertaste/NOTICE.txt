@@ -25,13 +25,22 @@ Information courtesy of IMDb (https://www.imdb.com). Used for a non-commercial p
 For additional films, a browser may request artwork from MetaHub by public IMDb ID. Search queries and the local preference lists are not sent with those requests.
 
 CATALOG ENRICHMENT — PHASE 1
-The additional title-specific metadata in film-metadata.mjs was checked against
-the linked film archive, museum, distributor or festival pages. Each record
-retains its source URL. Country/language lists reflect the consulted source
-and may not cover every production country or spoken language. Romanized titles
-are shown as supplied by the source. The new bilingual notes are original
-editorial descriptions, not copied synopses. Unknown facts are left empty.
-For the remaining titles, structured profiles reorganize existing editorial
-tags; runtime bands alone do not establish film/TV production type. Existing
-runtime values, titles, IDs, recommendation features and personal picks are
-preserved. Ending labels remain editorial and are not exposed in normal cards.
+Structured editorial profiles are derived from existing tags. 34 manual
+editorial entries add original bilingual notes and manually compiled facts;
+not all individual facts were independently verified. These entries are marked.
+Additional factual fields are extracted from:
+- CrawlFeeds, Movies Datasets, TMDB sample (CC BY 4.0 as declared by the source):
+  https://github.com/CrawlFeeds/movies-datasets/blob/main/movies_dataset_1000_records_sample.csv
+  file blob 6ad8a111cdbc79ae060205886781bf41b3d14b06
+  TMDB attribution: https://www.themoviedb.org/ — not endorsed or certified by TMDB.
+- IMDb 5000 Movie Dataset (public research sample, mirror by Godoy):
+  https://github.com/Godoy/imdb-5000-movie-dataset/blob/master/data/movie_metadata.csv
+  file blob 406312f16feaca241dc684cfc70096599c06ca35
+Only matched factual metadata (director, title, countries, language) are
+included, not third-party plot summaries, ratings, cast, or keywords.
+Matching uses IMDb ID plus year, or unique normalized title + year and
+compatible runtime when the TMDB sample has no IMDb ID. Conflicting duplicate
+IMDb records are omitted. Original catalog identifiers, titles, runtimes,
+ranking features and personal picks are unchanged. Source datasets can contain
+errors, and country/language lists may be incomplete. Missing facts remain
+empty. The prior editorial ending labels are not rendered in film profiles.
