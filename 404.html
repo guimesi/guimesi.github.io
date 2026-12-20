@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Página não encontrada — Guilherme Oliveira</title>
+  <link rel="icon" href="/assets/favicon-8bit.png">
+  <link rel="stylesheet" href="/portfolio.css?v=visual1">
+  <style>
+    main{min-height:calc(100svh - var(--header));display:grid;place-content:center;text-align:center;padding-block:42px 10vh}
+    .status{display:flex;align-items:center;justify-content:center;gap:.055em;color:var(--accent);font:600 clamp(6rem,17vw,11rem)/1 Instrument,sans-serif}
+    .status img{width:.72em;height:.72em;border-radius:50%;image-rendering:pixelated}
+    main h1{margin:22px 0 12px;font:600 clamp(1.9rem,4.5vw,3.3rem)/1.08 Instrument,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+    main p{color:var(--soft);font-size:1.05rem;text-wrap:balance}
+    .actions{justify-content:center;gap:12px;flex-wrap:wrap}
+    .actions a{margin:0;min-height:48px}
+    @media(max-width:430px){.actions{display:grid;grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="logo" href="/"><img class="monogram" src="/assets/go.svg" width="61" height="29" alt="Guilherme Oliveira"></a>
+      <div class="lang">
+        <a lang="pt-BR" hreflang="pt-BR" aria-label="Português" href="/404.html?lang=pt" aria-current="true">PT</a>
+        <i></i>
+        <a lang="en" hreflang="en" aria-label="English" href="/404.html?lang=en">EN</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="status" role="img" aria-label="404">4<img src="/assets/favicon-8bit.png" alt="" width="64" height="64">4</div>
+    <h1>Página não encontrada</h1>
+    <p>O link pode estar incompleto ou a página pode ter mudado de endereço.</p>
+    <div class="actions">
+      <a class="btn primary" href="/#lab">Explorar o AI Lab <span aria-hidden="true">→</span></a>
+      <a class="btn" href="/">Voltar ao portfólio</a>
+    </div>
+  </main>
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang');
+    if (lang === 'en' || (lang !== 'pt' && (/\/en\.html$/.test(location.pathname) || navigator.language.startsWith('en')))) {
+      document.documentElement.lang = 'en';
+      document.title = '404 · Page not found — Guilherme Oliveira';
+      document.querySelector('.lang [lang="pt-BR"]').removeAttribute('aria-current');
+      document.querySelector('.lang [lang="en"]').setAttribute('aria-current','true');
+      document.querySelector('h1').textContent = 'Page not found';
+      document.querySelector('main p').textContent = 'The link may be incomplete or the page may have moved.';
+      const [lab, home] = document.querySelectorAll('main a');
+      lab.href = '/en.html#lab';
+      lab.firstChild.textContent = 'Explore the AI Lab ';
+      document.querySelector('.logo').href = home.href = '/en.html';
+      home.textContent = 'Back to portfolio';
+    }
+  </script>
+</body>
+</html>

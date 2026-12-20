@@ -40,12 +40,11 @@
     #series{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#bab9c8;white-space:nowrap}
     #series b{font:500 .8rem ui-monospace,monospace;color:#c5afff}
     @media(max-width:1170px){#series span{display:none}}
-    @media(max-width:480px){.strip #choose span{display:none}.strip #choose{width:38px}}
-    @media(max-width:365px){.strip #home .short{display:none}}
+    @media(max-width:480px){.strip #choose span{display:none}.strip #choose{width:42px}}
     .move{display:flex;height:100%;gap:8px}
     .move a{padding:0 8px;min-width:42px}
     .move a svg,#choose svg{color:#bca8ff}
-    #choose{height:40px;padding:0 14px;font-size:15px;font-weight:580;color:#d8ccff;background:#b59cff0d;border:1px solid #b9a5ff44;border-radius:10px}
+    #choose{height:44px;padding:0 14px;font-size:15px;font-weight:580;color:#d8ccff;background:#b59cff0d;border:1px solid #b9a5ff44;border-radius:10px}
     .move #choose{height:100%;background:none;border:0;border-radius:0;font:inherit}
     dialog{margin:auto;padding:0;width:min(405px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overscroll-behavior:contain;scrollbar-width:thin;background:#14141c;border:1px solid #383843;border-radius:19px;color:#faf9ff;box-shadow:0 18px 90px #0009;font:inherit}
     dialog::backdrop{background:#06060bb8;backdrop-filter:blur(5px)}
@@ -74,7 +73,18 @@
       .strip{width:94%}#home{gap:8px}#home .long{display:none}#home .short{display:inline}.move #choose{gap:6px;padding:0 6px}
       .row{gap:11px;padding-inline:11px}
     }
-    @media(max-width:300px){.move a{min-width:30px}.strip #choose{width:30px}}
+    @media(max-width:365px){
+      .strip{width:96%;gap:3px;font-size:12px}
+      #home{gap:5px}#home img{width:28px}
+      #series b{font-size:12px}
+      .move a,.strip #choose{min-width:40px;width:40px}
+    }
+    @media(max-width:309px){.strip #home .short{display:none}.move a,.strip #choose{min-width:34px;width:34px}}
+    @media(min-width:861px){
+      .move a{width:clamp(151px,16vw,174px);padding:0 5px}
+      #prev{justify-content:flex-start}#next{justify-content:flex-end}
+      #series{justify-content:center;min-width:62px}
+    }
     @media(max-width:359px){
       .copy small{font-size:11px}.here{font-size:11px}.row{gap:8px;padding-inline:9px}
     }

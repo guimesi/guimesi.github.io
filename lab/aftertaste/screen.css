@@ -121,8 +121,7 @@ footer{margin-top:56px;flex-wrap:wrap;gap:12px;font-size:.8rem}#sub{padding-top:
 @media(min-width:781px) and (max-width:940px){nav{font-size:.8rem;gap:14px}#tasteNav .pixel{display:none}}
 @media(max-width:780px){.shelfTools{flex-wrap:wrap;gap:12px}.shelfTools .searchbox{flex:1 0 100%;max-width:none}.tasteHead{align-items:flex-start;gap:14px}.tasteHead .pixel{width:60px;height:60px}}
 @media(max-width:620px){
- nav{font-size:clamp(.72rem,3.15vw,.85rem);gap:8px}
- #projectNav{display:none}
+ nav{font-size:.83rem;gap:8px}
  #tasteNav{gap:4px}
  #tasteNav .pixel{width:19px;height:19px}
  .tasteHead{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
@@ -136,5 +135,17 @@ footer{margin-top:56px;flex-wrap:wrap;gap:12px;font-size:.8rem}#sub{padding-top:
  .tasteSeal{font-size:.69rem;padding-right:6px;gap:4px}
  .tasteSeal .pixel{width:22px;height:22px}
 }
-@media(max-width:390px){#tasteNav .pixel{display:none}.shelfTools .turn{gap:5px}.shelfTools select{width:44%}}
-@media(max-width:350px){nav{gap:4px;font-size:.67rem}.shelfTools .turn small{font-size:.66rem}.shelfTools select{width:41%}}
+@media(max-width:540px){
+  .bar{height:145px}
+  .lang{gap:3px}.lang button{width:34px}
+  nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 4px;padding:4px;border:1px solid #ffffff16;border-radius:14px;background:#100f10dc;font-size:clamp(.76rem,3.5vw,.86rem)}
+  nav a{display:flex;align-items:center;justify-content:center;grid-column:span 2;height:39px;padding:0;border-radius:9px}
+  #discoverNav,#tasteNav{grid-column:span 3}
+  nav [aria-current]{background:#f3bc781a}
+  nav [aria-current]:after{display:none}
+  nav small{font-size:.69rem}
+  .lead{padding-top:32px}
+  .art{background-position:center,center,79% 110px}
+}
+@media(max-width:390px){.shelfTools .turn{gap:5px}.shelfTools select{width:44%}}
+@media(max-width:350px){#tasteNav .pixel{display:none}.shelfTools .turn small{font-size:.66rem}.shelfTools select{width:41%}}
