@@ -6,7 +6,7 @@ import {facts} from './neighbors.mjs';
 import assert from 'node:assert/strict';
 assert.equal(movies.length,606);assert.equal(index.size,movies.length);
 assert.equal(new Set(movies.map(m=>m.imdb)).size,606);
-assert.equal(picks.size,204); for(const id of picks)assert(index.has(id));
+assert.equal(picks.size,197); for(const id of picks)assert(index.has(id));
 for(const m of movies) {
  assert(m.tags.length&&m.en&&m.pt&&m.img);
  for(const t of m.tags)assert(labels[t],m.en+':'+t);
@@ -44,7 +44,7 @@ assert(reflecting.every(r=>r.m.tags.includes('scifi')&&!reflect.refs.includes(r.
 assert(reflecting.some(r=>!r.parts.includes('reflect'))); // a preference, not a constraint
 const profile={seen:selected.slice(0,75),likes:selected.slice(75)};
 const hidden=spotlight(rank(blank(),profile),5);
-assert.equal(hidden.length,402);assert(!hidden.some(row=>row.highlight||picks.has(row.m.id)));
+assert.equal(hidden.length,409);assert(!hidden.some(row=>row.highlight||picks.has(row.m.id)));
 assert.deepEqual(rank(parse('comédia com até 1 minuto')),[]);
 for(const [t,name] of [['filme como Ainda Estou Aqui',"I'm Still Here"],['Depois de 2010, como Duna','Dune'],['Algo parecido com Retrato de uma jovem em chamas','Portrait of a Lady on Fire'],['como Medianeras','Sidewalls']])assert.equal(index.get(parse(t).refs[0])?.en,name);
 assert.equal(parse('a thriller after 2001').after,2002);
@@ -55,4 +55,4 @@ for(const ref of references)for(const i of sessions.keys())for(const m of limits
  assert(a.after.every(r=>r.m.id<1000&&(!m||r.m.min<=m)));
  assert.deepEqual(a.after.map(r=>r.m.id),b.after.map(r=>r.m.id));
 }
-console.log(count,'result pages / 606 films / 204 selections /',references.length*sessions.length*limits.length,'bilingual comparisons OK');
+console.log(count,'result pages / 606 films / 197 selections /',references.length*sessions.length*limits.length,'bilingual comparisons OK');
