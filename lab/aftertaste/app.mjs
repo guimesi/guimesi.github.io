@@ -1,7 +1,7 @@
 import {movies,picks} from './collection.mjs';
 import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=demo2';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=demo2';
+import {research} from './study.mjs?v=taste3';
 import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=demo2';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
@@ -128,12 +128,12 @@ function toggle(key,id){
  if(key==='saved')msg(add?ui('Salvo na sua lista','Saved to watchlist'):ui('Removido da lista','Removed from watchlist'));
 }
 function cards(rows,context='discover'){
- return rows.map(({m,parts,highlight})=>{
+ return rows.map(({m,parts})=>{
   const selected=pref.saved.includes(m.id);
   const tags=[...new Set([...(parts||[]),...(context==='discover'?q.must.filter(k=>hasTag(m,k)):[]),...m.tags])].filter(k=>k!=='end'&&k!=='couple');
   const line=(context==='discover'&&m.blurb?.[+en])||tags.slice(0,context==='discover'?3:2).map(label).join(' · ');
   const desc=ui('Abrir ','Open ')+title(m);
-  return '<article class="film"><div class="poster"><button class="cover" data-film="'+m.id+'" aria-label="'+desc+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""></button>'+(highlight?badge:'')+
+  return '<article class="film"><div class="poster"><button class="cover" data-film="'+m.id+'" aria-label="'+desc+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""></button>'+(picks.has(m.id)?badge:'')+
     '<button class="mark" aria-pressed="'+selected+'" data-mark="'+m.id+'" aria-label="'+(selected?ui('Remover da lista','Remove from watchlist'):ui('Salvar na lista','Save to watchlist'))+' · '+title(m)+'">'+ic('book',selected)+'</button></div>'+
     '<button class="filmname" data-film="'+m.id+'">'+title(m)+'</button><div class="meta">'+m.year+'<i></i>'+runtime(m)+'</div><p>'+esc(line)+'</p></article>';
  }).join('');
