@@ -1,4 +1,29 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Attention Lab · Guilherme Oliveira</title><meta name="description" content="Do token à próxima palavra. Um Transformer causal de duas camadas, passo a passo."><link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css"><script type="module" src="app.mjs?v=lab-nav-1"></script></head><body><portfolio-bar data-demo="attention-lab"><script src="../../assets/return.js?v=anatomy1"></script></portfolio-bar>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Attention Lab · Guilherme Oliveira</title>
+<meta name="description" content="Siga os cálculos de um Transformer em seis etapas. Altere os pesos de atenção e descubra como eles influenciam a previsão da próxima palavra.">
+<meta name="author" content="Guilherme Oliveira">
+<link rel="canonical" href="https://guimesi.github.io/lab/attention-lab/index.html">
+<link rel="alternate" hreflang="pt-BR" href="https://guimesi.github.io/lab/attention-lab/index.html">
+<link rel="alternate" hreflang="en" href="https://guimesi.github.io/lab/attention-lab/en.html">
+<link rel="alternate" hreflang="x-default" href="https://guimesi.github.io/lab/attention-lab/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guilherme Oliveira">
+<meta property="og:title" content="Attention Lab · Guilherme Oliveira">
+<meta property="og:description" content="Siga os cálculos de um Transformer em seis etapas. Altere os pesos de atenção e descubra como eles influenciam a previsão da próxima palavra.">
+<meta property="og:url" content="https://guimesi.github.io/lab/attention-lab/index.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US" data-description="Follow a Transformer through six steps. Change its attention weights and see how queries, keys and values shape its next-word prediction." data-image-alt="Attention Lab · Three linked blue matrices illustrate attention.">
+<meta property="og:image" content="https://guimesi.github.io/assets/share/attention-lab.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Attention Lab · Três matrizes azuis conectadas mostram o fluxo da atenção.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attention Lab · Guilherme Oliveira">
+<meta name="twitter:description" content="Siga os cálculos de um Transformer em seis etapas. Altere os pesos de atenção e descubra como eles influenciam a previsão da próxima palavra.">
+<meta name="twitter:image" content="https://guimesi.github.io/assets/share/attention-lab.jpg">
+<meta name="twitter:image:alt" content="Attention Lab · Três matrizes azuis conectadas mostram o fluxo da atenção.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css"><script type="module" src="app.mjs?v=share1"></script></head><body><portfolio-bar data-demo="attention-lab"><script src="../../assets/return.js?v=share1"></script></portfolio-bar>
+<noscript><p>Siga os cálculos de um Transformer em seis etapas. Altere os pesos de atenção e descubra como eles influenciam a previsão da próxima palavra. Ative o JavaScript para testar a demo. <a href="../../#lab">Explorar todos os projetos</a></p></noscript>
 <header><div class="shell bar"><a class="brand" href="#lab"><img alt="" src="mark.svg" width="30" height="30">Attention Lab</a><nav id="menu"></nav><div class="langs"><button id="pt" aria-label="Português">PT</button><button id="en" aria-label="English">EN</button></div></div></header>
 <main class="shell"><div id="loading" role="status">Carregando… / Loading…</div><div id="app" hidden><section id="play"><div id="intro"></div><div class="sequence" id="seq"></div><div id="steps"></div><div id="work"><div id="graphic"></div><div id="guide"></div></div><div id="below"></div></section><article id="about" hidden></article></div></main><footer class="shell"><span>Guilherme Oliveira</span><a href="https://github.com/guimesi/attention-lab/archive/refs/heads/main.zip" download id="source">Código</a></footer></body></html>

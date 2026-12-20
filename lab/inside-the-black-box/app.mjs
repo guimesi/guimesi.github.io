@@ -16,7 +16,7 @@ const symbols={
  download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5'
 };
 const icon=k=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+symbols[k]+'"/></svg>';
-let en=new URL(location.href).searchParams.get('lang')==='en';
+let en=document.documentElement.lang==='en';
 const t=(pt,eng)=>en?eng:pt;
 const num=(x,d=1)=>x.toLocaleString(en?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=x=>x>0&&x<.0005?t('<0,1%','<0.1%'):num(100*x)+'%';
@@ -63,7 +63,7 @@ function changeLanguage(to){
   else if(old!==j&&(target===j))target=old;
   base=s.split(' ');query=0;probe=null;
  }
- const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');
+ const u=new URL(location.href);u.pathname=new URL(en?'en.html':'index.html',u).pathname;
  history.replaceState(null,'',u);localize();route();
 }
 function localize(){

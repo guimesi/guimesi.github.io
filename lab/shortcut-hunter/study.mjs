@@ -1,6 +1,6 @@
 import d from './data.mjs';
 const $=id=>document.getElementById(id);
-const ui=new URL(location.href),en=ui.searchParams.get('lang')==='en',t=(a,b)=>en?b:a;
+const ui=new URL(location.href),en=document.documentElement.lang==='en',t=(a,b)=>en?b:a;
 const fmt=(x,n=4)=>x.toLocaleString(en?'en-US':'pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n}),count=x=>fmt(x,0);
 const titles=t(['Transferência','Metadados','Mascaramento','Sobreposição','Explicabilidade'],['Transfer','Metadata','Masking','Overlap','Explainability']);
 const keys=['transfer','metadata','masking','overlap','explanations'];

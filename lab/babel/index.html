@@ -1,49 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d0d13">
 <title>Babel · Guilherme Oliveira</title>
-<meta name="description" content="Observe two agents learning a signaling code. Swap partners, change the vocabulary or add noise to see when their code breaks.">
+<meta name="description" content="Dois agentes conseguem inventar uma linguagem? Treine duplas, troque os ouvintes e teste uma tradução entre os códigos aprendidos por reforço.">
+<meta name="author" content="Guilherme Oliveira">
+<link rel="canonical" href="https://guimesi.github.io/lab/babel/index.html">
+<link rel="alternate" hreflang="pt-BR" href="https://guimesi.github.io/lab/babel/index.html">
+<link rel="alternate" hreflang="en" href="https://guimesi.github.io/lab/babel/en.html">
+<link rel="alternate" hreflang="x-default" href="https://guimesi.github.io/lab/babel/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guilherme Oliveira">
+<meta property="og:title" content="Babel · Guilherme Oliveira">
+<meta property="og:description" content="Dois agentes conseguem inventar uma linguagem? Treine duplas, troque os ouvintes e teste uma tradução entre os códigos aprendidos por reforço.">
+<meta property="og:url" content="https://guimesi.github.io/lab/babel/index.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US" data-description="Can two agents invent a language? Train pairs, swap listeners and test a translation between signaling codes learned through reinforcement learning." data-image-alt="Babel · Two pixel-art robots exchange a signal beneath a starry sky.">
+<meta property="og:image" content="https://guimesi.github.io/assets/share/babel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Babel · Dois robôs em pixel art trocam um sinal sob um céu estrelado.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Babel · Guilherme Oliveira">
+<meta name="twitter:description" content="Dois agentes conseguem inventar uma linguagem? Treine duplas, troque os ouvintes e teste uma tradução entre os códigos aprendidos por reforço.">
+<meta name="twitter:image" content="https://guimesi.github.io/assets/share/babel.jpg">
+<meta name="twitter:image:alt" content="Babel · Dois robôs em pixel art trocam um sinal sob um céu estrelado.">
+
 <link rel="icon" href="babel.svg">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="project.css">
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=share1"></script>
 </head>
-<body><portfolio-bar data-demo="babel"><script src="../../assets/return.js?v=anatomy1"></script></portfolio-bar>
+<body><portfolio-bar data-demo="babel"><script src="../../assets/return.js?v=share1"></script></portfolio-bar>
+<noscript><p>Dois agentes conseguem inventar uma linguagem? Treine duplas, troque os ouvintes e teste uma tradução entre os códigos aprendidos por reforço. Ative o JavaScript para testar a demo. <a href="../../#lab">Explorar todos os projetos</a></p></noscript>
 <header><div class="container top">
   <div class="identity"><img src="babel.svg" width="33" height="33" alt=""><strong>Babel</strong><span class="by">Guilherme Oliveira</span></div>
   <div class="modes" id="modes">
-    <a href="?mode=simulation" id="simTab"><i data-ic="wave"></i><span>Simulation</span></a>
+    <a href="?mode=simulation" id="simTab"><i data-ic="wave"></i><span>Simulação</span></a>
     <a href="?mode=lab" id="labTab"><i data-ic="flask"></i><span>Translation Lab</span></a>
-    <a href="?mode=project" id="projectTab"><i data-ic="chart"></i><span>Project</span></a>
+    <a href="?mode=project" id="projectTab"><i data-ic="chart"></i><span>Projeto</span></a>
   </div>
   <nav>
-    <button id="about" class="quiet"><i data-ic="book"></i><span data-t="about">How it works</span></button>
-    <button id="source" class="quiet"><i data-ic="code"></i><span data-t="code">Source code</span></button>
+    <button id="about" class="quiet"><i data-ic="book"></i><span data-t="about">Como funciona</span></button>
+    <button id="source" class="quiet"><i data-ic="code"></i><span data-t="code">Código-fonte</span></button>
     <div class="lang"><button id="en" lang="en" aria-label="English">EN</button><button id="pt" lang="pt-BR" aria-label="Português">PT</button></div>
   </nav>
 </div></header>
 <main class="container">
   <div id="simulationView">
   <section class="intro">
-    <h1 id="question">Can two agents invent a <em>language?</em></h1>
-    <p data-t="intro">Only the speaker sees the target. Can the listener find the right crystal from a single signal?</p>
+    <h1 id="question">Dois agentes podem inventar uma <em>língua?</em></h1>
+    <p data-t="intro">Só o emissor vê o alvo. Será que o ouvinte consegue encontrar o cristal certo com um único sinal?</p>
   </section>
   <div class="layout">
     <section id="simulation" class="panel">
       <div class="world" id="world">
         <canvas id="scene" width="480" height="246" aria-hidden="true"></canvas>
         <div class="scene-top">
-          <div class="badge"><span data-t="target">Target</span><img id="goalGem" alt=""><b id="targetName"></b></div>
+          <div class="badge"><span data-t="target">Alvo</span><img id="goalGem" alt=""><b id="targetName"></b></div>
           <div class="scene-buttons">
             <button class="square" id="mute"></button><button class="square" id="expand"></button>
           </div>
         </div>
-        <div class="label sender" data-t="speaker">Speaker</div>
-        <div class="label receiver" id="receiver" data-t="listener">Listener</div>
+        <div class="label sender" data-t="speaker">Emissor</div>
+        <div class="label receiver" id="receiver" data-t="listener">Ouvinte</div>
         <div class="label feedback" id="feedback" hidden></div>
         <p class="sr" id="sceneDescription"></p>
       </div>
@@ -55,34 +79,34 @@
       </div>
     </section>
     <aside class="panel settings">
-      <div class="row top-row"><h2><i data-ic="sliders"></i><span data-t="control">Experiment</span></h2>
-        <button id="reset"><i data-ic="undo"></i><span data-t="reset">Reset</span></button>
+      <div class="row top-row"><h2><i data-ic="sliders"></i><span data-t="control">Experimento</span></h2>
+        <button id="reset"><i data-ic="undo"></i><span data-t="reset">Restaurar</span></button>
       </div>
       <div class="setting">
-        <div class="row"><span data-t="stage">Training stage</span><button class="hint" data-hint="stage"><i data-ic="info"></i></button></div>
+        <div class="row"><span data-t="stage">Etapa do treino</span><button class="hint" data-hint="stage"><i data-ic="info"></i></button></div>
         <div id="stage" class="options"></div>
       </div>
       <div class="setting row">
-        <span data-t="symbols">Vocabulary size</span><button class="hint" data-hint="symbols"><i data-ic="info"></i></button>
+        <span data-t="symbols">Nº de sinais</span><button class="hint" data-hint="symbols"><i data-ic="info"></i></button>
         <div id="symbols" class="options"></div>
       </div>
       <div class="setting noise">
-        <div class="row"><label for="noise" data-t="noise">Signal noise</label><button class="hint" data-hint="noise"><i data-ic="info"></i></button>
+        <div class="row"><label for="noise" data-t="noise">Ruído no sinal</label><button class="hint" data-hint="noise"><i data-ic="info"></i></button>
         <output id="noiseLabel" for="noise">0%</output></div>
         <input type="range" min="0" max="100" step="1" id="noise" value="0">
       </div>
       <div class="setting row">
-        <span id="swapLabel" data-t="swap">Swap listener</span><button class="hint" data-hint="swap"><i data-ic="info"></i></button>
+        <span id="swapLabel" data-t="swap">Trocar ouvinte</span><button class="hint" data-hint="swap"><i data-ic="info"></i></button>
         <button role="switch" id="swap" aria-labelledby="swapLabel" aria-checked="false"><span></span></button>
       </div>
       <div class="accuracy">
-        <div class="row"><span data-t="rate">Success rate</span><button class="hint" data-hint="rate"><i data-ic="info"></i></button></div>
+        <div class="row"><span data-t="rate">Taxa de acerto</span><button class="hint" data-hint="rate"><i data-ic="info"></i></button></div>
         <div class="plotrow"><strong id="score"></strong><svg id="plot" viewBox="0 0 184 62" role="img"></svg></div>
       </div>
     </aside>
   </div>
   <section class="dictionary">
-    <div class="dict-header"><h2 data-t="dict">Signal dictionary</h2><span data-t="dictHelp">Pick a crystal to set the next target.</span></div>
+    <div class="dict-header"><h2 data-t="dict">Dicionário de sinais</h2><span data-t="dictHelp">Escolha o cristal que será o próximo alvo.</span></div>
     <div class="entries" id="entries"></div>
     <p id="readout" aria-live="polite"></p>
   </section>
@@ -126,7 +150,7 @@
     <div id="labAnnouncement" class="sr" role="status"></div>
   </section>
   <article id="projectView" hidden></article>
-  <footer><span>Guilherme Oliveira</span><span data-t="foot">Multi-agent reinforcement learning</span></footer>
+  <footer><span>Guilherme Oliveira</span><span data-t="foot">Aprendizado por reforço multiagente</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="modalTop"><h2 id="modalTitle"></h2><button id="close" class="iconbtn"><i data-ic="close"></i></button></div>

@@ -1,6 +1,6 @@
 import {infer,phrase,names,colors,D,K} from './engine.mjs';
 const $=id=>document.getElementById(id);
-let en=new URL(location.href).searchParams.get('lang')==='en';
+let en=document.documentElement.lang==='en';
 const t=(a,b)=>en?b:a;
 const num=(x,d=2)=>Number(x.toFixed(d)).toLocaleString(en?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(p,d=1)=>p>0&&p<.0005?t('&lt;0,1%','&lt;0.1%'):num(p*100,d)+'%';
@@ -18,7 +18,7 @@ function header(tabs,current){
 function boot(){
  for(const id of ['pt','en'])$(id).onclick=()=>{
   if(en===(id==='en'))return;
-  en=id==='en';const u=new URL(location.href);u.searchParams.set('lang',id);history.replaceState(null,'',u);render(true)
+  en=id==='en';const u=new URL(location.href);u.pathname=new URL(id==='en'?'en.html':'index.html',u).pathname;history.replaceState(null,'',u);render(true)
  };
  addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
  $('loading').hidden=true;$('app').hidden=false;render();
@@ -144,7 +144,7 @@ function about(){
  formula('Attention(Q,K,V) = softmax(QKᵀ / √8 + M) V')+
  '<p>'+t('A máscara M vale zero até a posição atual e −∞ para posições futuras. Na etapa Atenção, ajuste uma célula para ver como isso redistribui o peso da linha. O ajuste é removido ao selecionar outra célula, camada ou cabeça. A temperatura atua nos escores de atenção das duas camadas. A softmax final permanece inalterada.','Mask M is zero through the current position and −∞ for future positions. Adjust a cell in Attention to redistribute row weights. Selecting another cell, layer or head clears the edit. Temperature affects both layers’ attention scores. The output softmax itself is unchanged.')+'</p>'+
  headerText(t('Treino e teste','Training and test'),t('Gerei 1.800 frases com seis nomes distintos disponíveis, seis cores e duas pessoas por frase. Reservei 200 combinações antes do treino. O modelo tem 4.022 parâmetros, treinados por 2.200 passos com AdamW. No teste sintético, acertou ','I generated 1,800 sequences from six names and six colors with two people per sequence. I held out 200 combinations before training. The 4,022 parameters were trained for 2,200 steps with AdamW. On the synthetic test it answered ')+(info.held-info.testErrors)+' / '+info.held+t(' casos com a configuração original. Isso mede a tarefa de associar nomes a cores dentro desta gramática.',' correctly with the default configuration. This measures name–color binding within this grammar.'))+
- '<p>'+t('O diagrama arredonda os valores. Os cálculos usam a precisão total dos pesos carregados. Para ver outro uso da atenção, experimente o classificador de sentimento em ','Displayed values are rounded. Calculations use the full precision of the stored weights. For an alternative use of attention, explore sentiment classification in ')+'<a href="../inside-the-black-box/index.html?lang='+t('pt','en')+'">Inside the Black Box</a>.</p><a class="btn primary" href="#lab">'+t('Experimentar','Try it')+'</a>';
+ '<p>'+t('O diagrama arredonda os valores. Os cálculos usam a precisão total dos pesos carregados. Para ver outro uso da atenção, experimente o classificador de sentimento em ','Displayed values are rounded. Calculations use the full precision of the stored weights. For an alternative use of attention, explore sentiment classification in ')+'<a href="../inside-the-black-box/'+t('index.html','en.html')+'">Inside the Black Box</a>.</p><a class="btn primary" href="#lab">'+t('Experimentar','Try it')+'</a>';
 }
 function draw(preserve=false){
  evaluate();

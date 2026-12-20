@@ -1,7 +1,7 @@
 import {prepare,ask,evaluate} from './engine.mjs';
 import {gold} from './corpus.mjs';
 const $=id=>document.getElementById(id);
-let en=new URL(location.href).searchParams.get('lang')==='en';
+let en=document.documentElement.lang==='en';
 const t=(a,b)=>en?b:a;
 const num=(x,d=2)=>Number(x.toFixed(d)).toLocaleString(en?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(p,d=1)=>p>0&&p<.0005?t('&lt;0,1%','&lt;0.1%'):num(p*100,d)+'%';
@@ -19,7 +19,7 @@ function header(tabs,current){
 function boot(){
  for(const id of ['pt','en'])$(id).onclick=()=>{
   if(en===(id==='en'))return;
-  en=id==='en';const u=new URL(location.href);u.searchParams.set('lang',id);history.replaceState(null,'',u);render(true)
+  en=id==='en';const u=new URL(location.href);u.pathname=new URL(id==='en'?'en.html':'index.html',u).pathname;history.replaceState(null,'',u);render(true)
  };
  addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
  $('loading').hidden=true;$('app').hidden=false;render();

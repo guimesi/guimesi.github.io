@@ -1,9 +1,15 @@
 # Guilherme Oliveira
 [Portfolio](https://guimesi.github.io/) · [English](https://guimesi.github.io/en.html)
 
-This static site contains a bilingual professional profile, six interactive machine learning demos and [Shortcut Hunter](https://guimesi.github.io/lab/shortcut-hunter/index.html?lang=en), an interactive study of model generalization on Brazilian Portuguese news.
+The bilingual portfolio presents eight interactive AI experiments and [Aftertaste](https://guimesi.github.io/lab/aftertaste/en.html), a film recommender. [Shortcut Hunter](https://guimesi.github.io/lab/shortcut-hunter/en.html) connects the series with my research on generalization in Brazilian Portuguese news.
 
-Run `python -m http.server 8080 --bind 127.0.0.1` at the repository root. The demos run in the browser. Each technical note links to a dedicated repository with code and tests.
+Run `python -m http.server 8080 --bind 127.0.0.1` at the repository root. The demos run in the browser.
+
+## Sharing and localization
+
+The portfolio and each demo have a Portuguese index.html and an English en.html. Keep both HTML entry points in sync when changing markup. They share the application code and a 1200 × 630 JPEG in `assets/share/`. The title, description, alternative text and canonical URL are present in the HTML before any scripts run. The navigation also accepts older links with a language parameter.
+
+When adding pages, update sitemap.xml and the reciprocal language links. Use responsive WebP thumbnails on the portfolio and keep the full artwork in the demos. Run `node share.test.mjs` at the root to check the public metadata, images, asset paths and thumbnail size limits.
 
 ## Research
 

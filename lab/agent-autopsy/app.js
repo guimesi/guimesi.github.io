@@ -4,14 +4,14 @@ const $=id=>document.getElementById(id);
 const {icon,bot}=Art, {bit,agents,tables}=Autopsy;
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const url=new URL(location.href);
-let en=url.searchParams.get('lang')==='en', c=Number(url.searchParams.get('case'))-1;
+let en=document.documentElement.lang==='en', c=Number(url.searchParams.get('case'))-1;
 if(![0,1,2].includes(c))c=0;
 let db,SQL,w,t,mode='investigate',mask=0,selected=2,pane='decision',dataTab=0,run,exp,previous=null,records=[],listFilter='all';
 const routes=['investigate','experiments','project'];
 const dialog=$('dialog');
 function sync(){
  const u=new URL(location.href);
- u.searchParams.set('lang',en?'en':'pt');u.searchParams.set('case',c+1);
+ u.pathname=new URL(en?'en.html':'index.html',u).pathname;u.searchParams.set('case',c+1);
  try{history.replaceState(null,'',u.href)}catch{}
 }
 function setup(){

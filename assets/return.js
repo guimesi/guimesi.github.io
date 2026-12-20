@@ -112,7 +112,7 @@
   function render(lang) {
     const en = lang.startsWith('en');
     const t = (pt, english) => en ? english : pt;
-    const url = slug => (onSite ? 'lab/' : '../') + slug + '/index.html?lang=' + t('pt','en');
+    const url = slug => (onSite ? 'lab/' : '../') + slug + '/' + t('index.html','en.html');
     const title = t('Escolher projeto','Choose a project');
     byId('heading').textContent = title;
     byId('close').setAttribute('aria-label',t('Fechar','Close'));
@@ -141,8 +141,48 @@
     }
   }
   const html = document.documentElement;
-  render(onSite ? html.lang : new URLSearchParams(location.search).get('lang') || html.lang);
+  // Preserve old shared links, including experiment parameters and fragments.
   if (!onSite) {
-    new MutationObserver(() => render(html.lang)).observe(html,{attributes:true,attributeFilter:['lang']});
+    const route = new URL(location.href);
+    let legacy = route.searchParams.get('lang');
+    // Unqualified directory links may still follow a saved language preference.
+    if (!legacy && route.pathname.endsWith('/') && ['aftertaste','babel'].includes(host.dataset.demo)) {
+      try { legacy = localStorage.getItem(host.dataset.demo + '-lang'); } catch {}
+    }
+    if (legacy === 'en' || legacy === 'pt') {
+      route.searchParams.delete('lang');
+      route.pathname = new URL(legacy === 'en' ? 'en.html' : 'index.html', route).pathname;
+      if (!html.lang.startsWith(legacy)) {
+        location.replace(route.href);
+        return;
+      }
+      history.replaceState(history.state, '', route);
+    }
+  }
+  render(html.lang);
+  if (!onSite) {
+    // Same-document switches retain the running experiment and its URL parameters.
+    function syncLocale() {
+      render(html.lang);
+      const en = html.lang.startsWith('en');
+      const locale = document.querySelector('meta[property="og:locale"]');
+      if (!locale || locale.content === (en ? 'en_US' : 'pt_BR')) return;
+      const q = s => document.head.querySelector(s);
+      const url = q('link[hreflang="' + (en ? 'en' : 'pt-BR') + '"]').href;
+      q('link[rel="canonical"]').href = url;
+      q('meta[property="og:url"]').content = url;
+      const alternate = q('meta[property="og:locale:alternate"]');
+      alternate.content = locale.content;
+      locale.content = en ? 'en_US' : 'pt_BR';
+      for (const [kind, field] of [['description','description'],['imageAlt','image:alt']]) {
+        const og = q('meta[property="og:' + field + '"]');
+        const value = alternate.dataset[kind];
+        alternate.dataset[kind] = og.content;
+        og.content = value;
+        q('meta[name="twitter:' + field + '"]').content = value;
+        if (kind === 'description') q('meta[name="description"]').content = value;
+      }
+    }
+    new MutationObserver(syncLocale).observe(html,{attributes:true,attributeFilter:['lang']});
   }
 })();

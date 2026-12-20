@@ -1,13 +1,13 @@
 import {decoder,words,sentences} from './engine.mjs';
 const $=id=>document.getElementById(id);
-const en=new URL(location.href).searchParams.get('lang')==='en',lang=en?'en':'pt';
+const en=document.documentElement.lang==='en',lang=en?'en':'pt';
 const t=(a,b)=>en?b:a;
 document.documentElement.lang=t('pt-BR','en');
 $(lang).setAttribute('aria-current','page');
 $('home').href='../../'+t('','en.html')+'#lab';
 $('source').textContent=t('Código e testes','Code and tests')+' ↗';
 const forward=(slug,name)=>{
- $('continue').href='../'+slug+'/index.html?lang='+lang;
+ $('continue').href='../'+slug+'/'+t('index.html','en.html');
  $('continue').textContent=name+' →';
 };
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

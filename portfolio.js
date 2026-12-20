@@ -12,7 +12,7 @@
  document.addEventListener('click',event=>{
   const a=event.target.closest('a[href]');
   if(!a || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || a.target==='_blank')return;
-  const match=a.pathname.match(/\/lab\/([a-z-]+)\/index\.html$/);
+  const match=a.pathname.match(/\/lab\/([a-z-]+)\/(?:index|en)\.html$/);
   if(a.origin!==location.origin || !match)return;
   const card=a.id==='research-demo'?a:$('demo-'+match[1]);
   if(!card)return;

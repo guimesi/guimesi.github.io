@@ -4,14 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d0e10">
-<meta name="description" content="Explore a atenção, os gradientes e as previsões de um Transformer bilíngue treinado para classificar frases sobre cinema.">
 <title>Inside the Black Box · Guilherme Oliveira</title>
+<meta name="description" content="O que muda quando você tira o “não” de uma frase? Compare atenção, remoção de palavras e gradientes integrados em um classificador de sentimento.">
+<meta name="author" content="Guilherme Oliveira">
+<link rel="canonical" href="https://guimesi.github.io/lab/inside-the-black-box/index.html">
+<link rel="alternate" hreflang="pt-BR" href="https://guimesi.github.io/lab/inside-the-black-box/index.html">
+<link rel="alternate" hreflang="en" href="https://guimesi.github.io/lab/inside-the-black-box/en.html">
+<link rel="alternate" hreflang="x-default" href="https://guimesi.github.io/lab/inside-the-black-box/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guilherme Oliveira">
+<meta property="og:title" content="Inside the Black Box · Guilherme Oliveira">
+<meta property="og:description" content="O que muda quando você tira o “não” de uma frase? Compare atenção, remoção de palavras e gradientes integrados em um classificador de sentimento.">
+<meta property="og:url" content="https://guimesi.github.io/lab/inside-the-black-box/index.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US" data-description="What changes when you remove “not” from a sentence? Compare attention, word deletion and integrated gradients in a sentiment classifier." data-image-alt="Inside the Black Box · A glowing cutaway cube reveals the inner layers of a model.">
+<meta property="og:image" content="https://guimesi.github.io/assets/share/inside-the-black-box.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inside the Black Box · Um cubo luminoso em corte revela as camadas internas de um modelo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inside the Black Box · Guilherme Oliveira">
+<meta name="twitter:description" content="O que muda quando você tira o “não” de uma frase? Compare atenção, remoção de palavras e gradientes integrados em um classificador de sentimento.">
+<meta name="twitter:image" content="https://guimesi.github.io/assets/share/inside-the-black-box.jpg">
+<meta name="twitter:image:alt" content="Inside the Black Box · Um cubo luminoso em corte revela as camadas internas de um modelo.">
+
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
-<script type="module" src="app.mjs?v=lab-nav-1"></script>
+<script type="module" src="app.mjs?v=share1"></script>
 </head>
-<body><portfolio-bar data-demo="inside-the-black-box"><script src="../../assets/return.js?v=anatomy1"></script></portfolio-bar>
+<body><portfolio-bar data-demo="inside-the-black-box"><script src="../../assets/return.js?v=share1"></script></portfolio-bar>
+<noscript><p>O que muda quando você tira o “não” de uma frase? Compare atenção, remoção de palavras e gradientes integrados em um classificador de sentimento. Ative o JavaScript para testar a demo. <a href="../../#lab">Explorar todos os projetos</a></p></noscript>
 
 <header>
  <div class="wrap head">
@@ -26,7 +50,7 @@
   <img src="cube.svg" alt="" width="800" height="410">
  </div>
  <div id="loading" role="status">Carregando o modelo… / Loading model…</div>
- <noscript>Esta demonstração requer JavaScript. / This demo requires JavaScript.</noscript>
+
  <div id="studio" hidden>
   <section class="sentence">
    <div id="words"></div>

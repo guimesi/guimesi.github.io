@@ -64,10 +64,8 @@ let pref=defaults,en=false;
 try{
  const stored=JSON.parse(localStorage.getItem('aftertaste-v1')||'{}');
  for(const k of Object.keys(defaults))if(Array.isArray(stored[k]))pref[k]=[...new Set(stored[k].filter(i=>index.has(i)))];
- en=localStorage.getItem('aftertaste-lang')==='en';
 }catch{}
-const langParam=new URL(location.href).searchParams.get('lang');
-if(['pt','en'].includes(langParam))en=langParam==='en';
+en=document.documentElement.lang==='en';
 let sample=0,text=examples[0][+en],q=parse(text),list=[],offset=0,draft,where='discover',current=0,notice;
 const size=()=>matchMedia('(max-width:620px)').matches?4:matchMedia('(max-width:940px)').matches?6:5;
 function msg(t){
@@ -341,7 +339,7 @@ for(const l of ['pt','en'])$(l).onclick=()=>{
  en=l==='en';if(generated)text=similarText(ref);
  const preset=examples.find(x=>x.includes(text));if(preset)text=preset[+en];
  try{localStorage.setItem('aftertaste-lang',l)}catch{}
- const url=new URL(location.href);url.searchParams.set('lang',l);window.history.replaceState(null,'',url);
+ const url=new URL(location.href);url.pathname=new URL(l==='en'?'en.html':'index.html',url).pathname;window.history.replaceState(null,'',url);
  translate();if(dirty)$('query').value=val;page(false);
 };
 document.addEventListener('click',event=>{

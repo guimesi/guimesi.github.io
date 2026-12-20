@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0e10">
+<title>Inside the Black Box · Guilherme Oliveira</title>
+<meta name="description" content="What changes when you remove “not” from a sentence? Compare attention, word deletion and integrated gradients in a sentiment classifier.">
+<meta name="author" content="Guilherme Oliveira">
+<link rel="canonical" href="https://guimesi.github.io/lab/inside-the-black-box/en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://guimesi.github.io/lab/inside-the-black-box/index.html">
+<link rel="alternate" hreflang="en" href="https://guimesi.github.io/lab/inside-the-black-box/en.html">
+<link rel="alternate" hreflang="x-default" href="https://guimesi.github.io/lab/inside-the-black-box/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guilherme Oliveira">
+<meta property="og:title" content="Inside the Black Box · Guilherme Oliveira">
+<meta property="og:description" content="What changes when you remove “not” from a sentence? Compare attention, word deletion and integrated gradients in a sentiment classifier.">
+<meta property="og:url" content="https://guimesi.github.io/lab/inside-the-black-box/en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR" data-description="O que muda quando você tira o “não” de uma frase? Compare atenção, remoção de palavras e gradientes integrados em um classificador de sentimento." data-image-alt="Inside the Black Box · Um cubo luminoso em corte revela as camadas internas de um modelo.">
+<meta property="og:image" content="https://guimesi.github.io/assets/share/inside-the-black-box.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inside the Black Box · A glowing cutaway cube reveals the inner layers of a model.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inside the Black Box · Guilherme Oliveira">
+<meta name="twitter:description" content="What changes when you remove “not” from a sentence? Compare attention, word deletion and integrated gradients in a sentiment classifier.">
+<meta name="twitter:image" content="https://guimesi.github.io/assets/share/inside-the-black-box.jpg">
+<meta name="twitter:image:alt" content="Inside the Black Box · A glowing cutaway cube reveals the inner layers of a model.">
+
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="app.mjs?v=share1"></script>
+</head>
+<body><portfolio-bar data-demo="inside-the-black-box"><script src="../../assets/return.js?v=share1"></script></portfolio-bar>
+<noscript><p>What changes when you remove “not” from a sentence? Compare attention, word deletion and integrated gradients in a sentiment classifier. Enable JavaScript to try the demo. <a href="../../en.html#lab">Explore all projects</a></p></noscript>
+
+<header>
+ <div class="wrap head">
+  <img alt="" src="icon.svg" width="30" height="30">
+  <nav><a href="#explore" id="goExplore">Explore</a><a href="#model" id="goModel">The model</a><a href="https://github.com/guimesi/inside-the-black-box/archive/refs/heads/main.zip" id="code" download>Code</a></nav>
+  <div id="lang"><button lang="pt-BR" id="pt" aria-label="Português">PT</button><span></span><button lang="en" id="en" aria-label="English">EN</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="hero">
+  <div><div class="eyebrow" id="eyebrow">Interpretability</div><h1>Inside the Black Box</h1><p id="lead">How does one word change a Transformer’s prediction?</p></div>
+  <img src="cube.svg" alt="" width="800" height="410">
+ </div>
+ <div id="loading" role="status">Carregando o modelo… / Loading model…</div>
+
+ <div id="studio" hidden>
+  <section class="sentence">
+   <div id="words"></div>
+   <div class="actions"><button class="btn" id="examples" aria-haspopup="dialog"></button><button class="btn primary" id="remove"></button></div>
+  </section>
+  <section class="desk">
+   <div class="controls">
+    <div id="modes" role="group"><button id="flow"></button><button id="matrix"></button><button id="impact"></button></div>
+    <div id="selectors">
+     <label><select id="layer"></select></label>
+     <label><select id="head"></select></label>
+    </div>
+    <div id="methods" hidden><label><select id="method"></select></label></div>
+   </div>
+   <div id="visual"></div>
+   <div id="caption"></div>
+   <aside>
+    <div id="result" aria-live="polite" aria-atomic="true"></div>
+    <div id="ablation"><div><label for="mute" id="switchLabel"></label><input id="mute" type="checkbox" role="switch"></div><p id="muteText"></p></div>
+    <button id="reset" class="minor"></button>
+   </aside>
+  </section>
+  <section id="notes"></section>
+ </div>
+ <article id="model" hidden></article>
+</main>
+<footer class="wrap"><span>Guilherme Oliveira</span><a id="home" href="../../en.html#demo-inside-the-black-box">AI Lab</a></footer>
+<dialog id="editor">
+ <form id="form">
+  <div class="dialogtitle"><h2 id="editorTitle"></h2><button type="button" id="close"></button></div>
+  <div id="presets"></div>
+  <div id="custom">
+   <label for="input" id="own"></label>
+   <div class="write"><input type="text" id="input" autocomplete="off" maxlength="165" spellcheck="false" aria-describedby="help error"><button class="btn primary" id="run"></button></div>
+   <p role="alert" id="error"></p><p id="help"></p>
+   <details><summary id="vocabTitle"></summary><div id="vocab"></div></details>
+  </div>
+ </form>
+</dialog>
+</body>
+</html>

@@ -55,10 +55,7 @@ const copy={
  rate:'A taxa de acerto é a probabilidade exata de sucesso para três alvos igualmente prováveis, com o ruído e o ouvinte atuais. Escolher um alvo ou ver mais rodadas não altera a taxa. A curva mostra essa probabilidade ao longo de 2.400 episódios. O ponto marca a etapa atual e a linha tracejada indica o acaso, com 33,3%.'}
  }
 };
-let lang='en';
-try{lang=localStorage.getItem('babel-lang')==='pt'?'pt':'en'}catch{}
-const urlLanguage=new URL(location.href).searchParams.get('lang');
-if(['en','pt'].includes(urlLanguage))lang=urlLanguage;
+let lang=document.documentElement.lang==='en'?'en':'pt';
 let t=copy[lang];
 let inLab=false,inProject=false;
 const pt=()=>lang==='pt';
@@ -200,7 +197,7 @@ function language(){
 }
 for(const id of ['en','pt'])$(id).onclick=()=>{
   lang=id;try{localStorage.setItem('babel-lang',lang)}catch{}
-  const url=new URL(location.href);url.searchParams.set('lang',lang);
+  const url=new URL(location.href);url.pathname=new URL(lang==='en'?'en.html':'index.html',url).pathname;
   history.replaceState(null,'',url);language();translateNav();if(inLab)lab.render();if(inProject)study.render();
 };
 $('swap').onclick=()=>{swap=!swap;refreshModel()};
@@ -287,7 +284,7 @@ function translateNav(){
   for(const [tab,name] of [['simTab','simulation'],['labTab','lab'],['projectTab','project']]){
     const link=$(tab),url=new URL(location.href);
     url.searchParams.delete('case');url.hash='';
-    url.searchParams.set('mode',name);url.searchParams.set('lang',lang);
+    url.searchParams.set('mode',name);url.pathname=new URL(lang==='en'?'en.html':'index.html',url).pathname;
     link.href=url.href;
     if(current===name)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
@@ -321,7 +318,7 @@ $('projectView').onclick=event=>{
   if(link)navigate(event,link);
 };
 window.addEventListener('popstate',()=>{
-  const l=new URL(location.href).searchParams.get('lang');
+  const l=location.pathname.endsWith('/en.html')?'en':'pt';
   if(l&&['en','pt'].includes(l)&&l!==lang){lang=l;language()}
   selectMode();
 });
