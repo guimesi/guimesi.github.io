@@ -2,7 +2,7 @@
  * E5 cosine scores are fused by rank, not treated as calibrated probabilities. */
 import {movies} from './collection.mjs?v=metadata5';
 import {labels,index} from './engine.mjs?v=metadata5';
-import {filmThemes,themeLabels} from './discovery.mjs?v=hybrid2';
+import {filmThemes,themeLabels} from './discovery.mjs?v=facets1';
 export const modelName='Xenova/multilingual-e5-small';
 export const vectorSize=384;
 const uniq=a=>[...new Set(a)];
@@ -34,7 +34,7 @@ export function fuseDense(rows,scores,weight=.35){
  return rows.map((r,i)=>({...r,fusion:(1-weight)/(20+i+1)+weight/(20+positions.get(r.m.id)),semantic:{...r.semantic,neural:scores[r.m.id],neuralRank:positions.get(r.m.id)}})).sort((a,b)=>b.fusion-a.fusion);
 }
 export function createNeuralClient(onProgress=()=>{}){
- const worker=new Worker(new URL('./neural-worker.mjs?v=hybrid2',import.meta.url),{type:'module'});
+ const worker=new Worker(new URL('./neural-worker.mjs?v=facets1',import.meta.url),{type:'module'});
  let seq=0,closed=false;
  const pending=new Map();
  const fail=err=>{for(const x of pending.values())x.reject(err);pending.clear();};

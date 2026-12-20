@@ -1,10 +1,11 @@
 import {movies,picks} from './collection.mjs?v=metadata5';
 import {metadataSearch} from './film-metadata.mjs?v=metadata5';
 import {index,labels,genres,tone,norm,has,spotlight} from './engine.mjs?v=metadata5';
-import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=hybrid2';
-import {createNeuralClient,denseRequests,denseKey,fuseDense} from './neural.mjs?v=hybrid2';
+import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=facets1';
+import {createNeuralClient,denseRequests,denseKey,fuseDense} from './neural.mjs?v=facets1';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=hybrid2';
+import {facetKeys,facetField,facetLabel,facetOptions,emptyFacets} from './catalog-filters.mjs?v=facets1';
+import {research} from './study.mjs?v=facets1';
 import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata5';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
@@ -161,6 +162,7 @@ function renderChips(){
  for(const k of q.avoid)c.push(chip(k,ui('Sem ','No ')+label(k).toLowerCase(),'avoid'));
  for(const k of q.themeWant)c.push(chip(k,themeLabel(k),'themeWant'));
  for(const k of q.themeAvoid)c.push(chip(k,ui('Evitar tema: ','Avoid theme: ')+themeLabel(k),'themeAvoid'));
+ for(const k of facetKeys){const v=q.facets?.[k];if(v)c.push(chip(k,esc(facetLabel(k,v,en)),'facet'));}
  if(q.terms.length||q.denseText)c.push(chip('words',ui('Texto livre','Text match'),'terms'));
  $('chips').innerHTML=c.slice(0,4).join('')+(c.length>4?'<button id="moreTags">+'+(c.length-4)+'</button>':'');
 }
@@ -263,6 +265,7 @@ function details(id){
  const themeReason=active&&semantic?.themeMatches.length?'<p>'+ui('Temas reconhecidos no pedido: ','Themes matched in your request: ')+esc(semantic.themeMatches.map(themeLabel).join(' · '))+'</p>':'';
  const wordReason=active&&semantic?.matchedWords.length?'<p>'+ui('Termos em comum com a descrição: ','Words shared with the description: ')+esc(semantic.matchedWords.join(' · '))+'</p>':'';
  const refReason=active&&semantic?.reference?.themes.length?'<p>'+ui('Afinidade temática com ','Thematic affinity with ')+'<b>'+title(index.get(semantic.reference.id))+'</b> — '+esc(semantic.reference.themes.map(themeLabel).join(' · '))+'</p>':'';
+ const facetReason=active&&facetKeys.some(k=>q.facets?.[k])?'<p>'+ui('Filtros de catálogo atendidos: ','Catalog filters matched: ')+esc(facetKeys.filter(k=>q.facets?.[k]).map(k=>facetLabel(k,q.facets[k],en)).join(' · '))+'</p>':'';
  const neuralReason=active&&Number.isFinite(semantic?.neural)?'<p>'+ui('Embeddings: posição '+semantic.neuralRank+' na ordenação neural dos candidatos; combinada com a busca híbrida.','Embeddings: rank '+semantic.neuralRank+' among eligible candidates in neural retrieval; fused with hybrid retrieval.')+'</p>':'';
  const action=(k,ico,a,b)=>'<button class="border" data-act="'+k+'" aria-pressed="'+pref[k].includes(id)+'">'+ic(ico,pref[k].includes(id)&&ico!=='eye')+(pref[k].includes(id)?b:a)+'</button>';
  show('<div class="details"><img class="modalposter" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+runtime(m)+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
@@ -270,7 +273,7 @@ function details(id){
   (m.info.note?'<p>'+esc(m.info.note[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
   catalogFacts(m)+
   '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
-  (paragraph?'<p>'+paragraph+'</p>':'')+themeReason+wordReason+refReason+neuralReason+
+  (paragraph?'<p>'+paragraph+'</p>':'')+themeReason+wordReason+refReason+neuralReason+facetReason+
   '<p>'+signal+'</p><p class="small">'+(active&&q.limit?ui('Dentro do limite de ','Within your ')+q.limit+ui(' minutos. ',' minute limit. '):'')+
   (active&&q.must.includes('end')?ui('O filtro de desfecho foi respeitado.','Your ending filter is applied.'):'')+'</p></div><div class="buttons">'+
   action('saved','book',ui('Salvar','Save'),ui('Na lista','Saved'))+
@@ -278,12 +281,22 @@ function details(id){
   action('seen','eye',ui('Já vi','Seen'),ui('Visto','Watched'))+'</div><div class="detailsFoot"><a href="https://www.imdb.com/title/'+m.imdb+'/" target="_blank" rel="noopener noreferrer">IMDb</a><button data-similar>'+ui('Mais como este','More like this')+'</button></div>');
 }
 function filters(){
- const input=$('query').value.trim();draft=input!==text?parse(input):structuredClone(q);show('<div class="eyebrow">Aftertaste</div><h2 id="modalTitle">'+ui('Ajustar a sessão','Refine tonight’s picks')+'</h2><div id="editor"></div><div class="filterEnd"><button data-clear>'+ui('Limpar tudo','Reset all')+'</button><button class="gold" data-apply id="apply"></button></div>');
+ const input=$('query').value.trim();draft=input!==text?{...parse(input),facets:{...emptyFacets(),...q.facets}}:structuredClone(q);show('<div class="eyebrow">Aftertaste</div><h2 id="modalTitle">'+ui('Ajustar a sessão','Refine tonight’s picks')+'</h2><div id="editor"></div><div class="filterEnd"><button data-clear>'+ui('Limpar tudo','Reset all')+'</button><button class="gold" data-apply id="apply"></button></div>');
  updateEditor();
 }
+function facetControls(draft){
+ const active=facetKeys.filter(k=>draft.facets[k]).length;
+ const fields=facetKeys.map(key=>{
+  const options=facetOptions(key,en);
+  return '<label>'+esc(facetField(key,en))+'<select data-catalog-facet="'+key+'"><option value="">'+ui('Todos','Any')+'</option>'+options.map(o=>'<option value="'+esc(o.value)+'" '+(o.value===draft.facets[key]?'selected':'')+'>'+esc(o.label)+' · '+o.count+'</option>').join('')+'</select></label>';
+ }).join('');
+ return '<details class="catalog-filter-panel" '+(active?'open':'')+'><summary>'+ui('Catálogo e curadoria','Catalog and curation')+(active?' · '+active:'')+'</summary><p class="small">'+ui('Combine filtros obrigatórios de catálogo. Dados ausentes só entram quando não há filtro específico ou quando você seleciona “Não informado”. Os totais de cada opção referem-se ao catálogo inteiro.','Combine required catalog filters. Missing facts match only when no specific filter is set or when you select “Not cataloged”. Option totals refer to the entire catalog.')+'</p><div class="tunegrid">'+fields+'</div><button type="button" class="option" data-clearfacets>'+ui('Limpar filtros de catálogo','Clear catalog filters')+'</button></details>';
+}
 function updateEditor(){
+ draft.facets={...emptyFacets(),...draft.facets};
  const group=(title,keys,set)=>'<fieldset><legend>'+title+'</legend>'+keys.map(k=>'<button class="option" data-option="'+set+':'+k+'" aria-pressed="'+draft[set].includes(k)+'">'+(set.startsWith('theme')?themeLabel(k):label(k))+'</button>').join('')+'</fieldset>';
  $('editor').innerHTML='<p class="small">'+ui('Gêneros e limites são obrigatórios. Clima e temas ajudam a ordenar. Evitar um tema exclui correspondências detectadas nas descrições, não garante ausência do assunto.','Genres and limits are required. Mood and themes help rank films. Avoiding a theme excludes detected matches, not a guarantee of absence.')+'</p>'+
+  facetControls(draft)+
   group(ui('Gêneros e temas','Genres and themes'),genres,'must')+
   group(ui('Clima da sessão','Mood and pace'),[...tone,'talk','visual','travel','friends','city','nostalgia'],'want')+
   '<details><summary>'+ui('Temas da história','Story themes')+'</summary>'+group(ui('Buscar temas','Prefer themes'),themeKeys,'themeWant')+group(ui('Evitar temas detectados','Avoid detected themes'),themeKeys,'themeAvoid')+'</details>'+
@@ -296,6 +309,7 @@ function updateEditor(){
   [...draft.refs,...draft.blocked].map(i=>'<button class="option" data-unset="'+i+'">'+(draft.blocked.includes(i)?ui('Excluir','Exclude'):ui('Referência','Reference'))+' · '+title(index.get(i))+ic('close')+'</button>').join('');
  $('duration').oninput=e=>{draft.limit=Math.min(999,Math.max(0,Math.floor(+e.target.value)));if(e.target.value)e.target.value=draft.limit||'';countMatches()};
  $('novel').onchange=e=>draft.novelty=+e.target.value;
+ $('editor').querySelectorAll('[data-catalog-facet]').forEach(el=>{el.onchange=()=>{draft.facets[el.dataset.catalogFacet]=el.value;countMatches();}});
  countMatches();
 }
 function countMatches(){
@@ -417,13 +431,13 @@ function execute(){
  const typed=$('query').value.trim();
  queryError(!typed);
  if(!typed){$('query').focus();return}
- if(text!==typed)q=parse(typed);
+ if(text!==typed)q={...parse(typed),facets:{...emptyFacets(),...q.facets}};
  text=typed;renderResults(true);goResults();
 }
 $('queryForm').onsubmit=e=>{e.preventDefault();execute()};
 $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('queryForm').requestSubmit()}};
 $('erase').onclick=()=>{queryError(false);$('query').value='';$('query').focus()};
-$('sample').onclick=()=>{sample=(sample+1)%examples.length;$('query').value=examples[sample][+en];text=$('query').value;q=parse(text);renderResults(true)};
+$('sample').onclick=()=>{sample=(sample+1)%examples.length;$('query').value=examples[sample][+en];text=$('query').value;q={...parse(text),facets:{...emptyFacets(),...q.facets}};renderResults(true)};
 $('filter').onclick=filters;
 $('neuralToggle').onclick=()=>{if(neuralEnabled){disableNeural();renderResults(true);return}try{const generation=++neuralGeneration;neuralEnabled=true;neuralStatus='loading';neuralClient=createNeuralClient(p=>{if(neuralEnabled&&generation===neuralGeneration){neuralProgress=p;updateNeuralControl()}});renderResults(true)}catch{disableNeural(true);renderResults()}};
 $('previous').onclick=()=>{offset=Math.max(0,offset-size());renderResults()};
@@ -463,7 +477,7 @@ document.addEventListener('click',event=>{
  }else if(d.similar!==undefined){
    const m=index.get(current);$('popup').close();
    text=similarText(m);$('query').value=text;queryError(false);
-   q=blank();q.refs=[m.id];q.novelty=0;q.detected=true;offset=0;
+   q={...blank(),facets:{...emptyFacets(),...q.facets}};q.refs=[m.id];q.novelty=0;q.detected=true;offset=0;
    if(where==='discover'){renderResults();$('choices').scrollIntoView()}else location.hash='discover';
  }else if(d.pref){
    const [field,id]=d.pref.split(':');toggle(field,+id);profileGrid();
@@ -472,8 +486,8 @@ document.addEventListener('click',event=>{
  else if(d.refine!==undefined||b.id==='moreTags')filters();
  else if(d.remove){
    const [field,k]=d.remove.split(':');
-   if(field==='refs')q.refs=q.refs.filter(id=>id!==+k);else if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else if(field==='terms')q.terms=[];else q[field]=q[field].filter(x=>x!==k);
-   q.denseText='';
+   if(field==='refs')q.refs=q.refs.filter(id=>id!==+k);else if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else if(field==='terms')q.terms=[];else if(field==='facet')q.facets[k]='';else q[field]=q[field].filter(x=>x!==k);
+   if(field!=='facet')q.denseText='';
    renderResults(true);
  }else if(d.option){
    const [field,k]=d.option.split(':');const add=!draft[field].includes(k);
@@ -483,7 +497,8 @@ document.addEventListener('click',event=>{
  }else if(d.unset){
    if(d.unset==='era'){draft.before=0;draft.after=0}else{for(const f of ['blocked','refs'])draft[f]=draft[f].filter(id=>id!==+d.unset)}
    updateEditor();
- }else if(d.dropwords!==undefined){draft.terms=[];draft.denseText='';updateEditor()}
+ }else if(d.clearfacets!==undefined){draft.facets=emptyFacets();updateEditor();}
+ else if(d.dropwords!==undefined){draft.terms=[];draft.denseText='';updateEditor()}
  else if(d.clear!==undefined){draft=blank();updateEditor()}
  else if(d.apply!==undefined){text=$('query').value.trim();q=draft;q.detected=true;$('popup').close();renderResults(true);goResults()}
 });

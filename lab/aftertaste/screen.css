@@ -168,3 +168,5 @@ footer{margin-top:56px;flex-wrap:wrap;gap:12px;font-size:.8rem}#sub{padding-top:
 .neural-control{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0;color:var(--sub)}.neural-control small{font-size:.79rem;line-height:1.4;flex:1 1 210px}.neural-control button{font-size:.82rem}
 
 .benchmark-table{overflow-x:auto}.benchmark-table table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}.benchmark-table th,.benchmark-table td{padding:10px 12px;border-bottom:1px solid var(--line)}.benchmark-table td{text-align:right}
+
+.catalog-filter-panel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:18px 0}.catalog-filter-panel summary{cursor:pointer;font-weight:600;color:var(--text)}.catalog-filter-panel .small{margin-top:10px;line-height:1.5}.catalog-filter-panel .tunegrid{gap:12px}.catalog-filter-panel .tunegrid select{max-width:100%}.catalog-filter-panel>button{margin-top:6px}

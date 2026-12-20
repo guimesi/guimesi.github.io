@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {movies,picks} from './collection.mjs?v=metadata5';
 import {index,parse as legacyParse,match as legacyMatch,rank as legacyRank,spotlight} from './engine.mjs?v=metadata5';
 import {examples} from './scenarios.mjs?v=metadata5';
-import {parseDiscovery,blankDiscovery,matchesDiscovery,rankDiscovery,scoreDiscovery,filmThemes,themeKeys,discoveryCoverage} from './discovery.mjs?v=hybrid2';
+import {parseDiscovery,blankDiscovery,matchesDiscovery,rankDiscovery,scoreDiscovery,filmThemes,themeKeys,discoveryCoverage} from './discovery.mjs?v=facets1';
 const coverage=discoveryCoverage();
 assert.equal(coverage.documents,605);
 assert.equal(coverage.concepts,36);

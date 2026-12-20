@@ -1,7 +1,7 @@
 import {benchmarkCases} from './benchmark-cases.mjs';
 import {movies} from './collection.mjs?v=metadata5';
 import {parse as baselineParse,rank as baselineRank,spotlight} from './engine.mjs?v=metadata5';
-import {parseDiscovery,rankDiscovery} from './discovery.mjs?v=hybrid2';
+import {parseDiscovery,rankDiscovery} from './discovery.mjs?v=facets1';
 export const K=10;
 export function metrics(rows,relevant,k=K){
  const set=new Set(relevant),top=rows.slice(0,k).map(r=>r.m||r),hits=top.map(m=>Number(set.has(m.imdb)));

@@ -1,7 +1,7 @@
 /* Model + index live inside the worker. No inference endpoint, no API key.
  * Model: intfloat/multilingual-e5-small (MIT), Xenova ONNX conversion.
  * The 8-bit weights are about 118 MB, plus tokenizer and runtime. */
-import {corpus,catalogSignature,modelName,vectorSize} from './neural.mjs?v=hybrid2';
+import {corpus,catalogSignature,modelName,vectorSize} from './neural.mjs?v=facets1';
 const revision='761b726dd34fb83930e26aab4e9ac3899aa1fa78';
 const docs=corpus();
 const cacheName='aftertaste-e5-v1';

@@ -3,6 +3,7 @@
  * Concept profiles are inferred from spoiler-avoiding bilingual editorial notes.
  */
 import {movies} from './collection.mjs?v=metadata5';
+import {emptyFacets,matchesFacets} from './catalog-filters.mjs?v=facets1';
 import {index,norm,parse as parseLegacy,blank as blankLegacy,match as matchLegacy,score as scoreLegacy,rank as rankLegacy} from './engine.mjs?v=metadata5';
 const definitions=[
  [
@@ -691,7 +692,7 @@ function clauses(text,q){
  }
  return {positive:positive.join(' '),negative:negative.join(' ')};
 }
-export const blankDiscovery=()=>({...blankLegacy(),themeWant:[],themeAvoid:[],terms:[],denseText:''});
+export const blankDiscovery=()=>({...blankLegacy(),themeWant:[],themeAvoid:[],terms:[],denseText:'',facets:emptyFacets()});
 export function parseDiscovery(text){
  const q={...blankDiscovery(),...parseLegacy(text)};
  const {positive,negative}=clauses(text,q);
@@ -704,7 +705,7 @@ export function parseDiscovery(text){
 }
 export const filmThemes=m=>byId.get(m.id)?.themes||[];
 export function matchesDiscovery(m,q){
- return matchLegacy(m,q)&&!(q.themeAvoid||[]).some(k=>byId.get(m.id)?.themeSet.has(k));
+ return matchLegacy(m,q)&&matchesFacets(m,q.facets)&&!(q.themeAvoid||[]).some(k=>byId.get(m.id)?.themeSet.has(k));
 }
 function tagSimilarity(a,b){
  const A=a.tags.filter(k=>k!=='end'&&k!=='couple'),B=b.tags.filter(k=>k!=='end'&&k!=='couple');

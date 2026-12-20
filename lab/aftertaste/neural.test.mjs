@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {movies,picks} from './collection.mjs?v=metadata5';
-import {parseDiscovery,rankDiscovery,matchesDiscovery,blankDiscovery} from './discovery.mjs?v=hybrid2';
-import {corpus,catalogSignature,denseRequests,fuseDense} from './neural.mjs?v=hybrid2';
+import {parseDiscovery,rankDiscovery,matchesDiscovery,blankDiscovery} from './discovery.mjs?v=facets1';
+import {corpus,catalogSignature,denseRequests,fuseDense} from './neural.mjs?v=facets1';
 assert.equal(corpus().length,605);
 assert.equal(new Set(corpus().map(m=>m.id)).size,605);
 assert(corpus().every(m=>m.text.length>40));
