@@ -77,3 +77,14 @@ Title references do not constitute independent verification of every field.
 Country, language, original-title and format data remain partial, and
 manual facts may need correction. No ranking features, title IDs,
 release years, runtimes or personal selections were modified.
+
+HYBRID DISCOVERY — VERSION 1
+discovery.mjs uses local TF-IDF vectors of the bilingual editorial notes,
+36 manually defined bilingual theme patterns, the existing attribute and
+MovieLens affinity, and a diversity reranker. Theme matches and exclusions
+are heuristic, not exhaustive. No pretrained neural embeddings or remote
+inference are used. The original engine and 95-film comparison remain
+unchanged as a historical baseline. All 605 IDs, editorial selections and
+existing mandatory constraints are preserved. Queries remain in the browser.
+The concept profiles also use mapped existing editorial tags and supplementary manually compiled thematic annotations. Hope is a theme/mood, not an ending classification.
+Loneliness is distinguished from physical isolation; the inspirational-mood tag alone is not treated as evidence of hope.

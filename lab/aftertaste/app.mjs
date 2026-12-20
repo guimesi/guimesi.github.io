@@ -1,8 +1,9 @@
 import {movies,picks} from './collection.mjs?v=metadata5';
 import {metadataSearch} from './film-metadata.mjs?v=metadata5';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata5';
+import {index,labels,genres,tone,norm,has,spotlight} from './engine.mjs?v=metadata5';
+import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=hybrid1';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=metadata5';
+import {research} from './study.mjs?v=hybrid1';
 import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata5';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
@@ -55,7 +56,7 @@ function catalogFacts(m){
   row(ui('Formato','Format'),formatLabels[i.format||i.lengthBand]?.[+en]),
   row(ui('Gêneros','Genres'),list(i.genres)),
   row(ui('Atmosfera','Mood'),list(i.mood)),
-  row(ui('Temas','Themes'),list(i.themes)),
+  row(ui('Temas','Themes'),[...new Set([...i.themes.map(label),...filmThemes(m).map(themeLabel)])].join(' · ')),
   row(ui('Estilo','Style'),list(i.style))
  ].join('');
  const missing=i.note?'':'<p class="catalog-pending">'+ui('Nota editorial ainda não disponível. O perfil acima usa os atributos já catalogados.','Editorial note not available yet. The profile above uses the existing catalog attributes.')+'</p>';
@@ -98,6 +99,7 @@ function fallbackPoster(m){
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 const label=k=>labels[k]?.[+en]||k;
+const themeLabel=k=>themeLabels[k]?.[+en]||k;
 const defaults={likes:[],seen:[],saved:[]};
 let pref=defaults,en=false;
 try{
@@ -154,6 +156,9 @@ function renderChips(){
  if(q.limit)c.push(chip('time',ui('Até ','Up to ')+q.limit+' min','time'));
  if(q.after||q.before)c.push(chip('year',[q.after||'…',q.before||'…'].join('–'),'year'));
  for(const k of q.avoid)c.push(chip(k,ui('Sem ','No ')+label(k).toLowerCase(),'avoid'));
+ for(const k of q.themeWant)c.push(chip(k,themeLabel(k),'themeWant'));
+ for(const k of q.themeAvoid)c.push(chip(k,ui('Evitar tema: ','Avoid theme: ')+themeLabel(k),'themeAvoid'));
+ if(q.terms.length)c.push(chip('words',ui('Texto livre','Text match'),'terms'));
  $('chips').innerHTML=c.slice(0,4).join('')+(c.length>4?'<button id="moreTags">+'+(c.length-4)+'</button>':'');
 }
 function save(){
@@ -197,9 +202,12 @@ function renderResults(reset=false){
  const note=$('queryNote');note.innerHTML='';
  if(!list.length){
    note.innerHTML=ui('Mantive suas restrições. Experimente remover um filtro ou mudar a duração.','Your limits are still in place. Try removing a filter or changing the runtime.')+' <button data-refine>'+ui('Rever filtros','Edit filters')+'</button>';
+ }else if(q.themeWant.length&&!list.some(r=>r.semantic?.themeMatches?.length)){
+   note.textContent=ui('Não encontrei correspondências temáticas explícitas. Exibindo os melhores resultados disponíveis dentro dos filtros.','No explicit thematic matches found. Showing the best available films within your filters.');
  }else if(!q.detected){
    note.innerHTML=ui('Não reconheci um pedido específico. Estas sugestões usam seu perfil e a seleção editorial.','No specific request detected. These picks use your taste and editorial selections.')+' <button data-refine>'+ui('Escolher filtros','Choose filters')+'</button>';
  }
+ if(q.themeWant.includes('hope')&&list.length){const p=document.createElement('p');p.className='small';p.textContent=ui('Esperança é um tema ou uma atmosfera, não uma garantia de final feliz.','Hope is a theme or mood, not a guarantee of a happy ending.');note.appendChild(p)}
  renderChips();
 }
 function show(html){
@@ -221,14 +229,18 @@ function details(id){
  const common=related?.common.slice(0,3).map(t=>label(t).toLowerCase()).join(', ');
  const paragraph=related&&common?ui('Em comum com ','In common with ')+'<b>'+title(index.get(related.id))+'</b> — '+common+'.':'';
  const shared=related?.n?ui(related.n+' pessoas deram nota 4 ou mais aos dois filmes no MovieLens.',related.n+' MovieLens viewers rated both films at least 4 out of 5.'):'';
- const signal=shared||(related?ui('A comparação deste par usa os atributos dos filmes.','This pair is compared using film attributes alone.'):active?ui('A ordem segue os filtros, o clima da sessão e a seleção editorial. Marque favoritos em Meu gosto para personalizar a lista.','The order reflects your filters, mood and editorial picks. Choose favorites in My taste to personalize future picks.'):ui('Marque este filme como favorito para incluí-lo nas próximas comparações.','Add this film to your favorites to include it in future comparisons.'));
+ const signal=shared||(related?ui('A comparação deste par usa os atributos dos filmes.','This pair is compared using film attributes alone.'):active?ui('A ordem combina filtros, clima, afinidade textual e a seleção editorial. Marque favoritos em Meu gosto para personalizar a lista.','The order combines filters, mood, textual affinity and editorial picks. Choose favorites in My taste to personalize future picks.'):ui('Marque este filme como favorito para incluí-lo nas próximas comparações.','Add this film to your favorites to include it in future comparisons.'));
+ const semantic=x.semantic;
+ const themeReason=active&&semantic?.themeMatches.length?'<p>'+ui('Temas reconhecidos no pedido: ','Themes matched in your request: ')+esc(semantic.themeMatches.map(themeLabel).join(' · '))+'</p>':'';
+ const wordReason=active&&semantic?.matchedWords.length?'<p>'+ui('Termos em comum com a descrição: ','Words shared with the description: ')+esc(semantic.matchedWords.join(' · '))+'</p>':'';
+ const refReason=active&&semantic?.reference?.themes.length?'<p>'+ui('Afinidade temática com ','Thematic affinity with ')+'<b>'+title(index.get(semantic.reference.id))+'</b> — '+esc(semantic.reference.themes.map(themeLabel).join(' · '))+'</p>':'';
  const action=(k,ico,a,b)=>'<button class="border" data-act="'+k+'" aria-pressed="'+pref[k].includes(id)+'">'+ic(ico,pref[k].includes(id)&&ico!=='eye')+(pref[k].includes(id)?b:a)+'</button>';
  show('<div class="details"><img class="modalposter" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+runtime(m)+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
   (m.info.director?'<p class="direct">'+esc(m.info.director)+'</p>':altTitle(m)?'<p class="direct">'+altTitle(m)+'</p>':'')+
   (m.info.note?'<p>'+esc(m.info.note[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
   catalogFacts(m)+
   '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
-  (paragraph?'<p>'+paragraph+'</p>':'')+
+  (paragraph?'<p>'+paragraph+'</p>':'')+themeReason+wordReason+refReason+
   '<p>'+signal+'</p><p class="small">'+(active&&q.limit?ui('Dentro do limite de ','Within your ')+q.limit+ui(' minutos. ',' minute limit. '):'')+
   (active&&q.must.includes('end')?ui('O filtro de desfecho foi respeitado.','Your ending filter is applied.'):'')+'</p></div><div class="buttons">'+
   action('saved','book',ui('Salvar','Save'),ui('Na lista','Saved'))+
@@ -240,10 +252,12 @@ function filters(){
  updateEditor();
 }
 function updateEditor(){
- const group=(title,keys,set)=>'<fieldset><legend>'+title+'</legend>'+keys.map(k=>'<button class="option" data-option="'+set+':'+k+'" aria-pressed="'+draft[set].includes(k)+'">'+label(k)+'</button>').join('')+'</fieldset>';
- $('editor').innerHTML='<p class="small">'+ui('Gêneros e limites são obrigatórios. O clima ajuda a ordenar.','Genres and limits are required. Mood helps rank matching films.')+'</p>'+
+ const group=(title,keys,set)=>'<fieldset><legend>'+title+'</legend>'+keys.map(k=>'<button class="option" data-option="'+set+':'+k+'" aria-pressed="'+draft[set].includes(k)+'">'+(set.startsWith('theme')?themeLabel(k):label(k))+'</button>').join('')+'</fieldset>';
+ $('editor').innerHTML='<p class="small">'+ui('Gêneros e limites são obrigatórios. Clima e temas ajudam a ordenar. Evitar um tema exclui correspondências detectadas nas descrições, não garante ausência do assunto.','Genres and limits are required. Mood and themes help rank films. Avoiding a theme excludes detected matches, not a guarantee of absence.')+'</p>'+
   group(ui('Gêneros e temas','Genres and themes'),genres,'must')+
   group(ui('Clima da sessão','Mood and pace'),[...tone,'talk','visual','travel','friends','city','nostalgia'],'want')+
+  '<details><summary>'+ui('Temas da história','Story themes')+'</summary>'+group(ui('Buscar temas','Prefer themes'),themeKeys,'themeWant')+group(ui('Evitar temas detectados','Avoid detected themes'),themeKeys,'themeAvoid')+'</details>'+
+  (draft.terms.length?'<p class="small">'+ui('Texto livre: ','Text match: ')+esc(draft.terms.join(' · '))+' <button class="option" data-dropwords>'+ui('Remover','Remove')+'</button></p>':'')+
   group(ui('Preferências obrigatórias','Required preferences'),['end','couple','classic','modern'],'must')+
   group(ui('Evitar','Avoid'),[...new Set(['horror','sad','dark','tense','rom','drama','slow','animation','romcom',...draft.avoid])],'avoid')+
   '<div class="tunegrid"><label>'+ui('Duração máxima (min)','Max runtime (min)')+'<input type="number" min="1" max="999" id="duration" value="'+(draft.limit||'')+'" placeholder="'+ui('Sem limite','Any length')+'"></label>'+
@@ -427,17 +441,18 @@ document.addEventListener('click',event=>{
  else if(d.refine!==undefined||b.id==='moreTags')filters();
  else if(d.remove){
    const [field,k]=d.remove.split(':');
-   if(field==='refs')q.refs=q.refs.filter(id=>id!==+k);else if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else q[field]=q[field].filter(x=>x!==k);
+   if(field==='refs')q.refs=q.refs.filter(id=>id!==+k);else if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else if(field==='terms')q.terms=[];else q[field]=q[field].filter(x=>x!==k);
    renderResults(true);
  }else if(d.option){
    const [field,k]=d.option.split(':');const add=!draft[field].includes(k);
-   for(const f of ['must','want','avoid'])draft[f]=draft[f].filter(x=>x!==k);
+   for(const f of (field.startsWith('theme')?['themeWant','themeAvoid']:['must','want','avoid']))draft[f]=draft[f].filter(x=>x!==k);
    if(add)draft[field].push(k);updateEditor();
    $('editor').querySelector('[data-option="'+d.option+'"]')?.focus({preventScroll:true});
  }else if(d.unset){
    if(d.unset==='era'){draft.before=0;draft.after=0}else{for(const f of ['blocked','refs'])draft[f]=draft[f].filter(id=>id!==+d.unset)}
    updateEditor();
- }else if(d.clear!==undefined){draft=blank();updateEditor()}
+ }else if(d.dropwords!==undefined){draft.terms=[];updateEditor()}
+ else if(d.clear!==undefined){draft=blank();updateEditor()}
  else if(d.apply!==undefined){text=$('query').value.trim();q=draft;q.detected=true;$('popup').close();renderResults(true);goResults()}
 });
 window.addEventListener('hashchange',()=>page());
