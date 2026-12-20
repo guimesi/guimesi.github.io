@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {movies,picks} from './collection.mjs?v=metadata5';
 import {index,parse as legacyParse,match as legacyMatch,rank as legacyRank,spotlight} from './engine.mjs?v=metadata5';
 import {examples} from './scenarios.mjs?v=metadata5';
-import {parseDiscovery,blankDiscovery,matchesDiscovery,rankDiscovery,scoreDiscovery,filmThemes,themeKeys,discoveryCoverage} from './discovery.mjs?v=hybrid1';
+import {parseDiscovery,blankDiscovery,matchesDiscovery,rankDiscovery,scoreDiscovery,filmThemes,themeKeys,discoveryCoverage} from './discovery.mjs?v=hybrid2';
 const coverage=discoveryCoverage();
 assert.equal(coverage.documents,605);
 assert.equal(coverage.concepts,36);
@@ -23,6 +23,9 @@ const sample='Quero um filme com a solidão de Paris, Texas, a fotografia de In 
 const combined=parseDiscovery(sample);
 assert.equal(combined.refs.length,2);assert(combined.themeWant.includes('loneliness')&&combined.themeWant.includes('hope'));
 assert(!combined.terms.includes('texas')&&!combined.terms.includes('mood'));
+assert(!combined.denseText.includes('paris')&&!combined.denseText.includes('texas')&&!combined.denseText.includes('in the mood for love'));
+assert(!parseDiscovery('Algo como (500) Days of Summer, sobre memória.').denseText.includes('500'));
+assert(!parseDiscovery('Memória sem luto.').denseText.includes('luto'));
 const negated=parseDiscovery('Um filme sobre memória, sem luto.');
 assert(negated.themeWant.includes('memory')&&negated.themeAvoid.includes('grief'));
 assert(!negated.terms.includes('luto'));

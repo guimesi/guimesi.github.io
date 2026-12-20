@@ -679,7 +679,7 @@ function titleMasked(text,q){
 function clauses(text,q){
  let raw=String(text);
  const titles=uniq([...q.refs,...q.blocked].flatMap(id=>{const m=index.get(id);return m?[m.en,m.pt,m.info?.originalTitle].filter(Boolean):[]})).sort((a,b)=>b.length-a.length);
- for(const t of titles){const escaped=t.replace(/[.*+?^${}()|[\]\\]/g,'\\const chunks=String(text).split(/[.!?;\n]+|,(?!\s*texas\b)/i).flatMap(part=>part.split(/\b(?:mas|por[eé]m|contudo|but|however|yet|e com|and with)\b/i));');raw=raw.replace(new RegExp('(?<![\\p{L}\\p{N}])'+escaped+'(?![\\p{L}\\p{N}])','giu'),' ');}
+ for(const t of titles){const escaped=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');raw=raw.replace(new RegExp('(?<![\\p{L}\\p{N}])'+escaped+'(?![\\p{L}\\p{N}])','giu'),' ');}
  const chunks=raw.split(/[.!?;\n,]+/i).flatMap(part=>part.split(/\b(?:mas|por[eé]m|contudo|but|however|yet|e com|and with)\b/i));
  const positive=[],negative=[];
  const marker=/\b(?:sem|nada de|evite|evitar|nao quero|nao gosto de|nao tenha|nao seja|no|without|avoid|nothing|not|dont want|dont like)\b/;
@@ -691,12 +691,13 @@ function clauses(text,q){
  }
  return {positive:positive.join(' '),negative:negative.join(' ')};
 }
-export const blankDiscovery=()=>({...blankLegacy(),themeWant:[],themeAvoid:[],terms:[]});
+export const blankDiscovery=()=>({...blankLegacy(),themeWant:[],themeAvoid:[],terms:[],denseText:''});
 export function parseDiscovery(text){
  const q={...blankDiscovery(),...parseLegacy(text)};
  const {positive,negative}=clauses(text,q);
  q.themeAvoid=detectedThemes(negative);
  q.themeWant=detectedThemes(positive).filter(k=>!q.themeAvoid.includes(k));
+ q.denseText=tokens(positive).length?positive.trim().slice(0,500):'';
  q.terms=uniq(tokens(positive)).filter(w=>df.has(w)&&idf(w)>1.2).sort((a,b)=>idf(b)-idf(a)).slice(0,10);
  q.detected=!!(q.detected||q.themeWant.length||q.themeAvoid.length||q.terms.length);
  return q;

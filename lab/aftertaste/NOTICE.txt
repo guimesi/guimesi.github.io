@@ -88,3 +88,22 @@ unchanged as a historical baseline. All 605 IDs, editorial selections and
 existing mandatory constraints are preserved. Queries remain in the browser.
 The concept profiles also use mapped existing editorial tags and supplementary manually compiled thematic annotations. Hope is a theme/mood, not an ending classification.
 Loneliness is distinguished from physical isolation; the inspirational-mood tag alone is not treated as evidence of hope.
+
+EXPERIMENTAL DENSE RETRIEVAL
+Optional visitor-activated inference uses intfloat/multilingual-e5-small (MIT),
+ONNX conversion Xenova/multilingual-e5-small revision 761b726dd34fb83930e26aab4e9ac3899aa1fa78, and Transformers.js
+3.8.1. See https://huggingface.co/intfloat/multilingual-e5-small and
+https://huggingface.co/Xenova/multilingual-e5-small. Reference: Wang et al.,
+Multilingual E5 Text Embeddings: A Technical Report (2024), arXiv:2402.05672.
+The browser downloads the public model/runtime, computes normalized 384-D
+embeddings in a worker, caches the catalog index locally when possible, and
+fuses ranks without changing the hard-filter candidate set. No paid API or
+remote inference endpoint is used. The original and sparse hybrid modes
+remain available. Neural model execution and quality still need live testing.
+
+DIAGNOSTIC EVALUATION
+benchmark-cases.mjs contains 12 hand-annotated bilingual thematic intents.
+The labels are incomplete and were created during development, not as an
+independent held-out test. benchmark.mjs compares the original and sparse
+hybrid ordering at K=10, including the same five-card spotlight step.
+The neural model has not been executed or evaluated in this environment.

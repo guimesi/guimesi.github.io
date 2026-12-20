@@ -1,9 +1,10 @@
 import {movies,picks} from './collection.mjs?v=metadata5';
 import {metadataSearch} from './film-metadata.mjs?v=metadata5';
 import {index,labels,genres,tone,norm,has,spotlight} from './engine.mjs?v=metadata5';
-import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=hybrid1';
+import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=hybrid2';
+import {createNeuralClient,denseRequests,denseKey,fuseDense} from './neural.mjs?v=hybrid2';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=hybrid1';
+import {research} from './study.mjs?v=hybrid2';
 import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata5';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
@@ -108,6 +109,7 @@ try{
 }catch{}
 en=document.documentElement.lang==='en';
 let sample=0,text=examples[0][+en],q=parse(text),list=[],offset=0,draft,where='discover',current=0,notice;
+let neuralEnabled=false,neuralClient=null,neuralScores=null,neuralReadyKey='',neuralPendingKey='',neuralStatus='off',neuralProgress=null,neuralGeneration=0;
 const size=()=>matchMedia('(max-width:620px)').matches?4:matchMedia('(max-width:940px)').matches?6:5;
 function msg(t){
  clearTimeout(notice);$('toast').textContent=t;$('toast').classList.add('visible');
@@ -140,6 +142,7 @@ function translate(){
  $('creditLine').textContent=ui('Pôsteres via MetaHub · Dados de MovieLens, IMDb e Cinemeta.','Posters via MetaHub · Data from MovieLens, IMDb and Cinemeta.');
  $('credits').textContent=ui('Créditos e condições de uso ↗','Credits and terms ↗');
  $('info').textContent=ui('Como funciona','How it works');
+ updateNeuralControl();
  $('close').innerHTML=ic('close');$('close').setAttribute('aria-label',ui('Fechar','Close'));
 }
 function chip(code,name,group){
@@ -158,7 +161,7 @@ function renderChips(){
  for(const k of q.avoid)c.push(chip(k,ui('Sem ','No ')+label(k).toLowerCase(),'avoid'));
  for(const k of q.themeWant)c.push(chip(k,themeLabel(k),'themeWant'));
  for(const k of q.themeAvoid)c.push(chip(k,ui('Evitar tema: ','Avoid theme: ')+themeLabel(k),'themeAvoid'));
- if(q.terms.length)c.push(chip('words',ui('Texto livre','Text match'),'terms'));
+ if(q.terms.length||q.denseText)c.push(chip('words',ui('Texto livre','Text match'),'terms'));
  $('chips').innerHTML=c.slice(0,4).join('')+(c.length>4?'<button id="moreTags">+'+(c.length-4)+'</button>':'');
 }
 function save(){
@@ -187,9 +190,35 @@ function cards(rows,context='discover'){
  }).join('');
 }
 const hasTag=has;
+function updateNeuralControl(){
+ const btn=$('neuralToggle'),status=$('neuralStatus');if(!btn||!status)return;
+ btn.textContent=neuralEnabled?ui('Desativar embeddings','Disable embeddings'):ui('Ativar embeddings (experimental)','Enable embeddings (experimental)');
+ btn.setAttribute('aria-pressed',String(neuralEnabled));
+ const p=neuralProgress;
+ status.textContent=neuralStatus==='off'?ui('Opcional: baixa um modelo de cerca de 118 MB (+ runtime e tokenizer).','Optional: downloads a ~118 MB model (+ runtime and tokenizer).'):neuralStatus==='error'?ui('Modelo indisponível. Busca híbrida mantida. Ative novamente para tentar.','Model unavailable. Hybrid results retained. Enable again to retry.'):neuralStatus==='empty'?ui('Descreva o que procura ou escolha um filme de referência.','Describe what you want or choose a reference film.'):neuralStatus==='ready'?ui('Embeddings ativos · resultados combinados','Embeddings active · fused results'):p?.stage==='index'?ui('Indexando catálogo: ','Indexing catalog: ')+p.done+'/'+p.total:p?.stage==='download'?ui('Baixando arquivos do modelo… ','Downloading model files… ')+Math.floor(p.done/p.total*100)+'%':p?.stage==='query'?ui('Calculando afinidade neural…','Computing neural affinity…'):ui('Preparando modelo local…','Preparing local model…');
+}
+function disableNeural(error=false){
+ neuralEnabled=false;neuralGeneration++;const client=neuralClient;neuralClient=null;client?.close();
+ neuralScores=null;neuralPendingKey='';neuralReadyKey='';neuralProgress=null;neuralStatus=error?'error':'off';updateNeuralControl();
+}
+function useNeural(rows){
+ if(!neuralEnabled||!rows.length)return rows;
+ const requests=denseRequests(q,pref,en),key=denseKey(requests);
+ if(!requests.length){neuralStatus='empty';updateNeuralControl();return rows}
+ if(neuralScores&&neuralReadyKey===key){neuralStatus='ready';updateNeuralControl();return fuseDense(rows,neuralScores);}
+ if(neuralPendingKey){neuralStatus='loading';updateNeuralControl();return rows}
+ neuralPendingKey=key;neuralStatus='loading';neuralProgress=null;updateNeuralControl();
+ const generation=neuralGeneration;
+ neuralClient.search(requests).then(scores=>{
+  if(generation!==neuralGeneration||!neuralEnabled)return;
+  neuralPendingKey='';neuralReadyKey=key;neuralScores=scores;neuralProgress=null;neuralStatus='ready';updateNeuralControl();
+  if(where==='discover'){if(denseKey(denseRequests(q,pref,en))===key)offset=0;renderResults();}
+ }).catch(()=>{if(generation===neuralGeneration){disableNeural(true);if(where==='discover')renderResults();}});
+ return rows;
+}
 function renderResults(reset=false){
  if(reset)queryError(false);
- list=spotlight(rank(q,pref),size());
+ list=useNeural(spotlight(rank(q,pref),size()));
  if(reset||offset>=list.length)offset=0;
  const n=size();
  offset=Math.floor(offset/n)*n;
@@ -234,13 +263,14 @@ function details(id){
  const themeReason=active&&semantic?.themeMatches.length?'<p>'+ui('Temas reconhecidos no pedido: ','Themes matched in your request: ')+esc(semantic.themeMatches.map(themeLabel).join(' · '))+'</p>':'';
  const wordReason=active&&semantic?.matchedWords.length?'<p>'+ui('Termos em comum com a descrição: ','Words shared with the description: ')+esc(semantic.matchedWords.join(' · '))+'</p>':'';
  const refReason=active&&semantic?.reference?.themes.length?'<p>'+ui('Afinidade temática com ','Thematic affinity with ')+'<b>'+title(index.get(semantic.reference.id))+'</b> — '+esc(semantic.reference.themes.map(themeLabel).join(' · '))+'</p>':'';
+ const neuralReason=active&&Number.isFinite(semantic?.neural)?'<p>'+ui('Embeddings: posição '+semantic.neuralRank+' na ordenação neural dos candidatos; combinada com a busca híbrida.','Embeddings: rank '+semantic.neuralRank+' among eligible candidates in neural retrieval; fused with hybrid retrieval.')+'</p>':'';
  const action=(k,ico,a,b)=>'<button class="border" data-act="'+k+'" aria-pressed="'+pref[k].includes(id)+'">'+ic(ico,pref[k].includes(id)&&ico!=='eye')+(pref[k].includes(id)?b:a)+'</button>';
  show('<div class="details"><img class="modalposter" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+runtime(m)+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
   (m.info.director?'<p class="direct">'+esc(m.info.director)+'</p>':altTitle(m)?'<p class="direct">'+altTitle(m)+'</p>':'')+
   (m.info.note?'<p>'+esc(m.info.note[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
   catalogFacts(m)+
   '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
-  (paragraph?'<p>'+paragraph+'</p>':'')+themeReason+wordReason+refReason+
+  (paragraph?'<p>'+paragraph+'</p>':'')+themeReason+wordReason+refReason+neuralReason+
   '<p>'+signal+'</p><p class="small">'+(active&&q.limit?ui('Dentro do limite de ','Within your ')+q.limit+ui(' minutos. ',' minute limit. '):'')+
   (active&&q.must.includes('end')?ui('O filtro de desfecho foi respeitado.','Your ending filter is applied.'):'')+'</p></div><div class="buttons">'+
   action('saved','book',ui('Salvar','Save'),ui('Na lista','Saved'))+
@@ -257,7 +287,7 @@ function updateEditor(){
   group(ui('Gêneros e temas','Genres and themes'),genres,'must')+
   group(ui('Clima da sessão','Mood and pace'),[...tone,'talk','visual','travel','friends','city','nostalgia'],'want')+
   '<details><summary>'+ui('Temas da história','Story themes')+'</summary>'+group(ui('Buscar temas','Prefer themes'),themeKeys,'themeWant')+group(ui('Evitar temas detectados','Avoid detected themes'),themeKeys,'themeAvoid')+'</details>'+
-  (draft.terms.length?'<p class="small">'+ui('Texto livre: ','Text match: ')+esc(draft.terms.join(' · '))+' <button class="option" data-dropwords>'+ui('Remover','Remove')+'</button></p>':'')+
+  ((draft.terms.length||draft.denseText)?'<p class="small">'+ui('Texto livre: ','Text match: ')+esc(draft.terms.join(' · ')||draft.denseText)+' <button class="option" data-dropwords>'+ui('Remover','Remove')+'</button></p>':'')+
   group(ui('Preferências obrigatórias','Required preferences'),['end','couple','classic','modern'],'must')+
   group(ui('Evitar','Avoid'),[...new Set(['horror','sad','dark','tense','rom','drama','slow','animation','romcom',...draft.avoid])],'avoid')+
   '<div class="tunegrid"><label>'+ui('Duração máxima (min)','Max runtime (min)')+'<input type="number" min="1" max="999" id="duration" value="'+(draft.limit||'')+'" placeholder="'+ui('Sem limite','Any length')+'"></label>'+
@@ -395,6 +425,7 @@ $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.prev
 $('erase').onclick=()=>{queryError(false);$('query').value='';$('query').focus()};
 $('sample').onclick=()=>{sample=(sample+1)%examples.length;$('query').value=examples[sample][+en];text=$('query').value;q=parse(text);renderResults(true)};
 $('filter').onclick=filters;
+$('neuralToggle').onclick=()=>{if(neuralEnabled){disableNeural();renderResults(true);return}try{const generation=++neuralGeneration;neuralEnabled=true;neuralStatus='loading';neuralClient=createNeuralClient(p=>{if(neuralEnabled&&generation===neuralGeneration){neuralProgress=p;updateNeuralControl()}});renderResults(true)}catch{disableNeural(true);renderResults()}};
 $('previous').onclick=()=>{offset=Math.max(0,offset-size());renderResults()};
 $('next').onclick=()=>{if(offset+size()<list.length)offset+=size();renderResults()};
 $('info').onclick=()=>{location.hash='project';if(where==='project')window.scrollTo(0,0)};
@@ -442,16 +473,17 @@ document.addEventListener('click',event=>{
  else if(d.remove){
    const [field,k]=d.remove.split(':');
    if(field==='refs')q.refs=q.refs.filter(id=>id!==+k);else if(field==='mode')q.novelty=1;else if(field==='time')q.limit=0;else if(field==='year'){q.after=0;q.before=0}else if(field==='terms')q.terms=[];else q[field]=q[field].filter(x=>x!==k);
+   q.denseText='';
    renderResults(true);
  }else if(d.option){
    const [field,k]=d.option.split(':');const add=!draft[field].includes(k);
    for(const f of (field.startsWith('theme')?['themeWant','themeAvoid']:['must','want','avoid']))draft[f]=draft[f].filter(x=>x!==k);
-   if(add)draft[field].push(k);updateEditor();
+   if(add)draft[field].push(k);draft.denseText='';updateEditor();
    $('editor').querySelector('[data-option="'+d.option+'"]')?.focus({preventScroll:true});
  }else if(d.unset){
    if(d.unset==='era'){draft.before=0;draft.after=0}else{for(const f of ['blocked','refs'])draft[f]=draft[f].filter(id=>id!==+d.unset)}
    updateEditor();
- }else if(d.dropwords!==undefined){draft.terms=[];updateEditor()}
+ }else if(d.dropwords!==undefined){draft.terms=[];draft.denseText='';updateEditor()}
  else if(d.clear!==undefined){draft=blank();updateEditor()}
  else if(d.apply!==undefined){text=$('query').value.trim();q=draft;q.detected=true;$('popup').close();renderResults(true);goResults()}
 });
