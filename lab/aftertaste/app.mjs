@@ -1,9 +1,9 @@
-import {movies,picks} from './collection.mjs?v=metadata4';
-import {metadataSearch} from './film-metadata.mjs?v=metadata4';
-import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata4';
+import {movies,picks} from './collection.mjs?v=metadata5';
+import {metadataSearch} from './film-metadata.mjs?v=metadata5';
+import {index,labels,genres,tone,parse,blank,norm,has,match,rank,score,spotlight} from './engine.mjs?v=metadata5';
 import {facts} from './neighbors.mjs';
-import {research} from './study.mjs?v=metadata4';
-import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata4';
+import {research} from './study.mjs?v=metadata5';
+import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata5';
 const $=id=>document.getElementById(id);
 const ui=(a,b)=>en?b:a;
 const svg={

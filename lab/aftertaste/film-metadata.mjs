@@ -1,5 +1,7 @@
-import {catalogNotesA} from './catalog-notes-a.mjs?v=metadata4';
-import {tasteEditorial} from './taste-editorial.mjs?v=metadata4';
+import {catalogNotesB} from './catalog-notes-b.mjs?v=metadata5';
+import {catalogNotesC} from './catalog-notes-c.mjs?v=metadata5';
+import {catalogNotesA} from './catalog-notes-a.mjs?v=metadata5';
+import {tasteEditorial} from './taste-editorial.mjs?v=metadata5';
 /* Catalog enrichment. Facts from exact IMDb ID + year, or unique title/year
  * and compatible runtime where no external ID is available. Editorial entries
  * are manually compiled, not independently verified in full. Notes are original.
@@ -803,7 +805,7 @@ const datasetRecords=[
 ["tt1156398","Ruben Fleischer",null,["US"],["en"],"imdb-id","https://www.imdb.com/title/tt1156398/"]
 ];
 export const datasetMetadata=Object.fromEntries(datasetRecords.map(([imdb,director,originalTitle,countries,languages,match,source])=>[imdb,{director,originalTitle,countries,languages,match,source}]));
-export const supplementalMetadata=Object.fromEntries(catalogNotesA.map(([imdb,director,countries,languages,originalTitle,format,reference,pt,en])=>[imdb,{director,countries,languages,originalTitle,format,reference,note:[pt,en]}]));
+export const supplementalMetadata=Object.fromEntries([...catalogNotesA,...catalogNotesB,...catalogNotesC].map(([imdb,director,countries,languages,originalTitle,format,reference,pt,en])=>[imdb,{director,countries,languages,originalTitle,format,reference,note:[pt,en]}]));
 const groups={
  genres:['doc','war','western','sport','rom','com','drama','scifi','thrill','mystery','crime','action','horror','animation','fantasy','adventure','family','music'],
  mood:['light','warm','inspire','tender','sad','tense','dark','odd','quiet'],

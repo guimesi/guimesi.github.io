@@ -1,10 +1,10 @@
-import {index,labels,parse,rank,match,blank,spotlight} from './engine.mjs?v=metadata4';
-import {movies,picks} from './collection.mjs?v=metadata4';
+import {index,labels,parse,rank,match,blank,spotlight} from './engine.mjs?v=metadata5';
+import {movies,picks} from './collection.mjs?v=metadata5';
 import {examples,compare,references,sessions,limits} from './scenarios.mjs';
 import {research} from './study.mjs';
 import {facts} from './neighbors.mjs';
-import {datasetMetadata,editorialMetadata,supplementalMetadata,metadataCoverage,metadataSearch} from './film-metadata.mjs?v=metadata4';
-import {tasteEditorial} from './taste-editorial.mjs?v=metadata4';
+import {datasetMetadata,editorialMetadata,supplementalMetadata,metadataCoverage,metadataSearch} from './film-metadata.mjs?v=metadata5';
+import {tasteEditorial} from './taste-editorial.mjs?v=metadata5';
 import assert from 'node:assert/strict';
 assert.equal(movies.length,605);assert.equal(index.size,movies.length);
 assert.equal(new Set(movies.map(m=>m.imdb)).size,605);
@@ -20,8 +20,8 @@ assert.equal(coverage.matched,Object.keys(datasetMetadata).length);
 assert.equal(coverage.matched,297);
 assert.equal(coverage.editorial,Object.keys(editorialMetadata).length+Object.keys(tasteEditorial).length+Object.keys(supplementalMetadata).length);
 assert.equal(Object.keys(tasteEditorial).length,107);
-assert.equal(Object.keys(supplementalMetadata).length,121);
-assert.equal(coverage.notes,355);
+assert.equal(Object.keys(supplementalMetadata).length,371);
+assert.equal(coverage.notes,605);
 for(const [id,entry] of Object.entries(supplementalMetadata)){
  const m=movies.find(movie=>movie.imdb===id);
  assert(m&&!picks.has(m.id)&&entry.note.length===2&&entry.note.every(s=>s.length>40));
@@ -29,13 +29,13 @@ for(const [id,entry] of Object.entries(supplementalMetadata)){
  assert.equal(m.info.note[1],entry.note[1]);
  assert(m.info.originalTitle&&m.info.originalTitle!=='='&&m.info.director&&m.info.countries.length&&m.info.languages.length);
 }
-assert.equal(coverage.directors,468);
+assert.equal(coverage.directors,605);
 for(const [id,entry] of Object.entries(tasteEditorial)){
  const m=movies.find(movie=>movie.imdb===id);
  assert(m&&picks.has(m.id)&&entry.note.every(s=>s.length>40));
  if(entry.reference)assert(entry.reference.startsWith('https://'));
 }
-assert(movies.filter(m=>picks.has(m.id)).every(m=>m.info.note&&m.info.director));
+assert(movies.every(m=>m.info.note?.length===2&&m.info.director));
 assert.equal(movies.find(m=>m.imdb==='tt7277634').info.format,'episode');
 assert.equal(movies.find(m=>m.imdb==='tt8465676').info.format,'special');
 for(const id of Object.keys(datasetMetadata))assert(movies.some(m=>m.imdb===id));

@@ -67,3 +67,13 @@ manually compiled original title. Facts and optional title references have
 not all been individually verified. Missing fields are not imputed from mood
 or genre labels. The catalog has 355 descriptions in each language; 250 titles
 still lack editorial notes. No ranking features or personal selections change.
+
+CATALOG ENRICHMENT — GENERAL COLLECTION, BATCHES B AND C
+catalog-notes-b.mjs and catalog-notes-c.mjs add 129 and 121 original bilingual
+editorial descriptions, respectively, and manually compiled supplemental
+facts. Existing factual fields take precedence. The completed editorial
+catalog contains bilingual descriptions and director fields for 605 titles.
+Title references do not constitute independent verification of every field.
+Country, language, original-title and format data remain partial, and
+manual facts may need correction. No ranking features, title IDs,
+release years, runtimes or personal selections were modified.
