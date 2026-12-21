@@ -4,7 +4,7 @@ import {index,labels,genres,tone,norm,has,spotlight} from './engine.mjs?v=metada
 import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=facets1';
 import {createNeuralClient,denseRequests,denseKey,fuseDense} from './neural.mjs?v=facets1';
 import {facts} from './neighbors.mjs';
-import {filmCard,densityMarkup,normalizeDensity} from './editorial-ui.mjs?v=editorial1';
+import {filmCard,densityMarkup,normalizeDensity} from './editorial-ui.mjs?v=screening1';
 import {facetKeys,facetField,facetLabel,facetOptions,emptyFacets} from './catalog-filters.mjs?v=facets1';
 import {research} from './study.mjs?v=facets1';
 import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata5';
@@ -140,9 +140,11 @@ function setDensity(value){
 function translate(){
  document.documentElement.lang=ui('pt-BR','en');
  $('pt').setAttribute('aria-pressed',!en);$('en').setAttribute('aria-pressed',en);
- $('heroKicker').textContent=ui('UM OLHAR PESSOAL SOBRE O CINEMA','A PERSONAL PERSPECTIVE ON CINEMA');
+ $('heroKicker').textContent=ui('SALA DE DESCOBERTA','THE DISCOVERY ROOM');
+ $('searchKicker').textContent=ui('SUA PRÓXIMA SESSÃO','YOUR NEXT SCREENING');
+ $('searchMode').textContent=ui('Busca em linguagem natural','Natural-language search');
  $('headline').innerHTML=ui('Que filme combina<br><em>com você hoje?</em>','What are you in<br><em>the mood for?</em>');
- $('heroIntro').textContent=ui('Do filme que ficou com você ao que você quer sentir hoje. Descubra sua próxima sessão, sem spoilers.','From the film that stayed with you to the feeling you are looking for tonight. Discover your next watch, without spoilers.');
+ $('heroIntro').textContent=ui('Descubra um filme para o que você quer sentir hoje.','Find a film for the way you want to feel tonight.');
  $('heroMetrics').innerHTML='<span><strong>'+movies.length+'</strong>'+ui(' títulos',' titles')+'</span><span><strong>'+picks.size+'</strong>'+ui(' escolhas pessoais',' personal picks')+'</span>';
  $('resultsKicker').textContent=ui('A SELEÇÃO DA NOITE','THE EVENING EDIT');
  $('resultsView').innerHTML=densityControl();
@@ -196,15 +198,16 @@ function toggle(key,id){
  if(key==='saved')msg(add?ui('Salvo na sua lista','Saved to watchlist'):ui('Removido da lista','Removed from watchlist'));
 }
 function cards(rows,context='discover'){
- return rows.map(({m,parts})=>{
+ return rows.map(({m,parts},i)=>{
   const selected=pref.saved.includes(m.id);
   const tags=[...new Set([...(parts||[]),...(context==='discover'?q.must.filter(k=>hasTag(m,k)):[]),...m.tags])].filter(k=>k!=='end'&&k!=='couple').map(label);
-  return filmCard(m,{english:en,saved:selected,curated:picks.has(m.id),tags,posterURL:poster(m),duration:runtime(m),badgeHTML:badge,bookmarkHTML:ic('book',selected)});
+  return filmCard(m,{english:en,saved:selected,curated:picks.has(m.id),tags,posterURL:poster(m),duration:runtime(m),badgeHTML:badge,bookmarkHTML:ic('book',selected),featured:context==='discover'&&offset===0&&i===0});
  }).join('');
 }
 const hasTag=has;
 function updateNeuralControl(){
  const btn=$('neuralToggle'),status=$('neuralStatus');if(!btn||!status)return;
+ $('engineSummary').textContent=neuralEnabled?ui('Motor de busca · Embeddings ativos','Search engine · Embeddings enabled'):ui('Motor de busca · Opções avançadas','Search engine · Advanced options');
  btn.textContent=neuralEnabled?ui('Desativar embeddings','Disable embeddings'):ui('Ativar embeddings (experimental)','Enable embeddings (experimental)');
  btn.setAttribute('aria-pressed',String(neuralEnabled));
  const p=neuralProgress;
@@ -235,6 +238,7 @@ function renderResults(reset=false){
  if(reset||offset>=list.length)offset=0;
  const n=size();
  offset=Math.floor(offset/n)*n;
+ $('results').classList.toggle('has-lead',offset===0&&list.length>0);
  $('results').innerHTML=cards(list.slice(offset,offset+n));
  $('previous').disabled=!offset;$('next').disabled=offset+n>=list.length;
  $('pageLabel').textContent=list.length?(offset+1)+'–'+Math.min(offset+n,list.length)+' '+ui('de','of')+' '+list.length:'';

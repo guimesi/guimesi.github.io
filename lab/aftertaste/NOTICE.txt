@@ -113,3 +113,6 @@ Catalog filters use explicitly cataloged facts and the existing personal-picks s
 
 EDITORIAL INTERFACE
 The editorial edition changes layout and presentation only. The poster/editorial display preference is stored locally in the browser. Existing artwork, catalog identifiers, personal picks, filters, and recommendation engines are unchanged.
+
+SCREENING ROOM INTERFACE
+The compact two-column search desk and highlighted first result are presentation-only. The first result retains its original ranking position and is not an additional or hand-picked recommendation. Poster mode restores a uniform grid. Advanced neural controls remain available in the search-engine disclosure.

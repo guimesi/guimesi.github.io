@@ -33,7 +33,8 @@
 <link rel="preload" href="cinema.png" as="image">
 <link rel="stylesheet" href="screen.css?v=facets1">
 <link rel="stylesheet" href="editorial.css?v=editorial1">
-<script type="module" src="app.mjs?v=editorial1"></script>
+<link rel="stylesheet" href="screening.css?v=screening1">
+<script type="module" src="app.mjs?v=screening1"></script>
 </head>
 <body><portfolio-bar data-demo="aftertaste"><script src="../../assets/return.js?v=home3"></script></portfolio-bar>
 <noscript><p>Share a film you love and the mood you want tonight. Find spoiler-free recommendations from 605 titles and explore Guilherme’s Taste. Enable JavaScript to try the demo. <a href="../../#lab">Explore all projects</a></p></noscript>
@@ -44,12 +45,18 @@
 </div></header>
 <main id="discover">
  <section class="hero">
-  <div class="art"></div>
-  <div class="wrap">
-   <div class="lead">
-    <p class="hero-kicker" id="heroKicker"></p>
-    <h1 id="headline"></h1>
-    <p class="hero-intro" id="heroIntro"></p>
+  <div class="wrap discovery-desk">
+   <div class="hero-copy">
+    <div class="hero-copy-inner">
+     <p class="hero-kicker" id="heroKicker"></p>
+     <h1 id="headline"></h1>
+     <p class="hero-intro" id="heroIntro"></p>
+     <div class="hero-metrics" id="heroMetrics"></div>
+    </div>
+    <div class="hero-image" aria-hidden="true"></div>
+   </div>
+   <div class="lead discovery-search">
+    <div class="search-heading"><span id="searchKicker"></span><span id="searchMode"></span></div>
     <form id="queryForm" role="search" novalidate>
       <div class="prompt">
         <textarea maxlength="500" id="query" spellcheck="false" rows="2" required aria-describedby="queryError"></textarea>
@@ -62,8 +69,7 @@
     <p id="queryError" role="alert"></p>
 </form>
     <div class="shortcuts"><button id="filter"></button><div id="chips"></div></div>
-    <div class="neural-control"><button type="button" class="option" id="neuralToggle" aria-pressed="false"></button><small id="neuralStatus" role="status" aria-live="polite"></small></div>
-    <div class="hero-metrics" id="heroMetrics"></div>
+    <details class="engine-options"><summary id="engineSummary"></summary><div class="neural-control"><button type="button" class="option" id="neuralToggle" aria-pressed="false"></button><small id="neuralStatus" role="status" aria-live="polite"></small></div></details>
    </div>
   </div>
  </section>
