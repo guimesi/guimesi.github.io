@@ -110,3 +110,6 @@ The neural model has not been executed or evaluated in this environment.
 
 CATALOG FACETS
 Catalog filters use explicitly cataloged facts and the existing personal-picks set. Different facets combine by intersection and apply before both sparse and optional dense ranking. A missing field cannot satisfy a specific country or language. Length-only categories are distinct from confirmed production formats. No new factual or personal-curation annotations were introduced in this update.
+
+EDITORIAL INTERFACE
+The editorial edition changes layout and presentation only. The poster/editorial display preference is stored locally in the browser. Existing artwork, catalog identifiers, personal picks, filters, and recommendation engines are unchanged.

@@ -32,8 +32,9 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="cinema.png" as="image">
 <link rel="stylesheet" href="screen.css?v=facets1">
-<script type="module" src="app.mjs?v=facets1"></script>
-<style>.art{top:41px}</style></head>
+<link rel="stylesheet" href="editorial.css?v=editorial1">
+<script type="module" src="app.mjs?v=editorial1"></script>
+</head>
 <body><portfolio-bar data-demo="aftertaste"><script src="../../assets/return.js?v=home3"></script></portfolio-bar>
 <noscript><p>Share a film you love and the mood you want tonight. Find spoiler-free recommendations from 605 titles and explore Guilherme’s Taste. Enable JavaScript to try the demo. <a href="../../#lab">Explore all projects</a></p></noscript>
 <header><div class="wrap bar">
@@ -46,7 +47,9 @@
   <div class="art"></div>
   <div class="wrap">
    <div class="lead">
+    <p class="hero-kicker" id="heroKicker"></p>
     <h1 id="headline"></h1>
+    <p class="hero-intro" id="heroIntro"></p>
     <form id="queryForm" role="search" novalidate>
       <div class="prompt">
         <textarea maxlength="500" id="query" spellcheck="false" rows="2" required aria-describedby="queryError"></textarea>
@@ -60,13 +63,14 @@
 </form>
     <div class="shortcuts"><button id="filter"></button><div id="chips"></div></div>
     <div class="neural-control"><button type="button" class="option" id="neuralToggle" aria-pressed="false"></button><small id="neuralStatus" role="status" aria-live="polite"></small></div>
+    <div class="hero-metrics" id="heroMetrics"></div>
    </div>
   </div>
  </section>
  <section class="wrap carousel" id="choices">
-  <div class="section-title"><div><h2 id="resultsTitle"></h2><span id="privateNote"></span></div>
-  <div class="turn"><small id="pageLabel"></small><button id="previous"></button><button id="next"></button></div></div>
+  <div class="results-masthead"><div><p class="section-kicker" id="resultsKicker"></p><div class="results-heading"><h2 id="resultsTitle"></h2><span id="privateNote"></span></div><p class="results-context" id="resultsContext"></p></div><div class="results-controls"><div id="resultsView"></div><div class="results-toolbar"><div class="turn"><small id="pageLabel" aria-live="polite"></small><button id="previous"></button><button id="next"></button></div></div></div></div>
   <div id="queryNote" role="status"></div><div class="films" id="results"></div>
+  <div class="results-paging" id="resultsPaging" hidden><button type="button" id="bottomPrev" class="option"></button><span id="bottomPage" aria-live="polite"></span><button type="button" id="bottomNext" class="option"></button></div>
 <p class="credits"><span id="creditLine"></span> <a id="credits" href="NOTICE.txt" target="_blank" rel="noopener noreferrer"></a></p>
  </section>
 </main>

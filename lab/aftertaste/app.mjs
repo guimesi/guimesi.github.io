@@ -4,6 +4,7 @@ import {index,labels,genres,tone,norm,has,spotlight} from './engine.mjs?v=metada
 import {parseDiscovery as parse,blankDiscovery as blank,matchesDiscovery as match,rankDiscovery as rank,scoreDiscovery as score,themeLabels,themeKeys,filmThemes} from './discovery.mjs?v=facets1';
 import {createNeuralClient,denseRequests,denseKey,fuseDense} from './neural.mjs?v=facets1';
 import {facts} from './neighbors.mjs';
+import {filmCard,densityMarkup,normalizeDensity} from './editorial-ui.mjs?v=editorial1';
 import {facetKeys,facetField,facetLabel,facetOptions,emptyFacets} from './catalog-filters.mjs?v=facets1';
 import {research} from './study.mjs?v=facets1';
 import {examples, references, sessions, limits, compare} from './scenarios.mjs?v=metadata5';
@@ -66,7 +67,8 @@ function catalogFacts(m){
  const editorialRef=i.editorialReference&&i.editorialReference!==i.source?'<a class="catalog-source" href="'+esc(i.editorialReference)+'" target="_blank" rel="noopener noreferrer">'+ui('Referência editorial','Editorial reference')+' ↗</a>':'';
  const manualNote=i.editorial?'<p class="catalog-pending">'+ui('Ficha com informações editoriais compiladas manualmente; alguns campos ainda precisam de conferência.','Manually compiled editorial information; some fields still need verification.')+'</p>':'';
  const dataNote=i.metadataMatch?'<p class="catalog-pending">'+ui('Dados cruzados com base externa; países e idiomas podem estar incompletos.','Matched to an external dataset; country and language lists may be incomplete.')+'</p>':'';
- return '<section class="catalog-facts"><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+missing+manualNote+dataNote+source+editorialRef+'</section>';
+ const provenance=missing+manualNote+dataNote+source+editorialRef;
+ return '<section class="catalog-facts"><div class="detail-kicker">'+ui('O FILME','THE FILM')+'</div><h3>'+ui('Ficha do filme','Film profile')+'</h3><dl>'+factRows+'</dl>'+(provenance?'<details class="fact-provenance"><summary>'+ui('Fontes e limitações dos dados','Sources and data limitations')+'</summary>'+provenance+'</details>':'')+'</section>';
 }
 
 // Use original artwork when available and a local fallback on network errors.
@@ -109,6 +111,9 @@ try{
  for(const k of Object.keys(defaults))if(Array.isArray(stored[k]))pref[k]=[...new Set(stored[k].filter(i=>index.has(i)))];
 }catch{}
 en=document.documentElement.lang==='en';
+let cardDensity='editorial';
+try{cardDensity=normalizeDensity(localStorage.getItem('aftertaste-card-density'))}catch{}
+document.documentElement.dataset.cardDensity=cardDensity;
 let sample=0,text=examples[0][+en],q=parse(text),list=[],offset=0,draft,where='discover',current=0,notice;
 let neuralEnabled=false,neuralClient=null,neuralScores=null,neuralReadyKey='',neuralPendingKey='',neuralStatus='off',neuralProgress=null,neuralGeneration=0;
 const size=()=>matchMedia('(max-width:620px)').matches?4:matchMedia('(max-width:940px)').matches?6:5;
@@ -125,10 +130,24 @@ function setNav(){
    if(id==='saved'&&pref.saved.length)el.innerHTML+=' <small>'+pref.saved.length+'</small>';
  }
 }
+function densityControl(){return densityMarkup(cardDensity,en)}
+function setDensity(value){
+ cardDensity=normalizeDensity(value);
+ document.documentElement.dataset.cardDensity=cardDensity;
+ try{localStorage.setItem('aftertaste-card-density',cardDensity)}catch{}
+ document.querySelectorAll('[data-density]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.density===cardDensity)));
+}
 function translate(){
  document.documentElement.lang=ui('pt-BR','en');
  $('pt').setAttribute('aria-pressed',!en);$('en').setAttribute('aria-pressed',en);
+ $('heroKicker').textContent=ui('UM OLHAR PESSOAL SOBRE O CINEMA','A PERSONAL PERSPECTIVE ON CINEMA');
  $('headline').innerHTML=ui('Que filme combina<br><em>com você hoje?</em>','What are you in<br><em>the mood for?</em>');
+ $('heroIntro').textContent=ui('Do filme que ficou com você ao que você quer sentir hoje. Descubra sua próxima sessão, sem spoilers.','From the film that stayed with you to the feeling you are looking for tonight. Discover your next watch, without spoilers.');
+ $('heroMetrics').innerHTML='<span><strong>'+movies.length+'</strong>'+ui(' títulos',' titles')+'</span><span><strong>'+picks.size+'</strong>'+ui(' escolhas pessoais',' personal picks')+'</span>';
+ $('resultsKicker').textContent=ui('A SELEÇÃO DA NOITE','THE EVENING EDIT');
+ $('resultsView').innerHTML=densityControl();
+ $('bottomPrev').innerHTML=ic('prev')+ui('Anteriores','Previous');
+ $('bottomNext').innerHTML=ui('Próximos','Next')+ic('next');
  $('query').placeholder=ui('Conte o que quer assistir e o que prefere evitar…','Tell me what you want to watch and what to avoid…');
  $('query').setAttribute('aria-label',ui('Descreva o filme que quer ver','Describe what you want to watch'));
  $('query').value=text;
@@ -179,16 +198,8 @@ function toggle(key,id){
 function cards(rows,context='discover'){
  return rows.map(({m,parts})=>{
   const selected=pref.saved.includes(m.id);
-  const tags=[...new Set([...(parts||[]),...(context==='discover'?q.must.filter(k=>hasTag(m,k)):[]),...m.tags])].filter(k=>k!=='end'&&k!=='couple');
-  const profileLine=tags.slice(0,3).map(label).join(' · ');
-  const note=m.info.note?.[+en];
-  const desc=ui('Abrir ','Open ')+title(m);
-  return '<article class="film"><div class="poster"><button class="cover" data-film="'+m.id+'" aria-label="'+desc+'"><img loading="lazy" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""></button>'+(picks.has(m.id)?badge:'')+
-    '<button class="mark" aria-pressed="'+selected+'" data-mark="'+m.id+'" aria-label="'+(selected?ui('Remover da lista','Remove from watchlist'):ui('Salvar na lista','Save to watchlist'))+' · '+title(m)+'">'+ic('book',selected)+'</button></div>'+
-    '<button class="filmname" data-film="'+m.id+'">'+title(m)+'</button><div class="meta">'+m.year+'<i></i>'+runtime(m)+'</div>'+ 
-    (m.info.director?'<p class="card-director">'+esc(m.info.director)+'</p>':'')+
-    '<p class="card-profile">'+esc(profileLine)+'</p>'+
-    (note?'<p class="card-note">'+esc(note)+'</p>':'')+'</article>';
+  const tags=[...new Set([...(parts||[]),...(context==='discover'?q.must.filter(k=>hasTag(m,k)):[]),...m.tags])].filter(k=>k!=='end'&&k!=='couple').map(label);
+  return filmCard(m,{english:en,saved:selected,curated:picks.has(m.id),tags,posterURL:poster(m),duration:runtime(m),badgeHTML:badge,bookmarkHTML:ic('book',selected)});
  }).join('');
 }
 const hasTag=has;
@@ -228,6 +239,11 @@ function renderResults(reset=false){
  $('previous').disabled=!offset;$('next').disabled=offset+n>=list.length;
  $('pageLabel').textContent=list.length?(offset+1)+'–'+Math.min(offset+n,list.length)+' '+ui('de','of')+' '+list.length:'';
  $('resultsTitle').textContent=list.length?ui('Para a sua noite','Tonight’s picks'):ui('Nenhum filme com essa combinação','No films with that combination');
+ const curated=list.filter(row=>picks.has(row.m.id)).length;
+ $('resultsContext').textContent=list.length?ui(list.length+' títulos · '+curated+' da seleção pessoal',list.length+' titles · '+curated+' personal picks'):ui('Tente uma nova combinação de filtros.','Try a different combination of filters.');
+ $('resultsPaging').hidden=list.length<=n;
+ $('bottomPrev').disabled=!offset;$('bottomNext').disabled=offset+n>=list.length;
+ $('bottomPage').textContent=list.length?ui('Página ','Page ')+(Math.floor(offset/n)+1)+' / '+Math.ceil(list.length/n):'';
  document.querySelector('.turn').hidden=list.length<=n;
  $('privateNote').hidden=!list.length;
  const note=$('queryNote');note.innerHTML='';
@@ -241,9 +257,9 @@ function renderResults(reset=false){
  if(q.themeWant.includes('hope')&&list.length){const p=document.createElement('p');p.className='small';p.textContent=ui('Esperança é um tema ou uma atmosfera, não uma garantia de final feliz.','Hope is a theme or mood, not a guarantee of a happy ending.');note.appendChild(p)}
  renderChips();
 }
-function show(html){
+function show(html,layout='filter'){
  $('content').innerHTML=html;
- const dlg=$('popup');
+ const dlg=$('popup');dlg.dataset.layout=layout;
  dlg.setAttribute('aria-labelledby','modalTitle');
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;
@@ -262,23 +278,25 @@ function details(id){
  const shared=related?.n?ui(related.n+' pessoas deram nota 4 ou mais aos dois filmes no MovieLens.',related.n+' MovieLens viewers rated both films at least 4 out of 5.'):'';
  const signal=shared||(related?ui('A comparação deste par usa os atributos dos filmes.','This pair is compared using film attributes alone.'):active?ui('A ordem combina filtros, clima, afinidade textual e a seleção editorial. Marque favoritos em Meu gosto para personalizar a lista.','The order combines filters, mood, textual affinity and editorial picks. Choose favorites in My taste to personalize future picks.'):ui('Marque este filme como favorito para incluí-lo nas próximas comparações.','Add this film to your favorites to include it in future comparisons.'));
  const semantic=x.semantic;
- const themeReason=active&&semantic?.themeMatches.length?'<p>'+ui('Temas reconhecidos no pedido: ','Themes matched in your request: ')+esc(semantic.themeMatches.map(themeLabel).join(' · '))+'</p>':'';
- const wordReason=active&&semantic?.matchedWords.length?'<p>'+ui('Termos em comum com a descrição: ','Words shared with the description: ')+esc(semantic.matchedWords.join(' · '))+'</p>':'';
- const refReason=active&&semantic?.reference?.themes.length?'<p>'+ui('Afinidade temática com ','Thematic affinity with ')+'<b>'+title(index.get(semantic.reference.id))+'</b> — '+esc(semantic.reference.themes.map(themeLabel).join(' · '))+'</p>':'';
+ const themeReason=active&&semantic?.themeMatches?.length?'<p>'+ui('Temas reconhecidos no pedido: ','Themes matched in your request: ')+esc(semantic.themeMatches.map(themeLabel).join(' · '))+'</p>':'';
+ const wordReason=active&&semantic?.matchedWords?.length?'<p>'+ui('Termos em comum com a descrição: ','Words shared with the description: ')+esc(semantic.matchedWords.join(' · '))+'</p>':'';
+ const refReason=active&&semantic?.reference?.themes?.length?'<p>'+ui('Afinidade temática com ','Thematic affinity with ')+'<b>'+title(index.get(semantic.reference.id))+'</b> — '+esc(semantic.reference.themes.map(themeLabel).join(' · '))+'</p>':'';
  const facetReason=active&&facetKeys.some(k=>q.facets?.[k])?'<p>'+ui('Filtros de catálogo atendidos: ','Catalog filters matched: ')+esc(facetKeys.filter(k=>q.facets?.[k]).map(k=>facetLabel(k,q.facets[k],en)).join(' · '))+'</p>':'';
  const neuralReason=active&&Number.isFinite(semantic?.neural)?'<p>'+ui('Embeddings: posição '+semantic.neuralRank+' na ordenação neural dos candidatos; combinada com a busca híbrida.','Embeddings: rank '+semantic.neuralRank+' among eligible candidates in neural retrieval; fused with hybrid retrieval.')+'</p>':'';
  const action=(k,ico,a,b)=>'<button class="border" data-act="'+k+'" aria-pressed="'+pref[k].includes(id)+'">'+ic(ico,pref[k].includes(id)&&ico!=='eye')+(pref[k].includes(id)?b:a)+'</button>';
- show('<div class="details"><img class="modalposter" referrerpolicy="no-referrer" src="'+poster(m)+'" alt=""><section><div class="eyebrow">'+m.year+' · '+runtime(m)+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
-  (m.info.director?'<p class="direct">'+esc(m.info.director)+'</p>':altTitle(m)?'<p class="direct">'+altTitle(m)+'</p>':'')+
-  (m.info.note?'<p>'+esc(m.info.note[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+'</section></div>'+
-  catalogFacts(m)+
-  '<div class="why"><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
+ show('<div class="detail-hero details"><div class="detail-art"><img class="modalposter" decoding="async" referrerpolicy="no-referrer" src="'+esc(poster(m))+'" alt="" width="300" height="450"></div><section class="detail-heading"><div class="eyebrow">'+m.year+' · '+runtime(m)+(m.info.format&&formatLabels[m.info.format]?' · '+esc(formatLabels[m.info.format][+en]):'')+'</div><h2 id="modalTitle">'+title(m)+'</h2>'+
+  (m.info.director?'<p class="direct">'+ui('Direção de ','Directed by ')+esc(m.info.director)+'</p>':'')+
+  (altTitle(m)?'<p class="alternate-title">'+altTitle(m)+'</p>':'')+
+  (m.info.note?'<p class="detail-synopsis">'+esc(m.info.note[+en])+'</p>':'')+(picks.has(m.id)?badge:'')+
+  '<div class="detail-primary"><button class="gold" data-similar>'+ic('spark')+ui('Mais como este','More like this')+'</button><a href="https://www.imdb.com/title/'+esc(m.imdb)+'/" target="_blank" rel="noopener noreferrer">IMDb ↗</a></div></section></div>'+
+  '<div class="buttons detail-actions">'+action('saved','book',ui('Salvar','Save'),ui('Na lista','Saved'))+
+  action('likes','heart',ui('Gosto desse','I like this'),ui('Favorito','Favorite'))+
+  action('seen','eye',ui('Já vi','Seen'),ui('Visto','Watched'))+'</div>'+
+  '<div class="detail-body">'+catalogFacts(m)+
+  '<section class="why"><div class="detail-kicker">'+ui('O ENCONTRO','THE CONNECTION')+'</div><h3>'+ui('Por que este filme?','Why this film?')+'</h3><div class="pillrow">'+(mood||tagsFor(m).slice(0,5).map(label).join(' · '))+'</div>'+
   (paragraph?'<p>'+paragraph+'</p>':'')+themeReason+wordReason+refReason+neuralReason+facetReason+
   '<p>'+signal+'</p><p class="small">'+(active&&q.limit?ui('Dentro do limite de ','Within your ')+q.limit+ui(' minutos. ',' minute limit. '):'')+
-  (active&&q.must.includes('end')?ui('O filtro de desfecho foi respeitado.','Your ending filter is applied.'):'')+'</p></div><div class="buttons">'+
-  action('saved','book',ui('Salvar','Save'),ui('Na lista','Saved'))+
-  action('likes','heart',ui('Gosto desse','I like this'),ui('Favorito','Favorite'))+
-  action('seen','eye',ui('Já vi','Seen'),ui('Visto','Watched'))+'</div><div class="detailsFoot"><a href="https://www.imdb.com/title/'+m.imdb+'/" target="_blank" rel="noopener noreferrer">IMDb</a><button data-similar>'+ui('Mais como este','More like this')+'</button></div>');
+  (active&&q.must.includes('end')?ui('O filtro de desfecho foi respeitado.','Your ending filter is applied.'):'')+'</p></section></div>','film');
 }
 function filters(){
  const input=$('query').value.trim();draft=input!==text?{...parse(input),facets:{...emptyFacets(),...q.facets}}:structuredClone(q);show('<div class="eyebrow">Aftertaste</div><h2 id="modalTitle">'+ui('Ajustar a sessão','Refine tonight’s picks')+'</h2><div id="editor"></div><div class="filterEnd"><button data-clear>'+ui('Limpar tudo','Reset all')+'</button><button class="gold" data-apply id="apply"></button></div>');
@@ -339,7 +357,7 @@ function taste(){
  '<select id="tasteGenre" aria-label="'+ui('Filtrar por gênero','Filter by genre')+'"><option value="">'+genreLabel+'</option>'+
  genres.filter(g=>tasteMovies.some(m=>has(m,g))).sort((a,b)=>label(a).localeCompare(label(b))).map(g=>'<option value="'+g+'">'+label(g)+'</option>').join('')+'</select>'+
  '<div class="turn"><small role="status" id="tasteCount"></small><button id="tastePrev" aria-label="'+ui('Página anterior','Previous page')+'">'+ic('prev')+'</button><button id="tasteNext" aria-label="'+ui('Próxima página','Next page')+'">'+ic('next')+'</button></div></div>'+
- '<div id="tasteGrid" class="films"></div></section>';
+ '<div class="collection-toolbar"><span>'+ui('Explorar a coleção','Explore the collection')+'</span>'+densityControl()+'</div><div id="tasteGrid" class="films"></div></section>';
  $('tasteFind').value=tasteSearch;$('tasteGenre').value=tasteGenre;
  $('tasteFind').oninput=e=>{tasteSearch=e.target.value;tastePage=0;tasteGrid()};
  $('tasteGenre').onchange=e=>{tasteGenre=e.target.value;tastePage=0;tasteGrid()};
@@ -360,7 +378,7 @@ function tasteGrid(){
  $('tasteGrid').innerHTML=cards(found.slice(start,start+n).map(m=>({m})),'taste')||'<p class="noMatch">'+ui('Nenhum título encontrado. Tente outro nome ou gênero.','No matches. Try a different title or genre.')+'</p>';
 }
 function library(){
- $('sub').innerHTML='<div class="eyebrow">Aftertaste</div><h1>'+ui('Minha lista','Watchlist')+'</h1><p class="summary">'+ui('Salvos neste navegador. Use o marcador para adicionar ou remover filmes.','Saved in this browser. Use the bookmark to add or remove films.')+'</p>'+(pref.saved.length?'<div class="films">'+cards([...pref.saved].reverse().map(id=>({m:index.get(id)})),'saved')+'</div>':'<a href="#discover" class="gold">'+ui('Escolher um filme','Find a film')+'</a>');
+ $('sub').innerHTML='<div class="eyebrow">Aftertaste</div><h1>'+ui('Minha lista','Watchlist')+'</h1><p class="summary">'+ui('Salvos neste navegador. Use o marcador para adicionar ou remover filmes.','Saved in this browser. Use the bookmark to add or remove films.')+'</p>'+(pref.saved.length?'<div class="collection-toolbar"><span>'+pref.saved.length+ui(' títulos salvos',' saved titles')+'</span>'+densityControl()+'</div><div class="films">'+cards([...pref.saved].reverse().map(id=>({m:index.get(id)})),'saved')+'</div>':'<a href="#discover" class="gold">'+ui('Escolher um filme','Find a film')+'</a>');
 }
 // Share the comparison using only preset IDs. Free text and saved films stay local.
 const optionFromURL=(key,choices)=>{
@@ -442,6 +460,8 @@ $('filter').onclick=filters;
 $('neuralToggle').onclick=()=>{if(neuralEnabled){disableNeural();renderResults(true);return}try{const generation=++neuralGeneration;neuralEnabled=true;neuralStatus='loading';neuralClient=createNeuralClient(p=>{if(neuralEnabled&&generation===neuralGeneration){neuralProgress=p;updateNeuralControl()}});renderResults(true)}catch{disableNeural(true);renderResults()}};
 $('previous').onclick=()=>{offset=Math.max(0,offset-size());renderResults()};
 $('next').onclick=()=>{if(offset+size()<list.length)offset+=size();renderResults()};
+$('bottomPrev').onclick=()=>{if(offset>0){offset=Math.max(0,offset-size());renderResults();$('choices').scrollIntoView({block:'start',behavior:'auto'})}};
+$('bottomNext').onclick=()=>{if(offset+size()<list.length){offset+=size();renderResults();$('choices').scrollIntoView({block:'start',behavior:'auto'})}};
 $('info').onclick=()=>{location.hash='project';if(where==='project')window.scrollTo(0,0)};
 $('close').onclick=()=>$('popup').close();
 $('popup').onclick=e=>{if(e.target===$('popup')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
@@ -462,6 +482,7 @@ document.addEventListener('click',event=>{
  if(event.target.closest('.tasteSeal')&&$('popup').open)$('popup').close();
  const b=event.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if(d.density!==undefined){setDensity(d.density);return}
  if(d.film)details(+d.film);
  else if(d.mark){
   toggle('saved',+d.mark);
